@@ -1,1 +1,0 @@
-{"id":"geo-frame","name":"Geometric frame","group":"Frames","tier":"free","width":1000,"height":1100,"colors":{"main":"#C9A45C"},"layers":[{"d":"M500 20L960 300L960 800L500 1080L40 800L40 300Z","stroke":"main","strokeWidth":9},{"d":"M500 70L900 270L960 800L460 1050L90 830L40 300ZM540 50L960 300L910 830L500 1080L40 800L100 270Z","stroke":"main","strokeWidth":4}]}
