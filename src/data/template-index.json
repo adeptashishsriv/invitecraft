@@ -1,0 +1,1608 @@
+[
+  {
+    "id": "birthday-001",
+    "name": "Confetti Cake",
+    "category": "birthday",
+    "alsoIn": [],
+    "subcategory": "kids",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A two-tier cake, bunting and a shower of confetti for a cheerful birthday.",
+    "tags": [
+      "cake",
+      "confetti",
+      "kids",
+      "pink",
+      "fun"
+    ],
+    "featured": true,
+    "rank": 100,
+    "added": "2026-12-01",
+    "palette": [
+      "#FFF1F3",
+      "#FFE1E8",
+      "#FFE9EE",
+      "#5B3A5E",
+      "#E23E6D"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "birthday-002",
+    "name": "Cosmic Blast-Off",
+    "category": "birthday",
+    "alsoIn": [],
+    "subcategory": "kids",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A rocket heading for the stars, made for little astronauts.",
+    "tags": [
+      "space",
+      "rocket",
+      "stars",
+      "planet",
+      "blue",
+      "kids"
+    ],
+    "featured": true,
+    "rank": 99,
+    "added": "2026-12-01",
+    "palette": [
+      "#141B4D",
+      "#2B2A7A",
+      "#5B3A9E",
+      "#E9E4FF",
+      "#F4F1FF"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "birthday-003",
+    "name": "Dino Roar",
+    "category": "birthday",
+    "alsoIn": [],
+    "subcategory": "kids",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A friendly dinosaur out for a stroll in the hills.",
+    "tags": [
+      "dinosaur",
+      "green",
+      "kids",
+      "jungle",
+      "fun"
+    ],
+    "featured": false,
+    "rank": 98,
+    "added": "2026-12-01",
+    "palette": [
+      "#FFF7DF",
+      "#E4F3DC",
+      "#FFD166",
+      "#D3E8C2",
+      "#A6D19A"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "birthday-004",
+    "name": "Golden Jubilee",
+    "category": "birthday",
+    "alsoIn": [
+      "anniversary"
+    ],
+    "subcategory": "milestone",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Black and gold art deco with a number that takes centre stage.",
+    "tags": [
+      "black",
+      "gold",
+      "art deco",
+      "milestone",
+      "elegant"
+    ],
+    "featured": true,
+    "rank": 97,
+    "added": "2026-12-01",
+    "palette": [
+      "#14130F",
+      "#C9A45C",
+      "#D4AF6A",
+      "#EBD9AE",
+      "#B8893B"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "birthday-005",
+    "name": "Disco Fever",
+    "category": "birthday",
+    "alsoIn": [
+      "party"
+    ],
+    "subcategory": "party",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Seventies stripes and a mirror ball for a night of dancing.",
+    "tags": [
+      "disco",
+      "retro",
+      "purple",
+      "music",
+      "adult"
+    ],
+    "featured": false,
+    "rank": 96,
+    "added": "2026-12-01",
+    "palette": [
+      "#3C1361",
+      "#6B2A94",
+      "#FF5D8F",
+      "#FF8C42",
+      "#FFD166"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "birthday-006",
+    "name": "First Balloon Ride",
+    "category": "birthday",
+    "alsoIn": [],
+    "subcategory": "first birthday",
+    "type": "free",
+    "width": 2100,
+    "height": 1500,
+    "orientation": "landscape",
+    "description": "A landscape card with a round photo floating among balloons and clouds.",
+    "tags": [
+      "photo",
+      "first birthday",
+      "balloon",
+      "blue",
+      "landscape",
+      "clouds"
+    ],
+    "featured": true,
+    "rank": 95,
+    "added": "2026-12-01",
+    "palette": [
+      "#BFE3F0",
+      "#E9F6F5",
+      "#FFF4E4",
+      "#FFFFFF",
+      "#2F6F8F"
+    ],
+    "hasPhoto": true
+  },
+  {
+    "id": "wedding-001",
+    "name": "Elegant Floral Wedding",
+    "category": "wedding",
+    "alsoIn": [],
+    "subcategory": "floral",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Blush roses in opposite corners with flowing script names.",
+    "tags": [
+      "roses",
+      "blush",
+      "romantic",
+      "script",
+      "classic"
+    ],
+    "featured": true,
+    "rank": 94,
+    "added": "2026-12-01",
+    "palette": [
+      "#FFFBF8",
+      "#D9B08C",
+      "#7A5A55",
+      "#A5485B",
+      "#5E4643"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "wedding-002",
+    "name": "Eucalyptus Whisper",
+    "category": "wedding",
+    "alsoIn": [],
+    "subcategory": "minimal",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Quiet white space and trailing eucalyptus for a modern garden wedding.",
+    "tags": [
+      "greenery",
+      "minimal",
+      "modern",
+      "white",
+      "botanical"
+    ],
+    "featured": false,
+    "rank": 93,
+    "added": "2026-12-01",
+    "palette": [
+      "#FCFDFB",
+      "#7D9A80",
+      "#5E7A62",
+      "#6C8573",
+      "#2F4037"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "wedding-003",
+    "name": "Emerald Deco",
+    "category": "wedding",
+    "alsoIn": [],
+    "subcategory": "art deco",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Gold linework over deep emerald, straight from the jazz age.",
+    "tags": [
+      "emerald",
+      "gold",
+      "art deco",
+      "glamour",
+      "formal"
+    ],
+    "featured": true,
+    "rank": 92,
+    "added": "2026-12-01",
+    "palette": [
+      "#0F5B4B",
+      "#073B32",
+      "#D4AF6A",
+      "#E9D8AF",
+      "#B8893B"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "wedding-004",
+    "name": "Royal Rajwada",
+    "category": "wedding",
+    "alsoIn": [
+      "reception"
+    ],
+    "subcategory": "indian",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Festive elephants beneath a palace arch and a marigold toran.",
+    "tags": [
+      "indian",
+      "maroon",
+      "gold",
+      "elephant",
+      "marigold",
+      "royal",
+      "hindi"
+    ],
+    "featured": true,
+    "rank": 91,
+    "added": "2026-12-01",
+    "palette": [
+      "#7A1430",
+      "#E9B44C",
+      "#FFF6E3",
+      "#B8862F",
+      "#A3222F"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "wedding-005",
+    "name": "Midnight Anemone",
+    "category": "wedding",
+    "alsoIn": [],
+    "subcategory": "floral",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "White anemones and dusty blue leaves glowing on midnight navy.",
+    "tags": [
+      "navy",
+      "anemone",
+      "moody",
+      "elegant",
+      "winter"
+    ],
+    "featured": false,
+    "rank": 90,
+    "added": "2026-12-01",
+    "palette": [
+      "#101B33",
+      "#1D2D50",
+      "#C9A45C",
+      "#C9D6EA",
+      "#FFFFFF"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "wedding-006",
+    "name": "Arched Portrait",
+    "category": "wedding",
+    "alsoIn": [
+      "engagement"
+    ],
+    "subcategory": "photo",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Your favourite photo in a tall arch, framed by olive branches.",
+    "tags": [
+      "photo",
+      "arch",
+      "sage",
+      "modern",
+      "save the date"
+    ],
+    "featured": false,
+    "rank": 89,
+    "added": "2026-12-01",
+    "palette": [
+      "#E9EDE4",
+      "#FFFFFF",
+      "#6F8463",
+      "#4E6147",
+      "#36452F"
+    ],
+    "hasPhoto": true
+  },
+  {
+    "id": "engagement-001",
+    "name": "She Said Yes",
+    "category": "engagement",
+    "alsoIn": [],
+    "subcategory": "romantic",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Two rings, a heart drawn in one line and a soft blush glow.",
+    "tags": [
+      "rings",
+      "blush",
+      "hearts",
+      "script",
+      "pink"
+    ],
+    "featured": true,
+    "rank": 88,
+    "added": "2026-12-01",
+    "palette": [
+      "#FFF7F6",
+      "#F9D9DC",
+      "#FFFFFF",
+      "#B83255",
+      "#5A2B3A"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "engagement-002",
+    "name": "Peony Geometry",
+    "category": "engagement",
+    "alsoIn": [],
+    "subcategory": "geometric",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A fine gold hexagon wrapped in deep pink peonies on teal.",
+    "tags": [
+      "geometric",
+      "peony",
+      "teal",
+      "gold",
+      "modern"
+    ],
+    "featured": false,
+    "rank": 87,
+    "added": "2026-12-01",
+    "palette": [
+      "#0E4A50",
+      "#0B3338",
+      "#D9B66F",
+      "#F4D9C6",
+      "#FFFFFF"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "engagement-003",
+    "name": "Champagne & Lights",
+    "category": "engagement",
+    "alsoIn": [
+      "anniversary",
+      "party"
+    ],
+    "subcategory": "evening",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "String lights overhead and two glasses mid-toast.",
+    "tags": [
+      "champagne",
+      "lights",
+      "navy",
+      "evening",
+      "toast"
+    ],
+    "featured": false,
+    "rank": 86,
+    "added": "2026-12-01",
+    "palette": [
+      "#1A2238",
+      "#2F3557",
+      "#5C4B6E",
+      "#0F1424",
+      "#FFE9BF"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "engagement-004",
+    "name": "Big Ampersand",
+    "category": "engagement",
+    "alsoIn": [],
+    "subcategory": "modern",
+    "type": "free",
+    "width": 1500,
+    "height": 1500,
+    "orientation": "square",
+    "description": "A square, type-led card built around one oversized ampersand.",
+    "tags": [
+      "bold",
+      "typography",
+      "square",
+      "coral",
+      "modern"
+    ],
+    "featured": false,
+    "rank": 85,
+    "added": "2026-12-01",
+    "palette": [
+      "#FF6B57",
+      "#FFC9BE",
+      "#1E2A5A",
+      "#FFFFFF"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "anniversary-001",
+    "name": "Golden Laurels",
+    "category": "anniversary",
+    "alsoIn": [],
+    "subcategory": "golden",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A classic crest of laurels around the years you are celebrating.",
+    "tags": [
+      "gold",
+      "laurel",
+      "classic",
+      "50th",
+      "cream"
+    ],
+    "featured": true,
+    "rank": 84,
+    "added": "2026-12-01",
+    "palette": [
+      "#FBF6EA",
+      "#BF9545",
+      "#7B612C",
+      "#8F6420",
+      "#C99A45"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "anniversary-002",
+    "name": "Cherry Blossom",
+    "category": "anniversary",
+    "alsoIn": [
+      "party"
+    ],
+    "subcategory": "floral",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A blossom branch reaching across a pale spring sky.",
+    "tags": [
+      "blossom",
+      "pink",
+      "spring",
+      "japanese",
+      "calm"
+    ],
+    "featured": false,
+    "rank": 83,
+    "added": "2026-12-01",
+    "palette": [
+      "#E8F1F5",
+      "#FDF1F1",
+      "#F6B9B3",
+      "#8A3352",
+      "#D7688A"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "anniversary-003",
+    "name": "Silver Fireworks",
+    "category": "anniversary",
+    "alsoIn": [],
+    "subcategory": "silver",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Silver numerals and bursts of light for a twenty-fifth.",
+    "tags": [
+      "silver",
+      "fireworks",
+      "plum",
+      "25th",
+      "night"
+    ],
+    "featured": false,
+    "rank": 82,
+    "added": "2026-12-01",
+    "palette": [
+      "#1D1330",
+      "#3A1F4D",
+      "#5B2A55",
+      "#E8ECF5",
+      "#D79AC3"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "baby-shower-001",
+    "name": "Teddy Bear Picnic",
+    "category": "baby-shower",
+    "alsoIn": [
+      "birthday"
+    ],
+    "subcategory": "teddy",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A huggable teddy on soft blue gingham.",
+    "tags": [
+      "teddy",
+      "blue",
+      "gingham",
+      "cute",
+      "boy"
+    ],
+    "featured": true,
+    "rank": 81,
+    "added": "2026-12-01",
+    "palette": [
+      "#F5FAFD",
+      "#BBD9EA",
+      "#FFFFFF",
+      "#8DBCD6",
+      "#5F9DBF"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "baby-shower-002",
+    "name": "Over the Rainbow",
+    "category": "baby-shower",
+    "alsoIn": [],
+    "subcategory": "boho",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "An earthy boho rainbow with soft shapes and daisies.",
+    "tags": [
+      "rainbow",
+      "boho",
+      "neutral",
+      "earthy",
+      "gender neutral"
+    ],
+    "featured": false,
+    "rank": 80,
+    "added": "2026-12-01",
+    "palette": [
+      "#FBF3EA",
+      "#F3D3C0",
+      "#E3C08E",
+      "#D5DDC8",
+      "#C9714F"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "baby-shower-003",
+    "name": "Sleepy Moon",
+    "category": "baby-shower",
+    "alsoIn": [
+      "naming-ceremony"
+    ],
+    "subcategory": "night",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A dozing moon, drifting clouds and a sky full of stars.",
+    "tags": [
+      "moon",
+      "stars",
+      "lilac",
+      "dreamy",
+      "night"
+    ],
+    "featured": false,
+    "rank": 79,
+    "added": "2026-12-01",
+    "palette": [
+      "#3E3A73",
+      "#7A6BB0",
+      "#DDBFE0",
+      "#F3E9FA",
+      "#E6D9F2"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "housewarming-001",
+    "name": "Home Sweet Home",
+    "category": "housewarming",
+    "alsoIn": [
+      "griha-pravesh"
+    ],
+    "subcategory": "illustrated",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A cosy little house with window boxes and an open invitation.",
+    "tags": [
+      "house",
+      "cosy",
+      "illustrated",
+      "warm"
+    ],
+    "featured": true,
+    "rank": 78,
+    "added": "2026-12-01",
+    "palette": [
+      "#DCEBEC",
+      "#FBF1E2",
+      "#D9E4C8",
+      "#BBD0A2",
+      "#8FB37B"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "housewarming-002",
+    "name": "Vintage Key",
+    "category": "housewarming",
+    "alsoIn": [],
+    "subcategory": "classic",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A gilded key on bottle green, for a front door worth showing off.",
+    "tags": [
+      "key",
+      "green",
+      "gold",
+      "classic",
+      "elegant"
+    ],
+    "featured": false,
+    "rank": 77,
+    "added": "2026-12-01",
+    "palette": [
+      "#17392F",
+      "#C9A45C",
+      "#F8F2E4",
+      "#4C7A62",
+      "#2F5545"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "housewarming-003",
+    "name": "Fresh Leaves",
+    "category": "housewarming",
+    "alsoIn": [
+      "party"
+    ],
+    "subcategory": "modern",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Bold colour blocks and a very happy house plant.",
+    "tags": [
+      "plant",
+      "modern",
+      "colour block",
+      "peach",
+      "green"
+    ],
+    "featured": false,
+    "rank": 76,
+    "added": "2026-12-01",
+    "palette": [
+      "#F7B89C",
+      "#1F4D45",
+      "#FBE9D7",
+      "#F2994A",
+      "#2E6F5E"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "griha-pravesh-001",
+    "name": "Kalash Blessing",
+    "category": "griha-pravesh",
+    "alsoIn": [
+      "housewarming",
+      "religious"
+    ],
+    "subcategory": "traditional",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A kalash under a marigold toran to welcome blessings home.",
+    "tags": [
+      "kalash",
+      "toran",
+      "traditional",
+      "red",
+      "hindi",
+      "puja"
+    ],
+    "featured": true,
+    "rank": 75,
+    "added": "2026-12-01",
+    "palette": [
+      "#FFF5DF",
+      "#E2711D",
+      "#A3222F",
+      "#E2A33B",
+      "#7A1430"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "mundan-001",
+    "name": "Saffron Mandala",
+    "category": "mundan",
+    "alsoIn": [
+      "religious"
+    ],
+    "subcategory": "traditional",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A half mandala rising like the morning sun over saffron.",
+    "tags": [
+      "mandala",
+      "saffron",
+      "traditional",
+      "mundan",
+      "child"
+    ],
+    "featured": false,
+    "rank": 74,
+    "added": "2026-12-01",
+    "palette": [
+      "#F9B233",
+      "#FCD27A",
+      "#FFF3DA",
+      "#D9531E",
+      "#8C2A12"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "naming-ceremony-001",
+    "name": "Lotus Cradle",
+    "category": "naming-ceremony",
+    "alsoIn": [
+      "baby-shower"
+    ],
+    "subcategory": "traditional",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A garlanded cradle and jasmine strings for the naamkaran.",
+    "tags": [
+      "cradle",
+      "lotus",
+      "pink",
+      "naamkaran",
+      "baby"
+    ],
+    "featured": true,
+    "rank": 73,
+    "added": "2026-12-01",
+    "palette": [
+      "#FCE4EA",
+      "#FFF9F1",
+      "#FFFFFF",
+      "#B83B6B",
+      "#4C8C6B"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "mehndi-001",
+    "name": "Henna Garden",
+    "category": "mehndi",
+    "alsoIn": [
+      "wedding"
+    ],
+    "subcategory": "henna",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "An intricate henna hand surrounded by paisleys.",
+    "tags": [
+      "henna",
+      "green",
+      "paisley",
+      "mustard",
+      "bride"
+    ],
+    "featured": true,
+    "rank": 72,
+    "added": "2026-12-01",
+    "palette": [
+      "#1E5B3E",
+      "#E9B44C",
+      "#F6E7BE",
+      "#C0762B",
+      "#7A3E14"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "sangeet-001",
+    "name": "Dhol Beats",
+    "category": "sangeet",
+    "alsoIn": [
+      "wedding",
+      "party"
+    ],
+    "subcategory": "musical",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A dhol, bright bunting and a magenta sky ready for dancing.",
+    "tags": [
+      "dhol",
+      "music",
+      "magenta",
+      "dance",
+      "night"
+    ],
+    "featured": true,
+    "rank": 71,
+    "added": "2026-12-01",
+    "palette": [
+      "#5E0F4F",
+      "#B0186B",
+      "#F0563F",
+      "#FFFFFF",
+      "#3A0830"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "haldi-001",
+    "name": "Marigold Morning",
+    "category": "haldi",
+    "alsoIn": [
+      "wedding"
+    ],
+    "subcategory": "floral",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Marigold strings and a bowl of haldi in pure sunshine yellow.",
+    "tags": [
+      "haldi",
+      "yellow",
+      "marigold",
+      "sunny",
+      "turmeric"
+    ],
+    "featured": true,
+    "rank": 70,
+    "added": "2026-12-01",
+    "palette": [
+      "#FFF6CF",
+      "#FFD84D",
+      "#D9731A",
+      "#8A4A0B",
+      "#A8480E"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "reception-001",
+    "name": "Peacock Reception",
+    "category": "reception",
+    "alsoIn": [
+      "wedding"
+    ],
+    "subcategory": "royal",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Peacock feathers and gold filigree on a deep teal night.",
+    "tags": [
+      "peacock",
+      "teal",
+      "gold",
+      "royal",
+      "reception"
+    ],
+    "featured": true,
+    "rank": 69,
+    "added": "2026-12-01",
+    "palette": [
+      "#0B5563",
+      "#062A38",
+      "#D4AF6A",
+      "#E9D8AF",
+      "#FFFFFF"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "graduation-001",
+    "name": "Hats Off",
+    "category": "graduation",
+    "alsoIn": [],
+    "subcategory": "classic",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A tossed cap and gold confetti for the class of the year.",
+    "tags": [
+      "graduation",
+      "cap",
+      "navy",
+      "gold",
+      "school"
+    ],
+    "featured": true,
+    "rank": 68,
+    "added": "2026-12-01",
+    "palette": [
+      "#F7F4EC",
+      "#1F2A44",
+      "#D4AF6A",
+      "#F3DC9B",
+      "#FFFFFF"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "retirement-001",
+    "name": "Smooth Sailing",
+    "category": "retirement",
+    "alsoIn": [],
+    "subcategory": "illustrated",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A sailboat heading into a well-earned sunset.",
+    "tags": [
+      "sailing",
+      "sea",
+      "sunset",
+      "retirement",
+      "calm"
+    ],
+    "featured": true,
+    "rank": 67,
+    "added": "2026-12-01",
+    "palette": [
+      "#FCE7D2",
+      "#F9C9A3",
+      "#184A63",
+      "#C2562A",
+      "#3D5666"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "corporate-001",
+    "name": "Skyline Summit",
+    "category": "corporate",
+    "alsoIn": [],
+    "subcategory": "conference",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A night skyline for launches, summits and annual dinners.",
+    "tags": [
+      "business",
+      "conference",
+      "city",
+      "navy",
+      "professional"
+    ],
+    "featured": true,
+    "rank": 66,
+    "added": "2026-12-01",
+    "palette": [
+      "#0E2036",
+      "#1E4468",
+      "#E98A5B",
+      "#1B3A58",
+      "#0B1B2E"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "corporate-002",
+    "name": "Clear Waters",
+    "category": "corporate",
+    "alsoIn": [],
+    "subcategory": "launch",
+    "type": "premium",
+    "width": 2100,
+    "height": 1500,
+    "orientation": "landscape",
+    "description": "A bright landscape card with flowing waves for a product launch.",
+    "tags": [
+      "business",
+      "launch",
+      "waves",
+      "teal",
+      "landscape",
+      "modern"
+    ],
+    "featured": false,
+    "rank": 65,
+    "added": "2026-12-01",
+    "palette": [
+      "#F4FBF9",
+      "#22577A",
+      "#3D6B80",
+      "#38A3A5",
+      "#10394F"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "festival-001",
+    "name": "Festival of Lights",
+    "category": "festival",
+    "alsoIn": [
+      "religious"
+    ],
+    "subcategory": "diwali",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Glowing diyas around a rangoli for a Diwali evening.",
+    "tags": [
+      "diwali",
+      "diya",
+      "rangoli",
+      "purple",
+      "lights",
+      "hindi"
+    ],
+    "featured": true,
+    "rank": 64,
+    "added": "2026-12-01",
+    "palette": [
+      "#6B1E5E",
+      "#2A0B38",
+      "#E23E6D",
+      "#7B1E57",
+      "#F9A620"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "festival-002",
+    "name": "Crescent & Lanterns",
+    "category": "festival",
+    "alsoIn": [],
+    "subcategory": "eid",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Golden lanterns and a crescent moon for an Eid gathering.",
+    "tags": [
+      "eid",
+      "lantern",
+      "moon",
+      "teal",
+      "gold",
+      "ramadan"
+    ],
+    "featured": false,
+    "rank": 63,
+    "added": "2026-12-01",
+    "palette": [
+      "#0D3B4C",
+      "#14606B",
+      "#F5E1A4",
+      "#B8893B",
+      "#F3DC9B"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "festival-003",
+    "name": "Pine & Baubles",
+    "category": "festival",
+    "alsoIn": [
+      "party"
+    ],
+    "subcategory": "christmas",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A full pine garland with baubles over warm cream.",
+    "tags": [
+      "christmas",
+      "pine",
+      "red",
+      "winter",
+      "holiday"
+    ],
+    "featured": false,
+    "rank": 62,
+    "added": "2026-12-01",
+    "palette": [
+      "#FBF5E9",
+      "#D9B45B",
+      "#2F6B4E",
+      "#A81E33",
+      "#3B4A41"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "religious-001",
+    "name": "Satyanarayan Puja",
+    "category": "religious",
+    "alsoIn": [
+      "griha-pravesh"
+    ],
+    "subcategory": "puja",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Fine gold linework and a single flame for a puja at home.",
+    "tags": [
+      "puja",
+      "diya",
+      "saffron",
+      "katha",
+      "hindi",
+      "traditional"
+    ],
+    "featured": true,
+    "rank": 61,
+    "added": "2026-12-01",
+    "palette": [
+      "#FFF9EC",
+      "#E2933B",
+      "#C2562A",
+      "#9C2F17",
+      "#5D3A22"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "religious-002",
+    "name": "Olive Wreath",
+    "category": "religious",
+    "alsoIn": [],
+    "subcategory": "christening",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A calm wreath of leaves for a baptism or first communion.",
+    "tags": [
+      "baptism",
+      "christening",
+      "communion",
+      "wreath",
+      "white",
+      "peaceful"
+    ],
+    "featured": false,
+    "rank": 60,
+    "added": "2026-12-01",
+    "palette": [
+      "#FDFDFA",
+      "#667F68",
+      "#3E5241",
+      "#B08A3E",
+      "#4C5B4E"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "party-001",
+    "name": "Tropical Pool Day",
+    "category": "party",
+    "alsoIn": [
+      "birthday"
+    ],
+    "subcategory": "summer",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Hibiscus and palm fronds framing a sunny pool party.",
+    "tags": [
+      "tropical",
+      "summer",
+      "pool",
+      "hibiscus",
+      "palm"
+    ],
+    "featured": true,
+    "rank": 59,
+    "added": "2026-12-01",
+    "palette": [
+      "#FFE8B8",
+      "#FFC2A6",
+      "#FF9A9A",
+      "#FFF3C9",
+      "#2E8B6B"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "party-002",
+    "name": "Wildflower Supper",
+    "category": "party",
+    "alsoIn": [
+      "birthday",
+      "retirement",
+      "housewarming"
+    ],
+    "subcategory": "garden",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A meadow in full bloom under a big quiet sky.",
+    "tags": [
+      "wildflower",
+      "garden",
+      "dinner",
+      "spring",
+      "meadow"
+    ],
+    "featured": false,
+    "rank": 58,
+    "added": "2026-12-01",
+    "palette": [
+      "#FFFDF6",
+      "#F3F6E4",
+      "#5C8D59",
+      "#2F4A38",
+      "#A83A1D"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "haldi-002",
+    "name": "Turmeric Terrace",
+    "category": "haldi",
+    "alsoIn": [
+      "wedding"
+    ],
+    "subcategory": "modern",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Clean type, a yellow palace arch and one perfect lotus.",
+    "tags": [
+      "haldi",
+      "yellow",
+      "modern",
+      "lotus",
+      "white"
+    ],
+    "featured": false,
+    "rank": 57,
+    "added": "2026-12-01",
+    "palette": [
+      "#FFFAEB",
+      "#F7B500",
+      "#FFC933",
+      "#FFFFFF",
+      "#F48FB1"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "mehndi-002",
+    "name": "Paisley Night",
+    "category": "mehndi",
+    "alsoIn": [
+      "sangeet"
+    ],
+    "subcategory": "evening",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Jewel-toned paisleys and glowing lanterns for an evening of henna.",
+    "tags": [
+      "mehndi",
+      "paisley",
+      "purple",
+      "lanterns",
+      "evening"
+    ],
+    "featured": false,
+    "rank": 56,
+    "added": "2026-12-01",
+    "palette": [
+      "#5B2A86",
+      "#2A1045",
+      "#F2A93B",
+      "#B0701A",
+      "#FFE3A8"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "sangeet-002",
+    "name": "Bollywood Marquee",
+    "category": "sangeet",
+    "alsoIn": [
+      "wedding",
+      "party"
+    ],
+    "subcategory": "retro",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A retro film-poster sunburst with the couple in the starring roles.",
+    "tags": [
+      "sangeet",
+      "bollywood",
+      "retro",
+      "red",
+      "cinema"
+    ],
+    "featured": false,
+    "rank": 55,
+    "added": "2026-12-01",
+    "palette": [
+      "#F6B63C",
+      "#EE8A2A",
+      "#B3202E",
+      "#FFE3A8",
+      "#5A1016"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "mundan-002",
+    "name": "Little Elephant",
+    "category": "mundan",
+    "alsoIn": [
+      "naming-ceremony",
+      "birthday"
+    ],
+    "subcategory": "illustrated",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A dressed-up baby elephant leads the way, for mundan or a first birthday.",
+    "tags": [
+      "mundan",
+      "elephant",
+      "child",
+      "mint",
+      "cute"
+    ],
+    "featured": false,
+    "rank": 54,
+    "added": "2026-12-01",
+    "palette": [
+      "#DDF1EA",
+      "#FFF7E6",
+      "#F9C74F",
+      "#2F7D6B",
+      "#C2263E"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "naming-ceremony-002",
+    "name": "Marigold & Moon",
+    "category": "naming-ceremony",
+    "alsoIn": [
+      "baby-shower"
+    ],
+    "subcategory": "modern",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A sleepy moon rocked by marigold strings on a dusk-blue sky.",
+    "tags": [
+      "naming",
+      "moon",
+      "marigold",
+      "boy",
+      "blue",
+      "namkaran"
+    ],
+    "featured": false,
+    "rank": 53,
+    "added": "2026-12-01",
+    "palette": [
+      "#1F3A5F",
+      "#4F7CAC",
+      "#F3D9B1",
+      "#FFFFFF",
+      "#FCE8B2"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "reception-002",
+    "name": "Blush & Gold",
+    "category": "reception",
+    "alsoIn": [
+      "wedding"
+    ],
+    "subcategory": "floral",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A slim gold arch with roses climbing one side.",
+    "tags": [
+      "reception",
+      "arch",
+      "roses",
+      "gold",
+      "romantic"
+    ],
+    "featured": false,
+    "rank": 52,
+    "added": "2026-12-01",
+    "palette": [
+      "#FFF8F5",
+      "#F9E6E1",
+      "#C9A45C",
+      "#7A5A55",
+      "#A5485B"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "graduation-002",
+    "name": "Laurel Honours",
+    "category": "graduation",
+    "alsoIn": [
+      "party"
+    ],
+    "subcategory": "elegant",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A portrait framed in laurels on deep college green.",
+    "tags": [
+      "graduation",
+      "laurel",
+      "green",
+      "gold",
+      "photo"
+    ],
+    "featured": false,
+    "rank": 51,
+    "added": "2026-12-01",
+    "palette": [
+      "#1D4D3B",
+      "#0E2C22",
+      "#C9A45C",
+      "#0B1F18",
+      "#07150F"
+    ],
+    "hasPhoto": true
+  },
+  {
+    "id": "retirement-002",
+    "name": "Open Road",
+    "category": "retirement",
+    "alsoIn": [
+      "party"
+    ],
+    "subcategory": "landscape",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A hot-air balloon over quiet hills: no meetings, all horizon.",
+    "tags": [
+      "retirement",
+      "mountains",
+      "balloon",
+      "travel",
+      "calm"
+    ],
+    "featured": false,
+    "rank": 50,
+    "added": "2026-12-01",
+    "palette": [
+      "#F6D9B8",
+      "#FBEFDD",
+      "#E3ECE2",
+      "#F28F5B",
+      "#C7D3CB"
+    ],
+    "hasPhoto": false
+  }
+]

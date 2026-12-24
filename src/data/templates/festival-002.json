@@ -1,0 +1,252 @@
+{
+  "id": "festival-002",
+  "name": "Crescent & Lanterns",
+  "category": "festival",
+  "alsoIn": [],
+  "subcategory": "eid",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Golden lanterns and a crescent moon for an Eid gathering.",
+  "tags": [
+    "eid",
+    "lantern",
+    "moon",
+    "teal",
+    "gold",
+    "ramadan"
+  ],
+  "featured": false,
+  "rank": 63,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Eid Mubarak"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "The Rahman Family"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Please join us for an Eid lunch"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-03-10"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "13:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Rahman Residence"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "19 Palm Grove, Richmond"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0159"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#0D3B4C"
+        },
+        {
+          "offset": 1,
+          "color": "#14606B"
+        }
+      ]
+    },
+    "pattern": {
+      "id": "jaali",
+      "color": "#F5E1A4",
+      "scale": 0.9,
+      "opacity": 0.07
+    }
+  },
+  "elements": [
+    {
+      "id": "stars-1",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": 50,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.4
+    },
+    {
+      "id": "crescent-2",
+      "type": "decoration",
+      "asset": "crescent",
+      "x": 470,
+      "y": 290,
+      "width": 560,
+      "height": 560
+    },
+    {
+      "id": "lantern-3",
+      "type": "decoration",
+      "asset": "lantern",
+      "x": 45,
+      "y": 4,
+      "width": 330,
+      "height": 792
+    },
+    {
+      "id": "lantern-4",
+      "type": "decoration",
+      "asset": "lantern",
+      "x": 1125,
+      "y": 4,
+      "width": 330,
+      "height": 792
+    },
+    {
+      "id": "lantern-5",
+      "type": "decoration",
+      "asset": "lantern",
+      "x": 335,
+      "y": -52,
+      "width": 210,
+      "height": 504
+    },
+    {
+      "id": "lantern-6",
+      "type": "decoration",
+      "asset": "lantern",
+      "x": 970,
+      "y": -82,
+      "width": 210,
+      "height": 504
+    },
+    {
+      "maxLines": 1,
+      "lineHeight": 1.05,
+      "width": 1340,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 80,
+      "y": 960,
+      "fontFamily": "Great Vibes",
+      "fontSize": 230,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.2,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{message}}\nwith {{hostName}}",
+      "x": 150,
+      "y": 1250,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 54,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "divider-9",
+      "type": "decoration",
+      "asset": "divider",
+      "x": 440,
+      "y": 1409,
+      "width": 620,
+      "height": 83,
+      "colors": {
+        "main": "#D4A72C"
+      }
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.2,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{eventDate}}\n{{eventTime}}",
+      "x": 150,
+      "y": 1510,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 56,
+      "fill": "#F5E1A4"
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.2,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}\nRSVP {{rsvp}}",
+      "x": 150,
+      "y": 1660,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 50,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "border-12",
+      "type": "border",
+      "style": "rounded",
+      "x": 65,
+      "y": 65,
+      "width": 1370,
+      "height": 1970,
+      "color": "#D4A72C",
+      "thickness": 5
+    }
+  ]
+}

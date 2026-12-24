@@ -1,0 +1,36 @@
+{
+  "currency": "INR",
+  "locale": "en-IN",
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "tagline": "Everything you need for a lovely card.",
+      "price": 0,
+      "period": "forever",
+      "status": "available",
+      "highlighted": false,
+      "features": ["All free templates", "Full editor with text, photos and artwork", "Standard downloads", "Designs saved in your browser"]
+    },
+    {
+      "id": "single",
+      "name": "Single Premium",
+      "tagline": "One special design for one special day.",
+      "price": 99,
+      "period": "per template",
+      "status": "coming-soon",
+      "highlighted": true,
+      "features": ["One premium template, yours to keep", "300 DPI and print-ready downloads", "No watermark", "Extra decorations for that design"]
+    },
+    {
+      "id": "monthly",
+      "name": "Premium Monthly",
+      "tagline": "For families and planners with a full calendar.",
+      "price": 199,
+      "period": "per month",
+      "status": "coming-soon",
+      "highlighted": false,
+      "features": ["Every premium template", "300 DPI and print-ready downloads", "All premium decorations", "Unlimited designs, subject to fair use"]
+    }
+  ]
+}

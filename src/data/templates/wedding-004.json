@@ -1,0 +1,230 @@
+{
+  "id": "wedding-004",
+  "name": "Royal Rajwada",
+  "category": "wedding",
+  "alsoIn": [
+    "reception"
+  ],
+  "subcategory": "indian",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Festive elephants beneath a palace arch and a marigold toran.",
+  "tags": [
+    "indian",
+    "maroon",
+    "gold",
+    "elephant",
+    "marigold",
+    "royal",
+    "hindi"
+  ],
+  "featured": true,
+  "rank": 91,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "brideName",
+      "label": "Bride's name",
+      "type": "text",
+      "value": "Ananya"
+    },
+    {
+      "key": "groomName",
+      "label": "Groom's name",
+      "type": "text",
+      "value": "Vikram"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Mr and Mrs Sharma"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-11-27"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "18:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Rajwada Palace"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "Lake Road, Udaipur"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Sharma family, 98765 00000"
+    }
+  ],
+  "background": {
+    "fill": "#7A1430",
+    "pattern": {
+      "id": "jaali",
+      "color": "#E9B44C",
+      "scale": 0.8,
+      "opacity": 0.14
+    }
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "jharokha",
+      "x": 105,
+      "y": 180,
+      "width": 1290,
+      "height": 1850,
+      "fill": "#FFF6E3"
+    },
+    {
+      "id": "border-2",
+      "type": "border",
+      "style": "palace",
+      "x": 135,
+      "y": 222,
+      "width": 1230,
+      "height": 1776,
+      "color": "#B8862F",
+      "thickness": 5
+    },
+    {
+      "id": "toran-3",
+      "type": "decoration",
+      "asset": "toran",
+      "x": -30,
+      "y": -29,
+      "width": 1560,
+      "height": 582
+    },
+    {
+      "id": "text-4",
+      "type": "text",
+      "text": "॥ श्री गणेशाय नमः ॥",
+      "x": 150,
+      "y": 640,
+      "width": 1200,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 54,
+      "fill": "#A3222F"
+    },
+    {
+      "width": 960,
+      "lineHeight": 1.25,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{hostName}}\nrequest the honour of your presence at the wedding of",
+      "x": 270,
+      "y": 730,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 48,
+      "fill": "#5D2A2A"
+    },
+    {
+      "lineHeight": 0.95,
+      "maxLines": 1,
+      "width": 1040,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{brideName}}",
+      "x": 230,
+      "y": 930,
+      "fontFamily": "Yatra One",
+      "fontSize": 190,
+      "fill": "#A3222F"
+    },
+    {
+      "id": "divider-7",
+      "type": "decoration",
+      "asset": "divider",
+      "x": 470,
+      "y": 1128,
+      "width": 560,
+      "height": 75,
+      "colors": {
+        "main": "#B8862F"
+      }
+    },
+    {
+      "lineHeight": 0.95,
+      "maxLines": 1,
+      "width": 1040,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{groomName}}",
+      "x": 230,
+      "y": 1200,
+      "fontFamily": "Yatra One",
+      "fontSize": 190,
+      "fill": "#A3222F"
+    },
+    {
+      "lineHeight": 1.2,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{eventDate}}\n{{eventTime}} onwards",
+      "x": 150,
+      "y": 1428,
+      "width": 1200,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 52,
+      "fill": "#5D2A2A"
+    },
+    {
+      "width": 1080,
+      "maxLines": 2,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{venue}}, {{address}}",
+      "x": 210,
+      "y": 1566,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 46,
+      "fill": "#5D2A2A"
+    },
+    {
+      "id": "elephant-11",
+      "type": "decoration",
+      "asset": "elephant",
+      "x": 135,
+      "y": 1625,
+      "width": 470,
+      "height": 371
+    },
+    {
+      "id": "elephant-12",
+      "type": "decoration",
+      "asset": "elephant",
+      "x": 895,
+      "y": 1625,
+      "width": 470,
+      "height": 371,
+      "flipX": true
+    },
+    {
+      "id": "lotus-13",
+      "type": "decoration",
+      "asset": "lotus",
+      "x": 625,
+      "y": 1802,
+      "width": 250,
+      "height": 156
+    }
+  ]
+}

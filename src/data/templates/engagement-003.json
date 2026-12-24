@@ -1,0 +1,205 @@
+{
+  "id": "engagement-003",
+  "name": "Champagne & Lights",
+  "category": "engagement",
+  "alsoIn": [
+    "anniversary",
+    "party"
+  ],
+  "subcategory": "evening",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "String lights overhead and two glasses mid-toast.",
+  "tags": [
+    "champagne",
+    "lights",
+    "navy",
+    "evening",
+    "toast"
+  ],
+  "featured": false,
+  "rank": 86,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "partnerOne",
+      "label": "First name",
+      "type": "text",
+      "value": "Emma"
+    },
+    {
+      "key": "partnerTwo",
+      "label": "Second name",
+      "type": "text",
+      "value": "Ravi"
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Raise a glass"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-06-19"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "19:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Rooftop at The Quay"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "12 Marina Walk, Vancouver"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0164"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#1A2238"
+        },
+        {
+          "offset": 0.5,
+          "color": "#2F3557"
+        },
+        {
+          "offset": 1,
+          "color": "#5C4B6E"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "stars-1",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": -30,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.6
+    },
+    {
+      "id": "string-lights-2",
+      "type": "decoration",
+      "asset": "string-lights",
+      "x": -20,
+      "y": -19,
+      "width": 1540,
+      "height": 339,
+      "colors": {
+        "dark": "#0F1424"
+      }
+    },
+    {
+      "id": "string-lights-3",
+      "type": "decoration",
+      "asset": "string-lights",
+      "x": -200,
+      "y": 121,
+      "width": 1900,
+      "height": 418,
+      "colors": {
+        "dark": "#0F1424"
+      },
+      "opacity": 0.7
+    },
+    {
+      "id": "champagne-4",
+      "type": "decoration",
+      "asset": "champagne",
+      "x": 470,
+      "y": 468,
+      "width": 560,
+      "height": 665
+    },
+    {
+      "italic": true,
+      "lineHeight": 1,
+      "maxLines": 1,
+      "width": 1300,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 100,
+      "y": 1200,
+      "fontFamily": "Playfair Display",
+      "fontSize": 190,
+      "fill": "#FFE9BF"
+    },
+    {
+      "width": 1240,
+      "maxLines": 1,
+      "id": "text-6",
+      "type": "text",
+      "text": "to {{partnerOne}} & {{partnerTwo}}, newly engaged",
+      "x": 130,
+      "y": 1430,
+      "fontFamily": "Playfair Display",
+      "fontSize": 58,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "divider-7",
+      "type": "decoration",
+      "asset": "divider",
+      "x": 490,
+      "y": 1528,
+      "width": 520,
+      "height": 69,
+      "colors": {
+        "main": "#E8C67E"
+      }
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 130,
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{eventDate}}",
+      "x": 150,
+      "y": 1622,
+      "width": 1200,
+      "fontFamily": "Jost",
+      "fontSize": 44,
+      "fill": "#FFE9BF"
+    },
+    {
+      "lineHeight": 1.4,
+      "width": 1300,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{eventTime}}\n{{venue}}, {{address}}\nRSVP {{rsvp}}",
+      "x": 100,
+      "y": 1700,
+      "fontFamily": "Jost",
+      "fontSize": 46,
+      "fill": "#E6E3F0"
+    }
+  ]
+}
