@@ -1,0 +1,177 @@
+{
+  "id": "engagement-004",
+  "name": "Big Ampersand",
+  "category": "engagement",
+  "alsoIn": [],
+  "subcategory": "modern",
+  "type": "free",
+  "width": 1500,
+  "height": 1500,
+  "orientation": "square",
+  "description": "A square, type-led card built around one oversized ampersand.",
+  "tags": [
+    "bold",
+    "typography",
+    "square",
+    "coral",
+    "modern"
+  ],
+  "featured": false,
+  "rank": 85,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "partnerOne",
+      "label": "First name",
+      "type": "text",
+      "value": "Zoe"
+    },
+    {
+      "key": "partnerTwo",
+      "label": "Second name",
+      "type": "text",
+      "value": "Aman"
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "We are engaged"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-03-27"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "17:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Foundry Hall"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "300 Railway Street"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "zoeandaman@example.com"
+    }
+  ],
+  "background": {
+    "fill": "#FF6B57"
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 750,
+      "height": 1500,
+      "fill": "#FFC9BE"
+    },
+    {
+      "id": "shape-2",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 290,
+      "y": 290,
+      "width": 920,
+      "height": 920,
+      "fill": "#1E2A5A"
+    },
+    {
+      "width": 900,
+      "lineHeight": 0.95,
+      "id": "text-3",
+      "type": "text",
+      "text": "&",
+      "x": 300,
+      "y": 306,
+      "fontFamily": "Abril Fatface",
+      "fontSize": 780,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 90,
+      "width": 700,
+      "align": "left",
+      "lineHeight": 1,
+      "maxLines": 1,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{partnerOne}}",
+      "y": 84,
+      "fontFamily": "Abril Fatface",
+      "fontSize": 190,
+      "fill": "#1E2A5A"
+    },
+    {
+      "x": 710,
+      "width": 700,
+      "align": "right",
+      "lineHeight": 1,
+      "maxLines": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{partnerTwo}}",
+      "y": 1206,
+      "fontFamily": "Abril Fatface",
+      "fontSize": 190,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 860,
+      "width": 550,
+      "align": "right",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 120,
+      "fontFamily": "Jost",
+      "fontSize": 52,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 860,
+      "width": 550,
+      "align": "right",
+      "lineHeight": 1.25,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{eventDate:long}}\n{{eventTime}}",
+      "y": 190,
+      "fontFamily": "Jost",
+      "fontSize": 46,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 90,
+      "width": 600,
+      "align": "left",
+      "lineHeight": 1.28,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}\n{{rsvp}}",
+      "y": 1240,
+      "fontFamily": "Jost",
+      "fontSize": 42,
+      "fill": "#1E2A5A"
+    }
+  ]
+}

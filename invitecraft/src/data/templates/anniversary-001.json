@@ -1,0 +1,288 @@
+{
+  "id": "anniversary-001",
+  "name": "Golden Laurels",
+  "category": "anniversary",
+  "alsoIn": [],
+  "subcategory": "golden",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A classic crest of laurels around the years you are celebrating.",
+  "tags": [
+    "gold",
+    "laurel",
+    "classic",
+    "50th",
+    "cream"
+  ],
+  "featured": true,
+  "rank": 84,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "personName",
+      "label": "Person's name",
+      "type": "text",
+      "value": "Margaret & Thomas"
+    },
+    {
+      "key": "years",
+      "label": "Years together",
+      "type": "text",
+      "value": "50"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Their children and grandchildren"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-07-03"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "13:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Lakeside Country Club"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "600 Shore Drive, Kelowna"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Helen, 250 555 0106"
+    }
+  ],
+  "background": {
+    "fill": "#FBF6EA"
+  },
+  "elements": [
+    {
+      "id": "border-1",
+      "type": "border",
+      "style": "notched",
+      "x": 80,
+      "y": 80,
+      "width": 1340,
+      "height": 1940,
+      "color": "#BF9545",
+      "thickness": 5
+    },
+    {
+      "id": "flourish-2",
+      "type": "decoration",
+      "asset": "flourish",
+      "x": 128,
+      "y": 128,
+      "width": 270,
+      "height": 270,
+      "flipX": false,
+      "flipY": false,
+      "colors": {
+        "main": "#BF9545"
+      }
+    },
+    {
+      "id": "flourish-3",
+      "type": "decoration",
+      "asset": "flourish",
+      "x": 1102,
+      "y": 128,
+      "width": 270,
+      "height": 270,
+      "flipX": true,
+      "flipY": false,
+      "colors": {
+        "main": "#BF9545"
+      }
+    },
+    {
+      "id": "flourish-4",
+      "type": "decoration",
+      "asset": "flourish",
+      "x": 128,
+      "y": 1702,
+      "width": 270,
+      "height": 270,
+      "flipX": false,
+      "flipY": true,
+      "colors": {
+        "main": "#BF9545"
+      }
+    },
+    {
+      "id": "flourish-5",
+      "type": "decoration",
+      "asset": "flourish",
+      "x": 1102,
+      "y": 1702,
+      "width": 270,
+      "height": 270,
+      "flipX": true,
+      "flipY": true,
+      "colors": {
+        "main": "#BF9545"
+      }
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 280,
+      "id": "text-6",
+      "type": "text",
+      "text": "Celebrating",
+      "x": 150,
+      "y": 300,
+      "width": 1200,
+      "fontFamily": "Cinzel",
+      "fontSize": 46,
+      "fill": "#7B612C"
+    },
+    {
+      "bold": true,
+      "lineHeight": 0.95,
+      "maxLines": 1,
+      "width": 900,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{years}}",
+      "x": 300,
+      "y": 400,
+      "fontFamily": "Playfair Display",
+      "fontSize": 460,
+      "fill": {
+        "type": "linear",
+        "angle": 12,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#8F6420"
+          },
+          {
+            "offset": 0.25,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.5,
+            "color": "#A87A2C"
+          },
+          {
+            "offset": 0.75,
+            "color": "#D4AC5A"
+          },
+          {
+            "offset": 1,
+            "color": "#8F6420"
+          }
+        ]
+      }
+    },
+    {
+      "id": "laurel-8",
+      "type": "decoration",
+      "asset": "laurel",
+      "x": 250,
+      "y": 527,
+      "width": 1000,
+      "height": 467,
+      "colors": {
+        "leaf": "#BF9545",
+        "stem": "#94702A"
+      }
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 200,
+      "maxLines": 1,
+      "id": "text-9",
+      "type": "text",
+      "text": "years of marriage",
+      "x": 150,
+      "y": 1020,
+      "width": 1200,
+      "fontFamily": "Cinzel",
+      "fontSize": 46,
+      "fill": "#7B612C"
+    },
+    {
+      "lineHeight": 1.05,
+      "maxLines": 1,
+      "width": 1240,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{personName}}",
+      "x": 130,
+      "y": 1120,
+      "fontFamily": "Great Vibes",
+      "fontSize": 150,
+      "fill": "#5A4213"
+    },
+    {
+      "italic": true,
+      "lineHeight": 1.2,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{hostName}}\ninvite you to an afternoon in their honour",
+      "x": 150,
+      "y": 1330,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 50,
+      "fill": "#5A4213"
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 60,
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-12",
+      "type": "text",
+      "text": "{{eventDate}}",
+      "x": 150,
+      "y": 1490,
+      "width": 1200,
+      "fontFamily": "Cinzel",
+      "fontSize": 46,
+      "fill": "#94702A"
+    },
+    {
+      "lineHeight": 1.22,
+      "id": "text-13",
+      "type": "text",
+      "text": "{{eventTime}}\n{{venue}}\n{{address}}",
+      "x": 150,
+      "y": 1570,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 50,
+      "fill": "#5A4213"
+    },
+    {
+      "bold": true,
+      "width": 900,
+      "id": "text-14",
+      "type": "text",
+      "text": "RSVP {{rsvp}}",
+      "x": 300,
+      "y": 1782,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 46,
+      "fill": "#94702A"
+    }
+  ]
+}

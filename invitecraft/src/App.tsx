@@ -1,0 +1,51 @@
+import { lazy, Suspense } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import { PageLoader } from './components/common/PageLoader';
+import { SiteLayout } from './components/layout/SiteLayout';
+import { TooltipProvider } from './components/ui/tooltip';
+import { useSeo } from './hooks/useSeo';
+import { AboutPage } from './pages/About/AboutPage';
+import { CategoriesPage } from './pages/Categories/CategoriesPage';
+import { ContactPage } from './pages/Contact/ContactPage';
+import { FaqPage } from './pages/Faq/FaqPage';
+import { HomePage } from './pages/Home/HomePage';
+import { PrivacyPage } from './pages/Legal/PrivacyPage';
+import { TermsPage } from './pages/Legal/TermsPage';
+import { MyDesignsPage } from './pages/MyDesigns/MyDesignsPage';
+import { NotFoundPage } from './pages/NotFound/NotFoundPage';
+import { PricingPage } from './pages/Pricing/PricingPage';
+import { TemplateDetailsPage } from './pages/Templates/TemplateDetailsPage';
+import { TemplatesPage } from './pages/Templates/TemplatesPage';
+
+// The editor brings in Fabric.js, so it loads only when someone opens it.
+const EditorPage = lazy(() => import('./pages/Editor/EditorPage'));
+
+export function App() {
+  useSeo();
+  return (
+    <TooltipProvider delayDuration={350}>
+      <Routes>
+        <Route path="/editor" element={<Suspense fallback={<PageLoader label="Opening the editor" />}><EditorRoute /></Suspense>} />
+        <Route element={<SiteLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="/templates" element={<TemplatesPage />} />
+          <Route path="/templates/:id" element={<TemplateDetailsPage />} />
+          <Route path="/categories" element={<CategoriesPage />} />
+          <Route path="/categories/:category" element={<TemplatesPage />} />
+          <Route path="/my-designs" element={<MyDesignsPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/faq" element={<FaqPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+      <Toaster position="bottom-center" toastOptions={{ style: { fontFamily: 'var(--font-sans)', borderRadius: '1rem' } }} />
+    </TooltipProvider>
+  );
+}
+
+const EditorRoute = () => (import.meta.env.SSR ? <PageLoader label="Opening the editor" /> : <EditorPage />);

@@ -1,0 +1,183 @@
+{
+  "id": "religious-002",
+  "name": "Olive Wreath",
+  "category": "religious",
+  "alsoIn": [],
+  "subcategory": "christening",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A calm wreath of leaves for a baptism or first communion.",
+  "tags": [
+    "baptism",
+    "christening",
+    "communion",
+    "wreath",
+    "white",
+    "peaceful"
+  ],
+  "featured": false,
+  "rank": 60,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Baptism"
+    },
+    {
+      "key": "personName",
+      "label": "Person's name",
+      "type": "text",
+      "value": "Lucas James"
+    },
+    {
+      "key": "parents",
+      "label": "Parents' names",
+      "type": "text",
+      "value": "Marie & Paul Dubois"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-05-09"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "11:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "St Andrew’s Church"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "1010 Hill Street, Vancouver"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0141"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Lunch in the garden afterwards."
+    }
+  ],
+  "background": {
+    "fill": "#FDFDFA"
+  },
+  "elements": [
+    {
+      "id": "leaf-wreath-1",
+      "type": "decoration",
+      "asset": "leaf-wreath",
+      "x": 130,
+      "y": 150,
+      "width": 1240,
+      "height": 1240
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 140,
+      "width": 760,
+      "maxLines": 1,
+      "id": "text-2",
+      "type": "text",
+      "text": "The {{eventName}} of",
+      "x": 370,
+      "y": 560,
+      "fontFamily": "Cinzel",
+      "fontSize": 46,
+      "fill": "#667F68"
+    },
+    {
+      "width": 800,
+      "lineHeight": 0.95,
+      "maxLines": 2,
+      "id": "text-3",
+      "type": "text",
+      "text": "{{personName}}",
+      "x": 350,
+      "y": 640,
+      "fontFamily": "Pinyon Script",
+      "fontSize": 170,
+      "fill": "#3E5241"
+    },
+    {
+      "bold": true,
+      "width": 700,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{eventDate:dots}}",
+      "x": 400,
+      "y": 1050,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 50,
+      "fill": "#B08A3E"
+    },
+    {
+      "italic": true,
+      "width": 1000,
+      "lineHeight": 1.15,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{parents}} invite you to celebrate this day with them",
+      "x": 250,
+      "y": 1440,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 54,
+      "fill": "#4C5B4E"
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.2,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventDate}}\n{{eventTime}}",
+      "x": 150,
+      "y": 1600,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 54,
+      "fill": "#3E5241"
+    },
+    {
+      "lineHeight": 1.2,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}",
+      "x": 150,
+      "y": 1740,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 50,
+      "fill": "#4C5B4E"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{message}}  RSVP {{rsvp}}",
+      "x": 150,
+      "y": 1886,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 44,
+      "fill": "#667F68"
+    }
+  ]
+}

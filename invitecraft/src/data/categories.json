@@ -1,0 +1,21 @@
+[
+  { "id": "birthday", "name": "Birthday", "group": "celebrations", "description": "Cakes, dinosaurs, disco balls and milestone numbers.", "icon": "cake", "color": "#E23E6D" },
+  { "id": "wedding", "name": "Wedding", "group": "celebrations", "description": "Florals, deco gold and palace arches for the big day.", "icon": "church", "color": "#A5485B" },
+  { "id": "engagement", "name": "Engagement", "group": "celebrations", "description": "Tell everyone you said yes.", "icon": "gem", "color": "#0E4A50" },
+  { "id": "anniversary", "name": "Anniversary", "group": "celebrations", "description": "Ten springs, silver years and golden jubilees.", "icon": "heart", "color": "#BF9545" },
+  { "id": "baby-shower", "name": "Baby Shower", "group": "celebrations", "description": "Teddies, rainbows and sleepy moons.", "icon": "baby", "color": "#5F9DBF" },
+  { "id": "housewarming", "name": "Housewarming", "group": "celebrations", "description": "New keys, new neighbours, first party.", "icon": "house", "color": "#B5533C" },
+  { "id": "graduation", "name": "Graduation", "group": "occasions", "description": "Caps in the air for the class of the year.", "icon": "graduation-cap", "color": "#1F2A44" },
+  { "id": "retirement", "name": "Retirement", "group": "occasions", "description": "A proper send-off after a long career.", "icon": "sailboat", "color": "#2A6F8E" },
+  { "id": "corporate", "name": "Corporate Events", "group": "occasions", "description": "Summits, launches and annual dinners.", "icon": "building", "color": "#22577A" },
+  { "id": "festival", "name": "Festivals", "group": "occasions", "description": "Diwali, Eid, Christmas and more.", "icon": "sparkles", "color": "#6B1E5E" },
+  { "id": "religious", "name": "Religious Ceremonies", "group": "occasions", "description": "Pujas, baptisms and quiet blessings.", "icon": "flame", "color": "#C2562A" },
+  { "id": "party", "name": "General Parties", "group": "occasions", "description": "Pool days, suppers and any excuse to gather.", "icon": "party-popper", "color": "#1F7A5C" },
+  { "id": "griha-pravesh", "name": "Griha Pravesh", "group": "indian", "description": "Kalash and toran to bless a new home.", "icon": "door-open", "color": "#A3222F" },
+  { "id": "mundan", "name": "Mundan Ceremony", "group": "indian", "description": "Saffron and mandalas for a first haircut.", "icon": "sun", "color": "#D9531E" },
+  { "id": "naming-ceremony", "name": "Naming Ceremony", "group": "indian", "description": "Garlanded cradles for the naamkaran.", "icon": "flower", "color": "#B83B6B" },
+  { "id": "mehndi", "name": "Mehndi", "group": "indian", "description": "Henna, paisley and shades of green.", "icon": "hand", "color": "#1E5B3E" },
+  { "id": "sangeet", "name": "Sangeet", "group": "indian", "description": "Dhol beats and a night of dancing.", "icon": "music", "color": "#B0186B" },
+  { "id": "haldi", "name": "Haldi", "group": "indian", "description": "Marigolds and sunshine yellow.", "icon": "flower-2", "color": "#D9731A" },
+  { "id": "reception", "name": "Wedding Reception", "group": "indian", "description": "Peacock teal and gold for the grand evening.", "icon": "crown", "color": "#0B5563" }
+]

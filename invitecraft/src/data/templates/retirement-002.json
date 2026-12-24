@@ -1,0 +1,226 @@
+{
+  "id": "retirement-002",
+  "name": "Open Road",
+  "category": "retirement",
+  "alsoIn": [
+    "party"
+  ],
+  "subcategory": "landscape",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A hot-air balloon over quiet hills: no meetings, all horizon.",
+  "tags": [
+    "retirement",
+    "mountains",
+    "balloon",
+    "travel",
+    "calm"
+  ],
+  "featured": false,
+  "rank": 50,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "No more Mondays"
+    },
+    {
+      "key": "personName",
+      "label": "Person's name",
+      "type": "text",
+      "value": "Patricia Gomez"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Join us to celebrate 28 years and wish her well on the next adventure."
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-09-10"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "16:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Cedar Lodge"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "900 Ridge Road, Squamish"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Leo, 604 555 0151"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#F6D9B8"
+        },
+        {
+          "offset": 0.5,
+          "color": "#FBEFDD"
+        },
+        {
+          "offset": 1,
+          "color": "#E3ECE2"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 940,
+      "y": 180,
+      "width": 360,
+      "height": 360,
+      "fill": "#F28F5B",
+      "opacity": 0.8
+    },
+    {
+      "id": "hills-2",
+      "type": "decoration",
+      "asset": "hills",
+      "x": -30,
+      "y": 1403,
+      "width": 1560,
+      "height": 645,
+      "colors": {
+        "light": "#C7D3CB",
+        "main": "#8FAAA0",
+        "dark": "#3E6660",
+        "accent": "#24504D"
+      }
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 2060,
+      "width": 1500,
+      "height": 60,
+      "fill": "#24504D"
+    },
+    {
+      "id": "hot-air-balloon-4",
+      "type": "decoration",
+      "asset": "hot-air-balloon",
+      "x": 890,
+      "y": 409,
+      "width": 480,
+      "height": 702,
+      "colors": {
+        "main": "#C8553D",
+        "dark": "#8E3323",
+        "accent": "#F9E3C4",
+        "basket": "#6B4A33"
+      }
+    },
+    {
+      "id": "cloud-5",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 1170,
+      "y": 1083,
+      "width": 320,
+      "height": 174,
+      "opacity": 0.85
+    },
+    {
+      "x": 120,
+      "width": 760,
+      "align": "left",
+      "lineHeight": 0.88,
+      "maxLines": 3,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 260,
+      "fontFamily": "DM Serif Display",
+      "fontSize": 210,
+      "fill": "#24504D"
+    },
+    {
+      "x": 124,
+      "width": 720,
+      "align": "left",
+      "italic": true,
+      "maxLines": 2,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{personName}} is retiring",
+      "y": 800,
+      "fontFamily": "DM Serif Display",
+      "fontSize": 64,
+      "fill": "#C8553D"
+    },
+    {
+      "x": 124,
+      "width": 660,
+      "align": "left",
+      "lineHeight": 1.25,
+      "maxLines": 4,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{message}}",
+      "y": 960,
+      "fontFamily": "Jost",
+      "fontSize": 48,
+      "fill": "#3F5552"
+    },
+    {
+      "x": 124,
+      "width": 1250,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}",
+      "y": 1856,
+      "fontFamily": "Jost",
+      "fontSize": 50,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 124,
+      "width": 1250,
+      "align": "left",
+      "lineHeight": 1.3,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{venue}}, {{address}}\nRSVP {{rsvp}}",
+      "y": 1928,
+      "fontFamily": "Jost",
+      "fontSize": 44,
+      "fill": "#FFFFFF"
+    }
+  ]
+}

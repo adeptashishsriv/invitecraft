@@ -1,0 +1,227 @@
+{
+  "id": "haldi-001",
+  "name": "Marigold Morning",
+  "category": "haldi",
+  "alsoIn": [
+    "wedding"
+  ],
+  "subcategory": "floral",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Marigold strings and a bowl of haldi in pure sunshine yellow.",
+  "tags": [
+    "haldi",
+    "yellow",
+    "marigold",
+    "sunny",
+    "turmeric"
+  ],
+  "featured": true,
+  "rank": 70,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Haldi"
+    },
+    {
+      "key": "brideName",
+      "label": "Bride's name",
+      "type": "text",
+      "value": "Pooja"
+    },
+    {
+      "key": "groomName",
+      "label": "Groom's name",
+      "type": "text",
+      "value": "Nikhil"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-11-26"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "10:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Sunrise Terrace"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "Banjara Hills, Hyderabad"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "98765 00006"
+    },
+    {
+      "key": "dressCode",
+      "label": "Dress code",
+      "type": "text",
+      "value": "Wear yellow"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FFF6CF"
+        },
+        {
+          "offset": 1,
+          "color": "#FFD84D"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "marigold-string-1",
+      "type": "decoration",
+      "asset": "marigold-string",
+      "x": -30,
+      "y": -54,
+      "width": 400,
+      "height": 1429
+    },
+    {
+      "id": "marigold-string-2",
+      "type": "decoration",
+      "asset": "marigold-string",
+      "x": 1130,
+      "y": -54,
+      "width": 400,
+      "height": 1429,
+      "flipX": true
+    },
+    {
+      "bold": true,
+      "lineHeight": 0.85,
+      "width": 800,
+      "id": "text-3",
+      "type": "text",
+      "text": "हल्दी",
+      "x": 350,
+      "y": 300,
+      "fontFamily": "Baloo 2",
+      "fontSize": 330,
+      "fill": "#D9731A"
+    },
+    {
+      "bold": true,
+      "width": 800,
+      "maxLines": 1,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{eventName}} ceremony",
+      "x": 350,
+      "y": 640,
+      "fontFamily": "Dancing Script",
+      "fontSize": 84,
+      "fill": "#8A4A0B"
+    },
+    {
+      "bold": true,
+      "width": 760,
+      "lineHeight": 0.92,
+      "maxLines": 3,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{brideName}}\n&\n{{groomName}}",
+      "x": 370,
+      "y": 800,
+      "fontFamily": "Baloo 2",
+      "fontSize": 110,
+      "fill": "#8A4A0B"
+    },
+    {
+      "id": "haldi-bowl-6",
+      "type": "decoration",
+      "asset": "haldi-bowl",
+      "x": 420,
+      "y": 1196,
+      "width": 660,
+      "height": 508
+    },
+    {
+      "id": "marigold-7",
+      "type": "decoration",
+      "asset": "marigold",
+      "x": 285,
+      "y": 1515,
+      "width": 190,
+      "height": 190
+    },
+    {
+      "id": "marigold-8",
+      "type": "decoration",
+      "asset": "marigold",
+      "x": 1045,
+      "y": 1535,
+      "width": 170,
+      "height": 170
+    },
+    {
+      "id": "marigold-9",
+      "type": "decoration",
+      "asset": "marigold",
+      "x": 1205,
+      "y": 1485,
+      "width": 110,
+      "height": 110
+    },
+    {
+      "id": "marigold-10",
+      "type": "decoration",
+      "asset": "marigold",
+      "x": 205,
+      "y": 1485,
+      "width": 110,
+      "height": 110
+    },
+    {
+      "bold": true,
+      "width": 1340,
+      "maxLines": 1,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}",
+      "x": 80,
+      "y": 1740,
+      "fontFamily": "Baloo 2",
+      "fontSize": 54,
+      "fill": "#A8480E"
+    },
+    {
+      "lineHeight": 1.12,
+      "width": 1300,
+      "id": "text-12",
+      "type": "text",
+      "text": "{{venue}}, {{address}}\n{{dressCode}}  ·  {{rsvp}}",
+      "x": 100,
+      "y": 1820,
+      "fontFamily": "Baloo 2",
+      "fontSize": 48,
+      "fill": "#6E3B0A"
+    }
+  ]
+}

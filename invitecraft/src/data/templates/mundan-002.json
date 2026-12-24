@@ -1,0 +1,194 @@
+{
+  "id": "mundan-002",
+  "name": "Little Elephant",
+  "category": "mundan",
+  "alsoIn": [
+    "naming-ceremony",
+    "birthday"
+  ],
+  "subcategory": "illustrated",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A dressed-up baby elephant leads the way, for mundan or a first birthday.",
+  "tags": [
+    "mundan",
+    "elephant",
+    "child",
+    "mint",
+    "cute"
+  ],
+  "featured": false,
+  "rank": 54,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Mundan Ceremony"
+    },
+    {
+      "key": "personName",
+      "label": "Person's name",
+      "type": "text",
+      "value": "Vihaan"
+    },
+    {
+      "key": "parents",
+      "label": "Parents' names",
+      "type": "text",
+      "value": "Ritu & Sameer"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-03-21"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "10:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Ganga Ghat Pavilion"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "Haridwar"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "98765 00012"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Lunch and blessings to follow."
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#DDF1EA"
+        },
+        {
+          "offset": 1,
+          "color": "#FFF7E6"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 330,
+      "y": 290,
+      "width": 840,
+      "height": 840,
+      "fill": "#F9C74F",
+      "opacity": 0.55
+    },
+    {
+      "id": "toran-2",
+      "type": "decoration",
+      "asset": "toran",
+      "x": -30,
+      "y": -76,
+      "width": 1560,
+      "height": 582
+    },
+    {
+      "id": "elephant-3",
+      "type": "decoration",
+      "asset": "elephant",
+      "x": 310,
+      "y": 441,
+      "width": 860,
+      "height": 679
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 180,
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 150,
+      "y": 1200,
+      "width": 1200,
+      "fontFamily": "Baloo 2",
+      "fontSize": 52,
+      "fill": "#2F7D6B"
+    },
+    {
+      "bold": true,
+      "lineHeight": 0.95,
+      "maxLines": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{personName}}",
+      "x": 150,
+      "y": 1260,
+      "width": 1200,
+      "fontFamily": "Baloo 2",
+      "fontSize": 210,
+      "fill": "#C2263E"
+    },
+    {
+      "maxLines": 1,
+      "width": 1260,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{parents}} invite you to bless their little one",
+      "x": 120,
+      "y": 1500,
+      "fontFamily": "Baloo 2",
+      "fontSize": 54,
+      "fill": "#3E4C59"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1300,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}",
+      "x": 100,
+      "y": 1590,
+      "fontFamily": "Baloo 2",
+      "fontSize": 56,
+      "fill": "#C2263E"
+    },
+    {
+      "lineHeight": 1.12,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{venue}}, {{address}}\n{{message}}\nRSVP {{rsvp}}",
+      "x": 150,
+      "y": 1680,
+      "width": 1200,
+      "fontFamily": "Baloo 2",
+      "fontSize": 50,
+      "fill": "#3E4C59"
+    }
+  ]
+}

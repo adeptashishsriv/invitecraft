@@ -1,0 +1,180 @@
+{
+  "id": "housewarming-003",
+  "name": "Fresh Leaves",
+  "category": "housewarming",
+  "alsoIn": [
+    "party"
+  ],
+  "subcategory": "modern",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Bold colour blocks and a very happy house plant.",
+  "tags": [
+    "plant",
+    "modern",
+    "colour block",
+    "peach",
+    "green"
+  ],
+  "featured": false,
+  "rank": 76,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "New Nest Party"
+    },
+    {
+      "key": "family",
+      "label": "Family name",
+      "type": "text",
+      "value": "Kai + Tara"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-06-12"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "16:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Apartment 1204"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "55 Skyline Avenue, Burnaby"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Text Tara, 604 555 0126"
+    }
+  ],
+  "background": {
+    "fill": "#F7B89C"
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 1390,
+      "width": 1500,
+      "height": 710,
+      "fill": "#1F4D45"
+    },
+    {
+      "id": "shape-2",
+      "type": "shape",
+      "shape": "arch",
+      "x": 700,
+      "y": 420,
+      "width": 640,
+      "height": 970,
+      "fill": "#FBE9D7"
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 830,
+      "y": 560,
+      "width": 240,
+      "height": 240,
+      "fill": "#F2994A"
+    },
+    {
+      "id": "monstera-4",
+      "type": "decoration",
+      "asset": "monstera",
+      "x": 1090,
+      "y": 74,
+      "width": 480,
+      "height": 512,
+      "angle": 32,
+      "colors": {
+        "leaf": "#2E6F5E",
+        "stem": "#A9D3BE"
+      }
+    },
+    {
+      "id": "potted-plant-5",
+      "type": "decoration",
+      "asset": "potted-plant",
+      "x": 740,
+      "y": 794,
+      "width": 560,
+      "height": 933
+    },
+    {
+      "x": 120,
+      "width": 700,
+      "align": "left",
+      "lineHeight": 0.88,
+      "maxLines": 3,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 150,
+      "fontFamily": "Abril Fatface",
+      "fontSize": 205,
+      "fill": "#1F4D45"
+    },
+    {
+      "x": 124,
+      "width": 520,
+      "align": "left",
+      "lineHeight": 1.3,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{family}}\nhave the keys. You bring the good company.",
+      "y": 960,
+      "fontFamily": "Poppins",
+      "fontSize": 50,
+      "fill": "#1F4D45"
+    },
+    {
+      "x": 124,
+      "width": 1250,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.3,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{eventDate}}\n{{eventTime}}",
+      "y": 1650,
+      "fontFamily": "Poppins",
+      "fontSize": 50,
+      "fill": "#F7B89C"
+    },
+    {
+      "x": 124,
+      "width": 1250,
+      "align": "left",
+      "lineHeight": 1.4,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{venue}}, {{address}}\n{{rsvp}}",
+      "y": 1800,
+      "fontFamily": "Poppins",
+      "fontSize": 44,
+      "fill": "#FBE9D7"
+    }
+  ]
+}

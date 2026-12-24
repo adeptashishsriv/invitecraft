@@ -1,0 +1,237 @@
+{
+  "id": "religious-001",
+  "name": "Satyanarayan Puja",
+  "category": "religious",
+  "alsoIn": [
+    "griha-pravesh"
+  ],
+  "subcategory": "puja",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Fine gold linework and a single flame for a puja at home.",
+  "tags": [
+    "puja",
+    "diya",
+    "saffron",
+    "katha",
+    "hindi",
+    "traditional"
+  ],
+  "featured": true,
+  "rank": 61,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Satyanarayan Puja"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "The Deshmukh Family"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-02-20"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "10:00"
+    },
+    {
+      "key": "program",
+      "label": "Programme",
+      "type": "textarea",
+      "value": "Katha 10:00 AM, Aarti 12:00 PM\nPrasad and lunch to follow"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Deshmukh Niwas"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "21 Shivaji Path, Nashik"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "98765 00008"
+    }
+  ],
+  "background": {
+    "fill": "#FFF9EC"
+  },
+  "elements": [
+    {
+      "id": "mandala-line-1",
+      "type": "decoration",
+      "asset": "mandala-line",
+      "x": -450,
+      "y": -450,
+      "width": 900,
+      "height": 900,
+      "colors": {
+        "main": "#E2933B"
+      },
+      "opacity": 0.6
+    },
+    {
+      "id": "mandala-line-2",
+      "type": "decoration",
+      "asset": "mandala-line",
+      "x": 1050,
+      "y": -450,
+      "width": 900,
+      "height": 900,
+      "colors": {
+        "main": "#E2933B"
+      },
+      "opacity": 0.6
+    },
+    {
+      "id": "mandala-line-3",
+      "type": "decoration",
+      "asset": "mandala-line",
+      "x": -450,
+      "y": 1650,
+      "width": 900,
+      "height": 900,
+      "colors": {
+        "main": "#E2933B"
+      },
+      "opacity": 0.6
+    },
+    {
+      "id": "mandala-line-4",
+      "type": "decoration",
+      "asset": "mandala-line",
+      "x": 1050,
+      "y": 1650,
+      "width": 900,
+      "height": 900,
+      "colors": {
+        "main": "#E2933B"
+      },
+      "opacity": 0.6
+    },
+    {
+      "id": "border-5",
+      "type": "border",
+      "style": "scallop",
+      "x": 70,
+      "y": 70,
+      "width": 1360,
+      "height": 1960,
+      "color": "#C2562A",
+      "thickness": 5
+    },
+    {
+      "lineHeight": 1,
+      "width": 500,
+      "id": "text-6",
+      "type": "text",
+      "text": "ॐ",
+      "x": 500,
+      "y": 230,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 230,
+      "fill": "#C2562A"
+    },
+    {
+      "id": "diya-7",
+      "type": "decoration",
+      "asset": "diya",
+      "x": 560,
+      "y": 500,
+      "width": 380,
+      "height": 380
+    },
+    {
+      "lineHeight": 1.05,
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "श्री सत्यनारायण पूजा",
+      "x": 150,
+      "y": 910,
+      "width": 1200,
+      "fontFamily": "Rozha One",
+      "fontSize": 110,
+      "fill": "#9C2F17"
+    },
+    {
+      "italic": true,
+      "maxLines": 1,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 150,
+      "y": 1060,
+      "width": 1200,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 74,
+      "fill": "#C2562A"
+    },
+    {
+      "width": 900,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{hostName}} request your gracious presence",
+      "x": 300,
+      "y": 1190,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 52,
+      "fill": "#5D3A22"
+    },
+    {
+      "maxLines": 1,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{eventDate}}",
+      "x": 150,
+      "y": 1350,
+      "width": 1200,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 56,
+      "fill": "#9C2F17"
+    },
+    {
+      "lineHeight": 1.2,
+      "width": 1000,
+      "id": "text-12",
+      "type": "text",
+      "text": "{{program}}",
+      "x": 250,
+      "y": 1440,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 48,
+      "fill": "#5D3A22"
+    },
+    {
+      "lineHeight": 1.2,
+      "width": 800,
+      "id": "text-13",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}\n{{rsvp}}",
+      "x": 350,
+      "y": 1590,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 48,
+      "fill": "#5D3A22"
+    }
+  ]
+}
