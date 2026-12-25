@@ -47,11 +47,11 @@ export function HomePage() {
   const more = queryTemplates({}).filter((t) => !FEATURED.includes(t.id) && t.orientation === 'portrait').slice(0, 4);
   return (
     <>
-      <section className="overflow-hidden bg-linear-to-b from-blush via-white to-white pt-14 sm:pt-20">
+      <section className="overflow-hidden bg-linear-to-b from-blush via-white to-white pt-8 sm:pt-10">
         <div className="wrap text-center">
-          <h1 className="display mx-auto max-w-4xl text-[2.7rem] sm:text-6xl lg:text-7xl">Create Beautiful Invitations for Every Occasion</h1>
-          <p className="mx-auto mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-soft sm:text-xl">Choose a design, personalize your invitation, and download a beautiful printable card in minutes.</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <h1 className="display mx-auto text-[2.1rem] sm:text-[2.6rem] md:text-[clamp(1.9rem,4vw,3rem)] md:whitespace-nowrap">Create Beautiful Invitations for Every Occasion</h1>
+          <p className="mx-auto mt-3 max-w-[54ch] text-lg leading-relaxed text-ink-soft lg:max-w-none">Choose a design, personalize your invitation, and download a beautiful printable card in minutes.</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg"><Link to="/templates">Explore Templates</Link></Button>
             <Button asChild size="lg" variant="secondary"><Link to="/editor">Create Invitation</Link></Button>
           </div>

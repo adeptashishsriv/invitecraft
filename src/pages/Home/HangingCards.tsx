@@ -12,7 +12,7 @@ const CARDS = [
 ];
 
 export const HangingCards = () => (
-  <div className="relative mx-auto mt-10 h-[21rem] w-full max-w-[100rem] sm:h-[27rem] lg:h-[31rem]">
+  <div className="relative mx-auto mt-5 h-[21rem] w-full max-w-[100rem] sm:h-[25rem] lg:h-[28rem]">
     <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="absolute top-0 left-1/2 h-28 w-full min-w-[75rem] -translate-x-1/2" aria-hidden>
       <path d="M-10 12C300 112 900 112 1210 12" fill="none" stroke="#12343B" strokeWidth="2" vectorEffect="non-scaling-stroke" opacity="0.55" />
     </svg>
