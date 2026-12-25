@@ -8,7 +8,7 @@ Accounts are optional. Until you complete the steps below, the site works exactl
 
 About ten minutes, once.
 
-1. **Create a project** at [console.firebase.google.com](https://console.firebase.google.com). You can decline Google Analytics; Toran Cards does not use it.
+1. **Create a project** at [console.firebase.google.com](https://console.firebase.google.com). You can decline Google Analytics here; the site's own analytics is set up separately (see [Deployment](DEPLOYMENT.md#google-analytics)).
 2. **Turn on Google sign-in.** Open **Authentication → Sign-in method → Google**, enable it, choose a support email and save.
 3. **Allow your address.** Open **Authentication → Settings → Authorized domains** and add `torancards.com`, `www.torancards.com` and, until the domain works, `USERNAME.github.io`. Leave out `https://` and the repository name. Check that `localhost` is listed if you want to test on your own computer.
 4. **Create the database.** Open **Firestore Database → Create database**, choose **Standard edition**, a location near your visitors (it cannot be changed later), and **production mode**.

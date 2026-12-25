@@ -64,6 +64,8 @@ jobs:
           VITE_BASE: ${{ steps.pages.outputs.base_path }}
           VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
           VITE_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          # Optional and public. Switches on analytics with a consent banner. See docs/DEPLOYMENT.md.
+          VITE_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
           # Optional. Both are public values. See docs/ACCOUNTS.md.
           VITE_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
           VITE_FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}

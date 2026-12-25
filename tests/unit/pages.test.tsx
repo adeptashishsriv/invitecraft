@@ -37,6 +37,12 @@ describe('pages', () => {
     open('/');
     expect(screen.queryByRole('button', { name: 'Sign in' })).toBeNull();
   });
+  it('has no cookie banner or settings while analytics is not set up', () => {
+    open('/privacy');
+    expect(screen.queryByRole('region', { name: 'Cookie choices' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Cookie settings' })).toBeNull();
+    expect(screen.getByText(/runs no analytics/)).toBeInTheDocument();
+  });
   it('handles unknown addresses', () => {
     open('/templates/nope');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('lost in the post');

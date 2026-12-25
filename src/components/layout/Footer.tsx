@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { LogoMark } from '@/components/common/Logo';
-import { accountsEnabled } from '@/data/site';
+import { accountsEnabled, analyticsEnabled } from '@/data/site';
+import { openCookieSettings } from '@/features/analytics/analytics';
 
 const COLUMNS = [
   { title: 'Occasions', links: [['Birthday', '/categories/birthday'], ['Wedding', '/categories/wedding'], ['Baby shower', '/categories/baby-shower'], ['Housewarming', '/categories/housewarming'], ['Christmas', '/categories/christmas'], ['New Year', '/categories/new-year'], ['All categories', '/categories']] },
@@ -21,6 +22,7 @@ export const Footer = () => (
           <h2 className="font-semibold">{c.title}</h2>
           <ul className="mt-3">
             {c.links.map(([label, to]) => <li key={to}><Link to={to} className="inline-block py-1.5 text-white/75 hover:text-white hover:underline">{label}</Link></li>)}
+            {c.title === 'Legal' && analyticsEnabled && <li><button type="button" onClick={openCookieSettings} className="py-1.5 text-white/75 hover:text-white hover:underline">Cookie settings</button></li>}
           </ul>
         </nav>
       ))}

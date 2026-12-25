@@ -1,11 +1,12 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { AccountDialog } from './components/account/AccountDialog';
 import { PageLoader } from './components/common/PageLoader';
 import { SiteLayout } from './components/layout/SiteLayout';
 import { TooltipProvider } from './components/ui/tooltip';
 import { accountsEnabled } from './data/site';
+import { startAnalytics, trackPage, useConsent } from './features/analytics/analytics';
 import { useSeo } from './hooks/useSeo';
 import { AboutPage } from './pages/About/AboutPage';
 import { CategoriesPage } from './pages/Categories/CategoriesPage';
@@ -27,6 +28,7 @@ const EditorPage = lazy(() => import('./pages/Editor/EditorPage'));
 export function App() {
   useSeo();
   useEffect(() => startAccount(), []);
+  useAnalytics();
   return (
     <TooltipProvider delayDuration={350}>
       <Routes>
@@ -51,6 +53,13 @@ export function App() {
       <Toaster position="bottom-center" toastOptions={{ style: { fontFamily: 'var(--font-sans)', borderRadius: '1rem' } }} />
     </TooltipProvider>
   );
+}
+
+function useAnalytics() {
+  const { pathname } = useLocation();
+  const choice = useConsent((s) => s.choice);
+  useEffect(() => startAnalytics(), []);
+  useEffect(() => { if (choice === 'granted') trackPage(pathname); }, [pathname, choice]);
 }
 
 const EditorRoute = () => (import.meta.env.SSR ? <PageLoader label="Opening the editor" /> : <EditorPage />);

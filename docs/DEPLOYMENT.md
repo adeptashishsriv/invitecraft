@@ -60,11 +60,24 @@ On Windows PowerShell, set the variable first: `$env:VITE_BASE = "/invitecraft"`
 | `VITE_BASE` | Folder the site lives in. Default `/` |
 | `VITE_SITE_URL` | Full address, for canonical links and the sitemap |
 | `VITE_CONTACT_EMAIL` | Address on the contact page |
+| `VITE_GA_MEASUREMENT_ID` | Switch on Google Analytics and its consent banner. See below |
 | `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID` | Switch on accounts. See [Accounts](ACCOUNTS.md) |
 
 ## Search engines
 
 Submit `https://torancards.com/sitemap.xml` in Google Search Console. `robots.txt` works because the site is at the root of its own domain. On a `github.io` project address it would have no effect.
+
+## Google Analytics
+
+Analytics is off until you give the site a measurement ID. With one, visitors see an Accept / Reject banner, and nothing is requested from Google until they accept. The privacy policy describes it automatically.
+
+1. At [analytics.google.com](https://analytics.google.com), create a property and a **Web** data stream for `https://www.torancards.com`.
+2. In the stream, **switch off Enhanced measurement**. The site reports page views itself. Left on, pages are counted twice.
+3. Copy the measurement ID (`G-…`). It is public.
+4. In the repository, open **Settings → Secrets and variables → Actions → Variables** and add `GA_MEASUREMENT_ID`.
+5. Run the workflow again: Actions → Test and deploy → Run workflow.
+
+Search words and design numbers are removed from the addresses that are sent. Campaign tags such as `?utm_source=whatsapp` are kept. The code is in `src/features/analytics`.
 
 ## Commercial use
 
