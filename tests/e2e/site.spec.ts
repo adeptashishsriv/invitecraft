@@ -6,7 +6,7 @@ test('home page leads to a template and into the editor', async ({ page }) => {
   await page.goto('');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Create Beautiful Invitations for Every Occasion');
   await page.getByRole('link', { name: 'Explore Templates' }).click();
-  await expect(page).toHaveURL(/\/InviteCraft\/templates$/);
+  await expect(page).toHaveURL(/\/torancards\/templates$/);
   await page.getByRole('searchbox', { name: 'Search templates' }).fill('dinosaur');
   await page.getByRole('link', { name: 'Preview Dino Roar' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dino Roar');
@@ -22,9 +22,8 @@ test('category browsing with filters', async ({ page }) => {
   const before = await page.getByRole('article').count();
   await page.getByRole('button', { name: 'Premium', exact: true }).click();
   await expect(page).toHaveURL(/type=premium/);
-  const after = await page.getByRole('article').count();
-  expect(after).toBeGreaterThan(0);
-  expect(after).toBeLessThan(before);
+  await expect.poll(() => page.getByRole('article').count()).toBeLessThan(before);
+  expect(await page.getByRole('article').count()).toBeGreaterThan(0);
 });
 
 test('typing a name on the home page changes the live card', async ({ page }) => {
@@ -62,10 +61,10 @@ test.describe('GitHub Pages hosting', () => {
 
   test('pages carry their own content and metadata without JavaScript', async ({ request }) => {
     const html = await (await request.get('templates/haldi-001/')).text();
-    expect(html).toContain('<title>Marigold Morning, haldi invitation template | InviteCraft</title>');
-    expect(html).toContain('rel="canonical" href="https://example.github.io/InviteCraft/templates/haldi-001/"');
+    expect(html).toContain('<title>Marigold Morning, haldi invitation template | Toran Cards</title>');
+    expect(html).toContain('rel="canonical" href="https://example.github.io/torancards/templates/haldi-001/"');
     expect(html).toMatch(/<h1[^>]*>Marigold Morning<\/h1>/);
     expect(await (await request.get('sitemap.xml')).text()).toContain('/categories/sangeet/</loc>');
-    expect(await (await request.get('robots.txt')).text()).toContain('Sitemap: https://example.github.io/InviteCraft/sitemap.xml');
+    expect(await (await request.get('robots.txt')).text()).toContain('Sitemap: https://example.github.io/torancards/sitemap.xml');
   });
 });

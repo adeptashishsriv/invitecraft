@@ -9,7 +9,8 @@ export const AboutPage = () => (
     <PageHeader title="An invitation is the first moment of the party" />
     <div className="wrap grid items-center gap-14 lg:grid-cols-2">
       <div className="grid max-w-[62ch] gap-5 text-lg leading-relaxed text-ink-soft">
-        <p>Long before the lights go up, someone opens a card and starts looking forward to it. InviteCraft exists to make that card easy to get right.</p>
+        <p>A toran is the garland of marigolds and mango leaves hung over a doorway to welcome guests. It is the first thing they see, and it tells them that something good is happening inside. A good invitation does the same.</p>
+        <p>Long before the lights go up, someone opens a card and starts looking forward to it. Toran Cards exists to make that card easy to get right.</p>
         <p>We draw our own artwork. The marigolds, the peonies, the mandalas and the slightly smug dinosaur were all made for this site, and all {templates.length} templates are built from them. You can recolour a single petal if that is what the day needs.</p>
         <p>We also care about where celebrations come from. A haldi, a griha pravesh and a first birthday each have their own colours and customs, so each gets designs of its own rather than a borrowed one.</p>
         <p>{accountsEnabled ? 'The editor runs in your browser, with or without an account. Your guests’ names, your photos and your drafts are yours, and nobody else can open them.' : 'Everything runs in your browser. Your guests’ names, your photos and your drafts are yours, so they stay with you.'}</p>

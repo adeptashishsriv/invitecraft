@@ -8,9 +8,9 @@ Accounts are optional. Until you complete the steps below, the site works exactl
 
 About ten minutes, once.
 
-1. **Create a project** at [console.firebase.google.com](https://console.firebase.google.com). You can decline Google Analytics; InviteCraft does not use it.
+1. **Create a project** at [console.firebase.google.com](https://console.firebase.google.com). You can decline Google Analytics; Toran Cards does not use it.
 2. **Turn on Google sign-in.** Open **Authentication → Sign-in method → Google**, enable it, choose a support email and save.
-3. **Allow your address.** Open **Authentication → Settings → Authorized domains** and add `USERNAME.github.io`, without `https://` and without the repository name. Check that `localhost` is listed if you want to test on your own computer.
+3. **Allow your address.** Open **Authentication → Settings → Authorized domains** and add `torancards.com`, `www.torancards.com` and, until the domain works, `USERNAME.github.io`. Leave out `https://` and the repository name. Check that `localhost` is listed if you want to test on your own computer.
 4. **Create the database.** Open **Firestore Database → Create database**, choose **Standard edition**, a location near your visitors (it cannot be changed later), and **production mode**.
 5. **Publish the security rules.** Open the **Rules** tab, replace everything with the contents of [`firestore.rules`](../firestore.rules) and press **Publish**. Do not skip this. In production mode nothing can be saved without them, and in test mode anyone could read everything.
 6. **Get the two values.** Open **Project settings → General → Your apps**, add a **Web** app, and copy `apiKey` and `projectId`.
@@ -23,7 +23,7 @@ Then sign in on two devices, save a card on one and open **My Designs** on the o
 
 ### Are these values secret?
 
-No. The API key only tells Google which project a request is for, and every visitor's browser receives it. The security rules protect the data. Never put a *service account* key in this project; that one is secret, and InviteCraft does not need it.
+No. The API key only tells Google which project a request is for, and every visitor's browser receives it. The security rules protect the data. Never put a *service account* key in this project; that one is secret, and Toran Cards does not need it.
 
 ## Before you open it to the public
 

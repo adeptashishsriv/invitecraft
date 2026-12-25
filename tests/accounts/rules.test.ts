@@ -11,7 +11,7 @@ const part = { data: Bytes.fromUint8Array(new Uint8Array(10)) };
 beforeAll(async () => {
   setLogLevel('silent');
   env = await initializeTestEnvironment({
-    projectId: 'demo-invitecraft',
+    projectId: 'demo-torancards',
     firestore: { host: '127.0.0.1', port: 8080, rules: readFileSync('firestore.rules', 'utf8') },
   });
 });

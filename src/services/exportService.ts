@@ -65,7 +65,7 @@ async function exportPdf(doc: CardDocument, bleed: boolean): Promise<Blob> {
     compress: true,
     putOnlyUsedFonts: true, // text is outlined, so no fonts should be listed
   });
-  pdf.setProperties({ title: 'Invitation', creator: 'InviteCraft' });
+  pdf.setProperties({ title: 'Invitation', creator: 'Toran Cards' });
   const host = document.createElement('div');
   host.style.cssText = 'position:fixed;left:-99999px;top:0;visibility:hidden';
   host.append(svg);

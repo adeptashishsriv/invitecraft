@@ -34,7 +34,7 @@ if (!only.length) {
     h1{font:400 76px/1.05 R;color:#12343B;position:absolute;left:70px;top:150px;width:560px;margin:0}
     p{font:400 34px/1.3 R;color:#BE185D;position:absolute;left:72px;top:430px;margin:0}
     img{position:absolute;width:290px;border-radius:10px;box-shadow:0 24px 50px -18px #12343b88}</style>
-    <h1>Invitations for every occasion</h1><p>InviteCraft</p>
+    <h1>Invitations for every occasion</h1><p>Toran Cards</p>
     <img src="http://localhost:5199/templates/wedding-005.webp" style="left:850px;top:60px;transform:rotate(7deg)">
     <img src="http://localhost:5199/templates/haldi-001.webp" style="left:690px;top:170px;transform:rotate(-5deg)">`, { waitUntil: 'networkidle' });
   await page.screenshot({ path: 'public/images/og-cover.jpg', type: 'jpeg', quality: 86 });

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /* Account tests. They need the Firebase emulators: npm run test:accounts */
-const base = '/InviteCraft';
+const base = '/torancards';
 export default defineConfig({
   testDir: 'tests/accounts',
   testMatch: '*.spec.ts',
@@ -16,7 +16,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run preview',
     url: `http://localhost:4184${base}/`,
-    env: { VITE_BASE: base, PORT: '4184', VITE_FIREBASE_API_KEY: 'demo-key', VITE_FIREBASE_PROJECT_ID: 'demo-invitecraft', VITE_FIREBASE_EMULATOR: '1' },
+    env: { VITE_BASE: base, PORT: '4184', VITE_FIREBASE_API_KEY: 'demo-key', VITE_FIREBASE_PROJECT_ID: 'demo-torancards', VITE_FIREBASE_EMULATOR: '1' },
     timeout: 180_000,
   },
 });

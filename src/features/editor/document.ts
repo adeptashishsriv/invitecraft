@@ -215,7 +215,7 @@ function parseFields(raw: unknown): FieldDefinition[] {
 
 /** Turn untrusted or abbreviated JSON into a complete, safe document. */
 export function parseDocument(raw: unknown): CardDocument {
-  if (!isObject(raw) || !Array.isArray(raw.elements)) throw new Error('This file is not an InviteCraft design.');
+  if (!isObject(raw) || !Array.isArray(raw.elements)) throw new Error('This file is not a Toran Cards design.');
   const seen = new Set<string>();
   const elements: DesignElement[] = [];
   for (const item of raw.elements.slice(0, 500)) {

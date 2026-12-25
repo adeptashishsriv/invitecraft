@@ -92,6 +92,6 @@ describe('parseDocument', () => {
     expect(doc.fields.map((f) => f.key)).toContain('rsvp');
   });
   it('refuses things that are not designs', () => {
-    expect(() => parseDocument({ hello: 1 })).toThrow(/not an InviteCraft design/);
+    expect(() => parseDocument({ hello: 1 })).toThrow(/not a Toran Cards design/);
   });
 });

@@ -129,7 +129,7 @@ function Editor({ save }: { save(): Promise<boolean> }) {
       toast.error('The original design could not be loaded. Check your connection and try again.');
     }
   };
-  const exportFile = () => downloadBlob(new Blob([serializeDesign(name, templateId, document)], { type: 'application/json' }), `${slugify(name) || 'invitation'}.invitecraft.json`);
+  const exportFile = () => downloadBlob(new Blob([serializeDesign(name, templateId, document)], { type: 'application/json' }), `${slugify(name) || 'invitation'}.torancards.json`);
   const active = TOOLS.find((t) => t.id === tool);
   const toggle = (id: string) => setTool((t) => (t === id ? null : id));
 
@@ -137,7 +137,7 @@ function Editor({ save }: { save(): Promise<boolean> }) {
     <div className="flex h-dvh flex-col overflow-hidden bg-white">
       <h1 className="sr-only">Invitation editor</h1>
       <header className="flex h-16 shrink-0 items-center gap-1.5 border-b px-3 sm:gap-2 sm:px-4">
-        <Tooltip label="Home"><Link to="/" aria-label="InviteCraft home" className="mr-1 shrink-0 rounded-xl"><LogoMark /></Link></Tooltip>
+        <Tooltip label="Home"><Link to="/" aria-label="Toran Cards home" className="mr-1 shrink-0 rounded-xl"><LogoMark /></Link></Tooltip>
         <div className="min-w-0 max-sm:hidden">
           <input aria-label="Design name" value={name} maxLength={100} onChange={(e) => rename(e.target.value)} className="block w-44 truncate rounded-lg px-2 py-0.5 font-semibold hover:bg-mist focus:bg-mist xl:w-64" />
           <p role="status" className={cn('px-2 text-xs', saveState === 'error' ? 'text-red-700' : 'text-ink-soft')}>{saveLabel}</p>

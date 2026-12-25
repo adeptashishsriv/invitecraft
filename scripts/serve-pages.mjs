@@ -27,4 +27,4 @@ createServer((req, res) => {
     return res.end();
   }
   return send('dist/404.html', 404);
-}).listen(port, () => console.log(`InviteCraft is running at http://localhost:${port}${base}`));
+}).listen(port, () => console.log(`Toran Cards is running at http://localhost:${port}${base}`));

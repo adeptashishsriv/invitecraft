@@ -1,4 +1,4 @@
-/* The InviteCraft document model. Plain JSON: no Fabric types leak in here. */
+/* The Toran Cards document model. Plain JSON: no Fabric types leak in here. */
 
 export interface GradientStop {
   offset: number;

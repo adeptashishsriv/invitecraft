@@ -102,8 +102,8 @@ function useUploads() {
   useEffect(() => {
     const refresh = () => void listUploads().then(setUploads, () => undefined);
     refresh();
-    window.addEventListener('invitecraft:uploads', refresh);
-    return () => window.removeEventListener('invitecraft:uploads', refresh);
+    window.addEventListener('torancards:uploads', refresh);
+    return () => window.removeEventListener('torancards:uploads', refresh);
   }, []);
   return [uploads, setUploads] as const;
 }

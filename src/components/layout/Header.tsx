@@ -20,9 +20,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-white/92 backdrop-blur-md">
       <div className="wrap flex h-18 items-center gap-6">
-        <Link to="/" className="flex items-center gap-2.5 rounded-lg" aria-label="InviteCraft home">
+        <Link to="/" className="flex items-center gap-2.5 rounded-lg" aria-label="Toran Cards home">
           <LogoMark />
-          <span className="font-display text-[1.45rem] leading-none">InviteCraft</span>
+          <span className="font-display text-[1.45rem] leading-none">Toran Cards</span>
         </Link>
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
           {LINKS.map((l) => (

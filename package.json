@@ -1,5 +1,5 @@
 {
-  "name": "invitecraft",
+  "name": "torancards",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -16,7 +16,7 @@
     "test:e2e": "playwright test",
     "templates": "node scripts/templates/build.mjs",
     "previews": "node scripts/render-previews.mjs",
-    "test:accounts": "npx --yes firebase-tools@16 emulators:exec --project demo-invitecraft --only auth,firestore \"vitest run --config vitest.accounts.config.ts && playwright test -c playwright.accounts.config.ts\""
+    "test:accounts": "npx --yes firebase-tools@16 emulators:exec --project demo-torancards --only auth,firestore \"vitest run --config vitest.accounts.config.ts && playwright test -c playwright.accounts.config.ts\""
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

@@ -1,16 +1,18 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { PendingDeletion, SavedDesign, UploadedImage } from '@/types';
 
-interface InviteCraftDB extends DBSchema {
+interface ToranCardsDB extends DBSchema {
   designs: { key: string; value: SavedDesign; indexes: { updatedAt: number } };
   deletions: { key: string; value: PendingDeletion };
   uploads: { key: string; value: UploadedImage; indexes: { createdAt: number } };
 }
 
-let connection: Promise<IDBPDatabase<InviteCraftDB>> | undefined;
+let connection: Promise<IDBPDatabase<ToranCardsDB>> | undefined;
 
 export function database() {
-  connection ??= openDB<InviteCraftDB>('invitecraft', 2, {
+  // The name dates from before the site was renamed. Changing it would hide
+  // designs that people have already saved.
+  connection ??= openDB<ToranCardsDB>('invitecraft', 2, {
     upgrade(db, from) {
       if (from < 2) db.createObjectStore('deletions', { keyPath: 'id' });
       if (from >= 1) return;

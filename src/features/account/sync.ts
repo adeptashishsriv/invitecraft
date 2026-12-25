@@ -11,7 +11,7 @@ import { currentUserId } from './session';
 import { AccountError, type AccountErrorCode } from './types';
 
 /** Held by the editor, so that a design is not replaced while someone works on it. */
-export const editLock = (id: string) => `invitecraft-design-${id}`;
+export const editLock = (id: string) => `torancards-design-${id}`;
 
 async function unlessOpen(id: string, job: () => Promise<void>) {
   if (!navigator.locks) return job();
@@ -101,7 +101,7 @@ let queue: Promise<unknown> = Promise.resolve();
  */
 export function syncDesigns(full: boolean): Promise<string | null> {
   const job = () => run(full);
-  const next = queue.then(() => (navigator.locks ? navigator.locks.request('invitecraft-sync', job) : job()));
+  const next = queue.then(() => (navigator.locks ? navigator.locks.request('torancards-sync', job) : job()));
   queue = next.catch(() => undefined);
   return next;
 }

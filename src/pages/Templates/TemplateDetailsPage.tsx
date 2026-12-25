@@ -34,7 +34,7 @@ export function TemplateDetailsPage() {
             <Button asChild size="lg"><Link to={`/editor?template=${t.id}`}>Customize this design</Link></Button>
             <Button asChild size="lg" variant="secondary"><Link to={`/categories/${t.category}`}>More {category?.name.toLowerCase()} designs</Link></Button>
           </div>
-          {t.type === 'premium' && <p className="mt-5 rounded-2xl bg-marigold-soft px-5 py-4 text-sm leading-relaxed">Premium designs are open to everyone while InviteCraft is in preview. You can edit and download this one for free.</p>}
+          {t.type === 'premium' && <p className="mt-5 rounded-2xl bg-marigold-soft px-5 py-4 text-sm leading-relaxed">Premium designs are open to everyone while Toran Cards is in preview. You can edit and download this one for free.</p>}
           <dl className="mt-8 divide-y border-y text-[0.95rem]">
             {[['Size', describeSize(t)], ['Style', t.subcategory], ['Also good for', t.alsoIn.map((id) => getCategory(id)?.name).join(', ')]].filter(([, v]) => v).map(([k, v]) => (
               <div key={k} className="flex justify-between gap-6 py-3.5"><dt className="text-ink-soft">{k}</dt><dd className="text-right font-semibold first-letter:uppercase">{v}</dd></div>

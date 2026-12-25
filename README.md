@@ -1,4 +1,4 @@
-# InviteCraft
+# Toran Cards
 
 Create, customise, print and share invitation cards. The app is a static site: everything, including PDF export, runs in the browser. It needs no backend and no API key. Accounts with Google sign-in can be switched on with a free Firebase project.
 

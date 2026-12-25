@@ -1,4 +1,4 @@
-/* InviteCraft's original templates. Coordinates are card pixels at 300 per inch
+/* Toran Cards' original templates. Coordinates are card pixels at 300 per inch
    (1500 x 2100 = 5 x 7 in). Every element stays editable in the app. */
 import { decorations } from './art.mjs';
 

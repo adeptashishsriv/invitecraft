@@ -1,4 +1,4 @@
-"""Subset the open-licence (OFL) Google Fonts used by InviteCraft.
+"""Subset the open-licence (OFL) Google Fonts used by Toran Cards.
 
 Every face is written twice: .woff2 for the screen and .ttf for vector export
 (HarfBuzz needs an uncompressed font to turn text into outlines).

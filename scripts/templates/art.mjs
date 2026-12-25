@@ -1,4 +1,4 @@
-/* InviteCraft's original artwork. Colours are slot names (main, dark, accent,
+/* Toran Cards' original artwork. Colours are slot names (main, dark, accent,
    leaf, ...) that a template or a user can recolour. */
 import { C, L, M, Pen, at, circle, cubicAt, curve, leaf, line, notchPetal, petal, poly, rect, seeded } from './pen.mjs';
 

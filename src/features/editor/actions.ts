@@ -19,7 +19,7 @@ export type Draggable =
   | { kind: 'frame'; mask: PhotoMask }
   | { kind: 'upload'; src: string; width: number; height: number };
 
-export const DRAG_TYPE = 'application/x-invitecraft';
+export const DRAG_TYPE = 'application/x-torancards';
 export type TextPreset = 'heading' | 'names' | 'body' | 'caps';
 
 const store = () => useEditorStore.getState();
@@ -105,7 +105,7 @@ export async function importImages(files: Iterable<File>): Promise<UploadedImage
       toast.error(error instanceof Error ? error.message : 'That picture could not be added.');
     }
   }
-  if (done.length) window.dispatchEvent(new Event('invitecraft:uploads'));
+  if (done.length) window.dispatchEvent(new Event('torancards:uploads'));
   return done;
 }
 

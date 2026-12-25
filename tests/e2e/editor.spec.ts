@@ -199,7 +199,7 @@ test('My Designs: rename, duplicate, export, delete and import', async ({ page }
   const waiting = page.waitForEvent('download');
   await menu('Sunday supper', 'Export design file');
   const file = await waiting;
-  expect(file.suggestedFilename()).toBe('sunday-supper.invitecraft.json');
+  expect(file.suggestedFilename()).toBe('sunday-supper.torancards.json');
   for (const name of ['Sunday supper (copy)', 'Sunday supper']) {
     await menu(name, 'Delete');
     await page.getByRole('button', { name: 'Delete design' }).click();

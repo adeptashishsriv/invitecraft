@@ -1,4 +1,4 @@
-/* Tiny drawing kit used to author InviteCraft's original artwork.
+/* Tiny drawing kit used to author Toran Cards' original artwork.
    Paths use absolute M, L, C and Z only, so they are easy to transform. */
 
 const r1 = (n) => String(Math.round(n * 10) / 10);

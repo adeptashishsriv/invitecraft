@@ -11,7 +11,7 @@
    ```bash
    git init -b main
    git add .
-   git commit -m "InviteCraft"
+   git commit -m "Toran Cards"
    git remote add origin https://github.com/USERNAME/invitecraft.git
    git push -u origin main
    ```
@@ -19,6 +19,28 @@
 5. Watch the **Actions** tab. When the run finishes, the site is at `https://USERNAME.github.io/invitecraft/`.
 
 Every later push to `main` runs linting, type checks, unit tests, browser tests and the build, and then deploys. Pull requests run the tests only.
+
+## The domain torancards.com
+
+1. In the repository, open **Settings → Pages**. Under **Custom domain**, enter `torancards.com` and press **Save**.
+2. Where you bought the domain, open its DNS settings. Remove any parking records, then add:
+
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | CNAME | `www` | `USERNAME.github.io` |
+
+   At Cloudflare, set these records to **DNS only** (grey cloud).
+3. Wait until GitHub shows a successful DNS check. This can take from minutes to 24 hours. Then select **Enforce HTTPS**.
+4. **Run the workflow again:** Actions → Test and deploy → Run workflow. The site was built for the `/REPOSITORY/` folder and has to be rebuilt for the root of the domain. Until then, the page loads without its styles.
+5. If accounts are switched on, add `torancards.com` and `www.torancards.com` in Firebase under **Authentication → Settings → Authorized domains**.
+
+The old `github.io` address then forwards to the new one. Browsers keep saved designs per address, so designs saved without an account do not move by themselves. Export them first from My Designs.
+
+No `CNAME` file is needed, because the site is published by a workflow. Source: [GitHub's guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
 ## The base path
 
@@ -42,7 +64,7 @@ On Windows PowerShell, set the variable first: `$env:VITE_BASE = "/invitecraft"`
 
 ## Search engines
 
-Submit `https://USERNAME.github.io/invitecraft/sitemap.xml` in Google Search Console. Crawlers read `robots.txt` only at the root of a domain, so on a project site the file in this build has no effect. That does no harm: without one, everything may be crawled. With a custom domain it works normally.
+Submit `https://torancards.com/sitemap.xml` in Google Search Console. `robots.txt` works because the site is at the root of its own domain. On a `github.io` project address it would have no effect.
 
 ## Commercial use
 

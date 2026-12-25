@@ -6,10 +6,12 @@ import { currentUserId } from '@/features/account/session';
 import { database } from '@/features/storage/database';
 import { createId } from '@/utils';
 
-const FILE_FORMAT = 'invitecraft-design';
+const FILE_FORMAT = 'torancards-design';
+/** Files exported before the site was renamed still open. */
+const OLD_FILE_FORMAT = 'invitecraft-design';
 
 /** Fired on window after any change, with a DesignChange as its detail. */
-export const DESIGNS_CHANGED = 'invitecraft:designs';
+export const DESIGNS_CHANGED = 'torancards:designs';
 export interface DesignChange { id: string; ownerId: string | null; synced: boolean }
 const announce = (detail: DesignChange) => window.dispatchEvent(new CustomEvent(DESIGNS_CHANGED, { detail }));
 
@@ -142,7 +144,7 @@ export function parseDesignFile(json: string): Pick<SavedDesign, 'name' | 'templ
     throw new Error('This file is not valid JSON.');
   }
   const file = raw as Partial<Record<'format' | 'name' | 'templateId' | 'document', unknown>> | null;
-  if (file?.format !== FILE_FORMAT) throw new Error('This file is not an InviteCraft design.');
+  if (file?.format !== FILE_FORMAT && file?.format !== OLD_FILE_FORMAT) throw new Error('This file is not a Toran Cards design.');
   return {
     name: typeof file.name === 'string' && file.name.trim() ? file.name.trim().slice(0, 100) : 'Imported design',
     templateId: typeof file.templateId === 'string' ? file.templateId.slice(0, 80) : null,

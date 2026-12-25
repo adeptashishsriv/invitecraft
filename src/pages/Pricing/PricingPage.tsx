@@ -7,7 +7,7 @@ import { cn } from '@/utils';
 
 export const PricingPage = () => (
   <>
-    <PageHeader title="Free now, fair later">InviteCraft is in preview. Every template and every download is free, with no watermark and no card details. The paid plans below show where we are heading.</PageHeader>
+    <PageHeader title="Free now, fair later">Toran Cards is in preview. Every template and every download is free, with no watermark and no card details. The paid plans below show where we are heading.</PageHeader>
     <div className="wrap">
       <div className="grid gap-6 lg:grid-cols-3">
         {plans.map((plan) => {

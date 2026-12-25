@@ -41,7 +41,7 @@ export function ContactPage() {
         </form>
         <div className="grid content-start gap-4 text-ink-soft">
           <h2 className="text-xl font-semibold text-ink">How this form works</h2>
-          <p className="leading-relaxed">InviteCraft has no server, so this page never sends or stores your message. {site.contactEmail ? 'It opens a ready-written email that you send yourself.' : 'Our contact address is not published yet. You can write your message here and copy it for later.'}</p>
+          <p className="leading-relaxed">Toran Cards has no server, so this page never sends or stores your message. {site.contactEmail ? 'It opens a ready-written email that you send yourself.' : 'Our contact address is not published yet. You can write your message here and copy it for later.'}</p>
           {site.contactEmail && <p>Prefer to write directly? <a className="font-semibold text-rani underline underline-offset-4" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>}
         </div>
       </div>

@@ -77,7 +77,7 @@ export function MyDesignsPage() {
           <Button variant="secondary" onClick={() => input.current?.click()}><Upload /> Import design file</Button>
           <input ref={input} type="file" accept=".json,application/json" hidden data-testid="design-input" onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void importFile(file); }} />
         </div>
-        {failed && <p role="alert" className="rounded-card bg-marigold-soft p-6">This browser is not letting InviteCraft store designs. Private browsing can cause this. You can still create a card and download it.</p>}
+        {failed && <p role="alert" className="rounded-card bg-marigold-soft p-6">This browser is not letting Toran Cards store designs. Private browsing can cause this. You can still create a card and download it.</p>}
         {designs?.length === 0 && (
           <div className="rounded-card bg-mist px-6 py-20 text-center"><h2 className="text-xl font-semibold">Nothing saved yet</h2><p className="mt-2 text-ink-soft">Open a template and change something. It is saved {user ? 'to your account' : 'here'} automatically.</p><Button asChild className="mt-6"><Link to="/templates">Browse templates</Link></Button></div>
         )}
@@ -95,7 +95,7 @@ export function MyDesignsPage() {
                     {user && !d.ownerId && <DropdownMenuItem onSelect={() => void claim([d.id])}><CloudUpload /> Add to my account</DropdownMenuItem>}
                     <DropdownMenuItem onSelect={() => setRenaming(d)}><Pencil /> Rename</DropdownMenuItem>
                     <DropdownMenuItem onSelect={() => void act(() => duplicateDesign(d.id), 'Design duplicated')}><Copy /> Duplicate</DropdownMenuItem>
-                    <DropdownMenuItem onSelect={() => downloadBlob(new Blob([serializeDesign(d.name, d.templateId, d.document)], { type: 'application/json' }), `${slugify(d.name) || 'invitation'}.invitecraft.json`)}><FileDown /> Export design file</DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => downloadBlob(new Blob([serializeDesign(d.name, d.templateId, d.document)], { type: 'application/json' }), `${slugify(d.name) || 'invitation'}.torancards.json`)}><FileDown /> Export design file</DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onSelect={() => setDeleting(d)} className="text-red-700 [&_svg]:text-red-700"><Trash2 /> Delete</DropdownMenuItem>
                   </DropdownMenuContent>

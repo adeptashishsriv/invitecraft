@@ -27,10 +27,14 @@ describe('design storage', () => {
     const file = parseDesignFile(serializeDesign('My card', 'wedding-001', doc));
     expect(file).toEqual({ name: 'My card', templateId: 'wedding-001', document: doc });
   });
+  it('still opens files exported under the old name', () => {
+    const old = serializeDesign('My card', null, doc).replace('torancards-design', 'invitecraft-design');
+    expect(parseDesignFile(old).name).toBe('My card');
+  });
   it('explains files it cannot read', () => {
     expect(() => parseDesignFile('{oops')).toThrow('not valid JSON');
-    expect(() => parseDesignFile('{"a":1}')).toThrow('not an InviteCraft design');
-    expect(() => parseDesignFile('null')).toThrow('not an InviteCraft design');
+    expect(() => parseDesignFile('{"a":1}')).toThrow('not a Toran Cards design');
+    expect(() => parseDesignFile('null')).toThrow('not a Toran Cards design');
   });
 });
 

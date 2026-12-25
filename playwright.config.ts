@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /* The tests run against the real production build, served under a repository
    path exactly as GitHub Pages does it. */
-const base = '/InviteCraft';
+const base = '/torancards';
 const executablePath = process.env.CHROMIUM_PATH || undefined;
 
 export default defineConfig({
