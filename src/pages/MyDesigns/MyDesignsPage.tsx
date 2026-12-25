@@ -1,5 +1,5 @@
 import { CloudCheck, CloudUpload, Copy, Download, Ellipsis, FileDown, HardDrive, Pencil, Trash2, Upload } from 'lucide-react';
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { SyncStatus } from '@/components/account/AccountDialog';
@@ -14,8 +14,9 @@ import { claimDesigns, deleteDesign, DESIGNS_CHANGED, duplicateDesign, listDesig
 import { useAccountStore } from '@/store/accountStore';
 import type { SavedDesign } from '@/types';
 import { createId, debounce, downloadBlob, slugify } from '@/utils';
+import { lazyLoad } from '@/utils/lazyLoad';
 
-const DownloadDialog = lazy(() => import('@/components/downloads/DownloadDialog').then((m) => ({ default: m.DownloadDialog })));
+const DownloadDialog = lazyLoad(() => import('@/components/downloads/DownloadDialog').then((m) => ({ default: m.DownloadDialog })));
 
 export function MyDesignsPage() {
   const [designs, setDesigns] = useState<SavedDesign[] | null>(null);

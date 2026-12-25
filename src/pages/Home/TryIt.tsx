@@ -5,8 +5,10 @@ import { Input, Label } from '@/components/ui/input';
 import { loadTemplateDocument, templatePreview } from '@/services/templateService';
 import type { CardDocument } from '@/types';
 
-const CardPreview = lazy(() => import('@/components/common/CardPreview'));
 const TEMPLATE = 'wedding-001';
+const Still = () => <img src={templatePreview(TEMPLATE)} alt="Elegant Floral Wedding invitation" width={750} height={1050} loading="lazy" className="w-full" />;
+// Without the engine, for example after a new version was published, the picture stays.
+const CardPreview = lazy(() => import('@/components/common/CardPreview').catch(() => ({ default: Still })));
 
 /** A working slice of the editor: type a name and watch the card change. */
 export function TryIt() {
@@ -34,7 +36,6 @@ export function TryIt() {
     fields: base.fields.map((f) =>
       f.key === 'brideName' ? { ...f, value: names.bride } : f.key === 'groomName' ? { ...f, value: names.groom } : f),
   };
-  const still = <img src={templatePreview(TEMPLATE)} alt="Elegant Floral Wedding invitation" width={750} height={1050} loading="lazy" className="w-full" />;
 
   return (
     <section ref={ref} className="mt-24 bg-linear-to-br from-ink to-[#1d5560] text-white">
@@ -49,7 +50,7 @@ export function TryIt() {
           <Button asChild size="lg" className="mt-7"><Link to={`/editor?template=${TEMPLATE}`}>Open this design</Link></Button>
         </div>
         <div className="mx-auto w-full max-w-sm overflow-hidden rounded-xl shadow-lift">
-          {doc ? <Suspense fallback={still}><CardPreview document={doc} width={750} label="Live preview of your invitation" /></Suspense> : still}
+          {doc ? <Suspense fallback={<Still />}><CardPreview document={doc} width={750} label="Live preview of your invitation" /></Suspense> : <Still />}
         </div>
       </div>
     </section>

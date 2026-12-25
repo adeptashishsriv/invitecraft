@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { AccountDialog } from './components/account/AccountDialog';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { PageLoader } from './components/common/PageLoader';
 import { SiteLayout } from './components/layout/SiteLayout';
 import { TooltipProvider } from './components/ui/tooltip';
@@ -21,9 +22,10 @@ import { PricingPage } from './pages/Pricing/PricingPage';
 import { TemplateDetailsPage } from './pages/Templates/TemplateDetailsPage';
 import { TemplatesPage } from './pages/Templates/TemplatesPage';
 import { startAccount } from './store/accountStore';
+import { lazyLoad } from './utils/lazyLoad';
 
 // The editor brings in Fabric.js, so it loads only when someone opens it.
-const EditorPage = lazy(() => import('./pages/Editor/EditorPage'));
+const EditorPage = lazyLoad(() => import('./pages/Editor/EditorPage'));
 
 export function App() {
   useSeo();
@@ -31,24 +33,26 @@ export function App() {
   useAnalytics();
   return (
     <TooltipProvider delayDuration={350}>
-      <Routes>
-        <Route path="/editor" element={<Suspense fallback={<PageLoader label="Opening the editor" />}><EditorRoute /></Suspense>} />
-        <Route element={<SiteLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="/templates" element={<TemplatesPage />} />
-          <Route path="/templates/:id" element={<TemplateDetailsPage />} />
-          <Route path="/categories" element={<CategoriesPage />} />
-          <Route path="/categories/:category" element={<TemplatesPage />} />
-          <Route path="/my-designs" element={<MyDesignsPage />} />
-          <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/faq" element={<FaqPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/terms" element={<TermsPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+      <ErrorBoundary title="This page could not be loaded" message="Check your connection, then reload the page.">
+        <Routes>
+          <Route path="/editor" element={<Suspense fallback={<PageLoader label="Opening the editor" />}><EditorRoute /></Suspense>} />
+          <Route element={<SiteLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path="/templates" element={<TemplatesPage />} />
+            <Route path="/templates/:id" element={<TemplateDetailsPage />} />
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/categories/:category" element={<TemplatesPage />} />
+            <Route path="/my-designs" element={<MyDesignsPage />} />
+            <Route path="/pricing" element={<PricingPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/faq" element={<FaqPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </ErrorBoundary>
       {accountsEnabled && <AccountDialog />}
       <Toaster position="bottom-center" toastOptions={{ style: { fontFamily: 'var(--font-sans)', borderRadius: '1rem' } }} />
     </TooltipProvider>
