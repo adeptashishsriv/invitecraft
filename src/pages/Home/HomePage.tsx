@@ -11,7 +11,7 @@ import { categories, queryTemplates, templates } from '@/services/templateServic
 import { HangingCards } from './HangingCards';
 import { TryIt } from './TryIt';
 
-const POPULAR = ['wedding', 'birthday', 'haldi', 'baby-shower', 'housewarming', 'engagement', 'sangeet', 'festival'];
+const POPULAR = ['wedding', 'birthday', 'haldi', 'baby-shower', 'housewarming', 'engagement', 'christmas', 'new-year'];
 const FEATURED = ['wedding-001', 'birthday-002', 'mehndi-001', 'wedding-003', 'housewarming-003', 'baby-shower-001', 'reception-001', 'party-002'];
 
 const STEPS = [

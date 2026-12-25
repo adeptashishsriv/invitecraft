@@ -1,0 +1,196 @@
+{
+  "id": "new-year-002",
+  "name": "City Sparks",
+  "category": "new-year",
+  "alsoIn": [
+    "festival"
+  ],
+  "subcategory": "greeting",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A greeting card with fireworks bursting over the city.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "fireworks",
+    "skyline",
+    "purple",
+    "bright"
+  ],
+  "featured": true,
+  "rank": 44,
+  "added": "2026-12-24",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "May every month bring you something worth celebrating."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Love, Nina & Leo"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#1B1147"
+        },
+        {
+          "offset": 0.5,
+          "color": "#5A2A82"
+        },
+        {
+          "offset": 1,
+          "color": "#F0787A"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "stars-1",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": 0,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.6
+    },
+    {
+      "id": "fireworks-2",
+      "type": "decoration",
+      "asset": "fireworks",
+      "x": -30,
+      "y": 50,
+      "width": 900,
+      "height": 700
+    },
+    {
+      "id": "fireworks-3",
+      "type": "decoration",
+      "asset": "fireworks",
+      "x": 760,
+      "y": 145,
+      "width": 760,
+      "height": 591,
+      "flipX": true,
+      "colors": {
+        "main": "#7BDFF2",
+        "dark": "#FFD166",
+        "accent": "#FF9EC4"
+      }
+    },
+    {
+      "id": "skyline-4",
+      "type": "decoration",
+      "asset": "skyline",
+      "x": -30,
+      "y": 1478,
+      "width": 1560,
+      "height": 645,
+      "colors": {
+        "main": "#3A1C63",
+        "dark": "#1B1147",
+        "accent": "#FFD166"
+      }
+    },
+    {
+      "id": "shape-5",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 1950,
+      "width": 1500,
+      "height": 150,
+      "fill": "#1B1147"
+    },
+    {
+      "maxLines": 1,
+      "width": 1340,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 80,
+      "y": 800,
+      "fontFamily": "Righteous",
+      "fontSize": 130,
+      "fill": "#FFFFFF"
+    },
+    {
+      "lineHeight": 1,
+      "maxLines": 1,
+      "width": 1400,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{year}}",
+      "x": 50,
+      "y": 900,
+      "fontFamily": "Righteous",
+      "fontSize": 520,
+      "fill": {
+        "type": "linear",
+        "angle": 90,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FFE9A8"
+          },
+          {
+            "offset": 1,
+            "color": "#FFB347"
+          }
+        ]
+      }
+    },
+    {
+      "bold": true,
+      "width": 1080,
+      "lineHeight": 1.25,
+      "maxLines": 2,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 210,
+      "y": 1420,
+      "fontFamily": "Poppins",
+      "fontSize": 56,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 150,
+      "y": 1982,
+      "width": 1200,
+      "fontFamily": "Poppins",
+      "fontSize": 54,
+      "fill": "#FFE9A8"
+    }
+  ]
+}

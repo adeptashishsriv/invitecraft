@@ -2,7 +2,7 @@
 
 Create, customise, print and share invitation cards. The app is a static site: everything, including PDF export, runs in the browser. It needs no backend and no API key. Accounts with Google sign-in can be switched on with a free Firebase project.
 
-- 51 original, fully editable templates in 19 categories
+- 59 original, fully editable templates in 21 categories
 - Drag-and-drop editor with 76 recolourable decorations, 14 shapes, 10 borders and 12 patterns
 - Print-ready vector PDF, 300 DPI PNG and JPG, and SVG
 - Designs saved in the browser with IndexedDB, plus import and export as a file

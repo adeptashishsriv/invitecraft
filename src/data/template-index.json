@@ -1189,6 +1189,7 @@
     "name": "Pine & Baubles",
     "category": "festival",
     "alsoIn": [
+      "christmas",
       "party"
     ],
     "subcategory": "christmas",
@@ -1602,6 +1603,280 @@
       "#E3ECE2",
       "#F28F5B",
       "#C7D3CB"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "christmas-001",
+    "name": "Evergreen Glow",
+    "category": "christmas",
+    "alsoIn": [
+      "festival",
+      "party"
+    ],
+    "subcategory": "party",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A trimmed tree glowing in the snow, for a Christmas party at home.",
+    "tags": [
+      "christmas",
+      "xmas",
+      "tree",
+      "green",
+      "gold",
+      "holiday",
+      "snow"
+    ],
+    "featured": true,
+    "rank": 49,
+    "added": "2026-12-24",
+    "palette": [
+      "#1F6148",
+      "#0B2E24",
+      "#F4F9FB",
+      "#3B936C",
+      "#1D5F47"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "christmas-002",
+    "name": "Frosty & Friends",
+    "category": "christmas",
+    "alsoIn": [
+      "party"
+    ],
+    "subcategory": "kids",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A cheerful snowman waving the children in from the cold.",
+    "tags": [
+      "christmas",
+      "xmas",
+      "snowman",
+      "kids",
+      "blue",
+      "winter",
+      "fun"
+    ],
+    "featured": true,
+    "rank": 48,
+    "added": "2026-12-24",
+    "palette": [
+      "#8CCBEA",
+      "#D9F0FA",
+      "#FFFFFF",
+      "#FFD166",
+      "#26547C"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "christmas-003",
+    "name": "Village Lights",
+    "category": "christmas",
+    "alsoIn": [
+      "festival"
+    ],
+    "subcategory": "greeting",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A greeting card: lamplit windows in a snowy village on Christmas Eve.",
+    "tags": [
+      "christmas",
+      "xmas",
+      "greeting card",
+      "village",
+      "night",
+      "snow",
+      "blue"
+    ],
+    "featured": true,
+    "rank": 47,
+    "added": "2026-12-24",
+    "palette": [
+      "#0F1E45",
+      "#2C4A7F",
+      "#8FA9CF",
+      "#FFF3D0",
+      "#FFFFFF"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "christmas-004",
+    "name": "Holly Portrait",
+    "category": "christmas",
+    "alsoIn": [
+      "festival"
+    ],
+    "subcategory": "photo",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A greeting card with your family photo, tucked between sprays of holly.",
+    "tags": [
+      "christmas",
+      "xmas",
+      "greeting card",
+      "photo",
+      "holly",
+      "red",
+      "family"
+    ],
+    "featured": false,
+    "rank": 46,
+    "added": "2026-12-24",
+    "palette": [
+      "#FBF6EC",
+      "#D9B45B",
+      "#B3202E",
+      "#C99A45",
+      "#2A6B4A"
+    ],
+    "hasPhoto": true
+  },
+  {
+    "id": "new-year-001",
+    "name": "Stroke of Midnight",
+    "category": "new-year",
+    "alsoIn": [
+      "party",
+      "festival"
+    ],
+    "subcategory": "party",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A golden clock at five to twelve for a New Year’s Eve countdown.",
+    "tags": [
+      "new year",
+      "nye",
+      "clock",
+      "midnight",
+      "navy",
+      "gold",
+      "countdown"
+    ],
+    "featured": true,
+    "rank": 45,
+    "added": "2026-12-24",
+    "palette": [
+      "#23366E",
+      "#0A1230",
+      "#F6E3AC",
+      "#D4AF6A",
+      "#8FA5DA"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "new-year-002",
+    "name": "City Sparks",
+    "category": "new-year",
+    "alsoIn": [
+      "festival"
+    ],
+    "subcategory": "greeting",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A greeting card with fireworks bursting over the city.",
+    "tags": [
+      "new year",
+      "greeting card",
+      "fireworks",
+      "skyline",
+      "purple",
+      "bright"
+    ],
+    "featured": true,
+    "rank": 44,
+    "added": "2026-12-24",
+    "palette": [
+      "#1B1147",
+      "#5A2A82",
+      "#F0787A",
+      "#7BDFF2",
+      "#FFD166"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "new-year-003",
+    "name": "Champagne Deco",
+    "category": "new-year",
+    "alsoIn": [
+      "party",
+      "corporate"
+    ],
+    "subcategory": "gala",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Black, gold and a champagne toast for a roaring New Year gala.",
+    "tags": [
+      "new year",
+      "nye",
+      "art deco",
+      "champagne",
+      "black",
+      "gold",
+      "gala"
+    ],
+    "featured": false,
+    "rank": 43,
+    "added": "2026-12-24",
+    "palette": [
+      "#14120F",
+      "#D4AF6A",
+      "#F3E3BC",
+      "#B8893B",
+      "#F3DC9B"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "new-year-004",
+    "name": "Nav Varsh Sunrise",
+    "category": "new-year",
+    "alsoIn": [
+      "festival"
+    ],
+    "subcategory": "hindi",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A Hindi and English greeting card: the year’s first sunrise over a lotus.",
+    "tags": [
+      "new year",
+      "nav varsh",
+      "greeting card",
+      "hindi",
+      "lotus",
+      "sunrise",
+      "marigold"
+    ],
+    "featured": false,
+    "rank": 42,
+    "added": "2026-12-24",
+    "palette": [
+      "#FFF3D9",
+      "#FFD9A0",
+      "#F79B72",
+      "#FFE7A8",
+      "#F9A620"
     ],
     "hasPhoto": false
   }

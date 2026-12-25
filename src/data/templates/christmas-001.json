@@ -1,0 +1,269 @@
+{
+  "id": "christmas-001",
+  "name": "Evergreen Glow",
+  "category": "christmas",
+  "alsoIn": [
+    "festival",
+    "party"
+  ],
+  "subcategory": "party",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A trimmed tree glowing in the snow, for a Christmas party at home.",
+  "tags": [
+    "christmas",
+    "xmas",
+    "tree",
+    "green",
+    "gold",
+    "holiday",
+    "snow"
+  ],
+  "featured": true,
+  "rank": 49,
+  "added": "2026-12-24",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Christmas Party"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "The Bennett Family"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Mulled wine, mince pies and carols by the tree."
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-18"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "18:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "The Bennett home"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "27 Spruce Avenue, Vancouver"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0125"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#1F6148"
+        },
+        {
+          "offset": 1,
+          "color": "#0B2E24"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "snowfall-1",
+      "type": "decoration",
+      "asset": "snowfall",
+      "x": 0,
+      "y": 0,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.14
+    },
+    {
+      "id": "snowfall-2",
+      "type": "decoration",
+      "asset": "snowfall",
+      "x": 0,
+      "y": 950,
+      "width": 1500,
+      "height": 900,
+      "flipX": true,
+      "opacity": 0.45
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": -250,
+      "y": 1840,
+      "width": 2000,
+      "height": 700,
+      "fill": "#F4F9FB"
+    },
+    {
+      "id": "christmas-tree-4",
+      "type": "decoration",
+      "asset": "christmas-tree",
+      "x": 405,
+      "y": 1028,
+      "width": 690,
+      "height": 944,
+      "colors": {
+        "leaf": "#3B936C",
+        "dark": "#1D5F47"
+      }
+    },
+    {
+      "id": "gift-5",
+      "type": "decoration",
+      "asset": "gift",
+      "x": 175,
+      "y": 1743,
+      "width": 250,
+      "height": 274,
+      "angle": -5,
+      "colors": {
+        "main": "#C2263E",
+        "dark": "#8E1629",
+        "accent": "#F2C14E"
+      }
+    },
+    {
+      "id": "gift-6",
+      "type": "decoration",
+      "asset": "gift",
+      "x": 1080,
+      "y": 1754,
+      "width": 240,
+      "height": 263,
+      "angle": 6,
+      "colors": {
+        "main": "#F2C14E",
+        "dark": "#D09A2A",
+        "accent": "#C2263E"
+      }
+    },
+    {
+      "italic": true,
+      "maxLines": 1,
+      "width": 1240,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{hostName}} invite you to a",
+      "x": 130,
+      "y": 190,
+      "fontFamily": "Playfair Display",
+      "fontSize": 54,
+      "fill": "#F7EBCB"
+    },
+    {
+      "maxLines": 1,
+      "lineHeight": 1.1,
+      "width": 1320,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 90,
+      "y": 270,
+      "fontFamily": "Great Vibes",
+      "fontSize": 230,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "italic": true,
+      "maxLines": 1,
+      "width": 1260,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 120,
+      "y": 560,
+      "fontFamily": "Playfair Display",
+      "fontSize": 50,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1320,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}",
+      "x": 90,
+      "y": 668,
+      "fontFamily": "Playfair Display",
+      "fontSize": 56,
+      "fill": "#F2C14E"
+    },
+    {
+      "lineHeight": 1.3,
+      "width": 1300,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{venue}}, {{address}}\nRSVP {{rsvp}}",
+      "x": 100,
+      "y": 762,
+      "fontFamily": "Playfair Display",
+      "fontSize": 48,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "border-12",
+      "type": "border",
+      "style": "double",
+      "x": 55,
+      "y": 55,
+      "width": 1390,
+      "height": 1990,
+      "color": "#C99A45",
+      "thickness": 4
+    }
+  ]
+}

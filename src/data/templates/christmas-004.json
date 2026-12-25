@@ -1,0 +1,144 @@
+{
+  "id": "christmas-004",
+  "name": "Holly Portrait",
+  "category": "christmas",
+  "alsoIn": [
+    "festival"
+  ],
+  "subcategory": "photo",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A greeting card with your family photo, tucked between sprays of holly.",
+  "tags": [
+    "christmas",
+    "xmas",
+    "greeting card",
+    "photo",
+    "holly",
+    "red",
+    "family"
+  ],
+  "featured": false,
+  "rank": 46,
+  "added": "2026-12-24",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Merry Christmas"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "and a happy New Year"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Priya, Daniel, Noah & Isla"
+    }
+  ],
+  "background": {
+    "fill": "#FBF6EC",
+    "pattern": {
+      "id": "stars-tile",
+      "color": "#D9B45B",
+      "scale": 1.1,
+      "opacity": 0.25
+    }
+  },
+  "elements": [
+    {
+      "id": "border-1",
+      "type": "border",
+      "style": "line",
+      "x": 60,
+      "y": 60,
+      "width": 1380,
+      "height": 1980,
+      "color": "#B3202E",
+      "thickness": 6
+    },
+    {
+      "id": "photo-2",
+      "type": "image",
+      "src": "",
+      "x": 300,
+      "y": 270,
+      "width": 900,
+      "height": 1080,
+      "mask": "arch",
+      "borderColor": "#C99A45",
+      "borderWidth": 12
+    },
+    {
+      "id": "holly-corner-3",
+      "type": "decoration",
+      "asset": "holly-corner",
+      "x": -30,
+      "y": -30,
+      "width": 660,
+      "height": 660,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "holly-corner-4",
+      "type": "decoration",
+      "asset": "holly-corner",
+      "x": 930,
+      "y": 1530,
+      "width": 600,
+      "height": 600,
+      "flipX": true,
+      "flipY": true
+    },
+    {
+      "lineHeight": 1.1,
+      "maxLines": 1,
+      "width": 1240,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 130,
+      "y": 1400,
+      "fontFamily": "Great Vibes",
+      "fontSize": 210,
+      "fill": "#B3202E"
+    },
+    {
+      "italic": true,
+      "maxLines": 1,
+      "width": 900,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 300,
+      "y": 1640,
+      "fontFamily": "Playfair Display",
+      "fontSize": 66,
+      "fill": "#2A6B4A"
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 60,
+      "width": 860,
+      "bold": true,
+      "maxLines": 2,
+      "lineHeight": 1.3,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 320,
+      "y": 1790,
+      "fontFamily": "Playfair Display",
+      "fontSize": 46,
+      "fill": "#4A3B32"
+    }
+  ]
+}

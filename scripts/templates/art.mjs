@@ -524,6 +524,109 @@ art('pine-garland', 'Pine garland', 'Occasions', 1500, 420, { leaf: '#2F6B4E', l
   const r = seeded(31);
   for (let k = 0; k < 2; k++) { const b = [k * 750 - 20, 30, k * 750 + 200, 230, k * 750 + 550, 230, k * 750 + 770, 30]; for (let i = 0; i <= 74; i++) { const [x, y, d] = cubicAt(b, i / 74); for (const s of [-1, 1]) for (let q = 0; q < 2; q++) g.with(at(x, y, d + 90 + s * (28 + r() * 58)), () => g.fill(leaf(80 + r() * 46, 11, 0.4), q ? 'leaf' : 'leaf2')); } g.stroke(M(b[0], b[1]) + C(...b.slice(2)), 'stem', 7); for (let i = 1; i < 6; i++) { const [x, y] = cubicAt(b, i / 6); const c = i % 2 ? 'main' : 'accent'; g.stroke(line(x, y, x, y + 70), 'accent', 3); g.fill(rect(x - 9, y + 62, 18, 14, 3), 'stem'); g.fill(circle(x, y + 114, 40), c); g.fill(circle(x - 13, y + 100, 11), '#FFFFFF', 0.45); } for (let i = 0; i < 9; i++) { const [x, y] = cubicAt(b, (i + 0.5) / 9); g.fill(circle(x - 10, y + 4, 10), 'main').fill(circle(x + 10, y - 2, 10), 'main').fill(circle(x + 2, y + 16, 10), 'main'); } }
 });
+/* Winter ------------------------------------------------------------------ */
+const star5 = (R, k = 0.45) => poly(...Array.from({ length: 10 }, (_, i) => { const a = (i * Math.PI) / 5; const q = i % 2 ? R * k : R; return [Math.sin(a) * q, -Math.cos(a) * q]; }).flat());
+const flake = (g, c = 'main', sw = 7) => g.ring(6, () => {
+  g.stroke(line(0, 0, 0, -100), c, sw);
+  for (const [y, s] of [[-44, 24], [-70, 20]]) g.stroke(line(-s, y - s * 0.8, 0, y, s, y - s * 0.8), c, sw);
+});
+/** A spiky holly leaf growing from 0,0 up to 0,-len. */
+const holly = (g, len, w, fill = 'leaf', vein = 'stem') => {
+  const tips = [[0.7, 0.2], [1, 0.46], [0.74, 0.72]];
+  const side = (s, pts) => pts.map(([x, y], i) => { const [px, py] = i ? pts[i - 1] : [0, s > 0 ? 0 : 1]; return C(s * w * (px * 0.35 + 0.12), -len * (py * 0.55 + y * 0.45), s * w * (x * 0.4 + 0.1), -len * (py * 0.3 + y * 0.7), s * w * x, -len * y); }).join('');
+  g.fill(M(0, 0) + side(1, [...tips, [0, 1]]) + side(-1, [...tips.toReversed(), [0, 0]]) + 'Z', fill);
+  g.stroke(line(0, -len * 0.04, 0, -len * 0.9), vein, Math.max(2, len * 0.022), 0.7);
+};
+const berryTrio = (g, s = 1) => { for (const [x, y] of [[-20, 6], [20, 4], [0, -24]]) g.fill(circle(x * s, y * s, 24 * s), 'main').fill(circle((x - 7) * s, (y - 8) * s, 6 * s), '#FFFFFF', 0.6); };
+const pine = (g, h, c = 'leaf', snow = 'light') => {
+  g.fill(rect(-h * 0.035, -h * 0.12, h * 0.07, h * 0.13), 'stem');
+  for (const [y, w, t] of [[0.08, 0.27, 0.42], [0.32, 0.21, 0.36], [0.54, 0.15, 0.46]]) {
+    g.fill(poly(0, -h * (y + t), h * w, -h * y, -h * w, -h * y), c);
+    g.fill(poly(0, -h * (y + t), h * w * 0.42, -h * (y + t * 0.58), h * w * 0.14, -h * (y + t * 0.66), -h * w * 0.06, -h * (y + t * 0.54), -h * w * 0.4, -h * (y + t * 0.6)), snow);
+  }
+};
+
+art('christmas-tree', 'Christmas tree', 'Winter', 760, 1040, { leaf: '#2F7D5B', dark: '#1B5540', main: '#C2263E', accent: '#F2C14E', light: '#FFF6DC', stem: '#6B4A33' }, (g) => {
+  g.fill(rect(335, 880, 90, 130, 8), 'stem');
+  const tiers = [[520, 900, 340], [350, 690, 270], [210, 480, 196], [110, 300, 124]];
+  const tier = ([yt, yb, hw], dy = 0, k = 1) => {
+    const w = hw * k; const step = (2 * w) / 6;
+    let d = M(380, yt + dy) + C(380 + w * 0.2, yt + (yb - yt) * 0.55 + dy, 380 + w * 0.6, yb - 50 + dy, 380 + w, yb + dy);
+    for (let i = 0; i < 6; i++) { const x = 380 + w - i * step; d += C(x - step * 0.2, yb + 34 + dy, x - step * 0.8, yb + 34 + dy, x - step, yb + dy); }
+    return d + C(380 - w * 0.6, yb - 50 + dy, 380 - w * 0.2, yt + (yb - yt) * 0.55 + dy, 380, yt + dy) + 'Z';
+  };
+  tiers.forEach((t, i) => {
+    g.fill(tier(t), 'leaf');
+    if (tiers[i + 1]) g.fill(tier(tiers[i + 1], 30, 0.96), 'dark', 0.55);
+  });
+  tiers.forEach(([yt, yb, hw], i) => {
+    const y = yb - (yb - yt) * 0.24; const w = hw * 0.63;
+    const b = [380 - w, y - 26, 380 - w * 0.4, y + 48, 380 + w * 0.4, y + 48, 380 + w, y - 26];
+    g.stroke(M(b[0], b[1]) + C(...b.slice(2)), 'accent', 7);
+    const n = 6 - i;
+    for (let k = 0; k < n; k++) { const [x, by] = cubicAt(b, (k + 0.5) / n); g.fill(circle(x, by + 22, 19), (k + i) % 2 ? 'accent' : 'main'); g.fill(circle(x - 6, by + 15, 5), '#FFFFFF', 0.6); }
+    for (let k = 0; k <= 6; k++) g.fill(circle(380 + hw - (k * hw) / 3, yb + 2, 9), 'light');
+  });
+  g.with(at(380, 96), () => g.fill(circle(0, 0, 92), 'accent', 0.22).fill(star5(78), 'accent').fill(star5(40), 'light', 0.6));
+});
+art('snowman', 'Snowman', 'Winter', 700, 860, { main: '#D6334A', dark: '#26364D', accent: '#F28B3C', light: '#FFFFFF', shade: '#CFE2F0', stem: '#6B4A33' }, (g) => {
+  g.fill(M(10, 850) + C(120, 770, 580, 770, 690, 850) + 'Z', 'shade');
+  for (const s of [-1, 1]) g.stroke(M(350 + s * 130, 480) + C(350 + s * 200, 450, 350 + s * 250, 400, 350 + s * 300, 350), 'stem', 14).stroke(line(350 + s * 262, 392, 350 + s * 318, 404), 'stem', 10).stroke(line(350 + s * 268, 386, 350 + s * 264, 326), 'stem', 10);
+  const ball = (y, R) => { g.fill(circle(350, y, R), 'shade'); g.fill(circle(350 - R * 0.07, y - R * 0.06, R * 0.93), 'light'); };
+  ball(670, 176); ball(460, 138); ball(268, 108);
+  g.fill(M(250, 356) + C(300, 396, 400, 396, 450, 356) + L(462, 398) + C(400, 442, 300, 442, 238, 398) + 'Z', 'main');
+  g.fill(poly(408, 398, 466, 388, 492, 560, 428, 568), 'main'); for (let i = 0; i < 4; i++) g.stroke(line(436 + i * 16, 564, 438 + i * 16, 590), 'main', 8); g.stroke(line(424, 500, 482, 490), 'light', 10).stroke(line(428, 528, 486, 518), 'light', 10);
+  g.fill(circle(312, 246, 12), 'dark').fill(circle(386, 246, 12), 'dark').fill(poly(346, 262, 350, 294, 254, 292), 'accent');
+  for (const [x, y] of [[304, 316], [326, 328], [350, 332], [374, 328], [396, 316]]) g.fill(circle(x, y, 6.5), 'dark');
+  g.fill(circle(292, 292, 16), 'main', 0.25).fill(circle(410, 292, 16), 'main', 0.25);
+  for (const y of [478, 620, 690]) g.fill(circle(344, y, 14), 'dark');
+  g.with(at(350, 186, 6), () => { g.fill(rect(-84, -150, 168, 150, 12), 'dark'); g.fill(rect(-84, -52, 168, 34), 'main'); g.fill(rect(-134, -14, 268, 30, 15), 'dark'); g.with(at(52, -34, 24), () => holly(g, 60, 22, '#4C9A6E', 'dark')); g.fill(circle(50, -34, 11), 'accent'); });
+});
+art('holly-corner', 'Holly corner', 'Winter', 760, 760, { leaf: '#2A6B4A', leaf2: '#6FA583', stem: '#1B4731', main: '#C2263E' }, (g) => {
+  const r = seeded(47);
+  for (const b of [[-20, 90, 260, 60, 480, 110, 700, 50], [90, -20, 60, 260, 110, 480, 50, 700], [0, 0, 160, 150, 290, 250, 400, 400]]) {
+    for (let i = 0; i <= 46; i++) { const t = i / 46; const [x, y, d] = cubicAt(b, t); for (const s of [-1, 1]) g.with(at(x, y, d + 90 + s * (22 + r() * 40)), () => g.fill(leaf((95 + r() * 45) * (1 - t * 0.45), 11, 0.4), r() > 0.45 ? 'leaf' : 'leaf2')); }
+    g.stroke(M(b[0], b[1]) + C(...b.slice(2)), 'stem', 6);
+  }
+  for (const [x, y, d, l] of [[150, 150, 100, 230], [150, 150, 172, 230], [140, 140, 136, 270], [390, 100, 70, 170], [390, 100, 128, 170], [100, 390, 142, 170], [100, 390, 200, 170], [70, 70, 60, 170], [70, 70, 210, 170]]) g.with(at(x, y, d), () => holly(g, l, l * 0.27));
+  put(g, 150, 150, 1.25, (q) => berryTrio(q)); put(g, 392, 100, 0.95, (q) => berryTrio(q)); put(g, 100, 392, 0.95, (q) => berryTrio(q));
+  for (const [x, y] of [[560, 86], [600, 64], [84, 560], [62, 604], [300, 300], [332, 322]]) g.fill(circle(x, y, 14), 'main').fill(circle(x - 4, y - 5, 4), '#FFFFFF', 0.6);
+});
+art('snowflake', 'Snowflake', 'Winter', 240, 240, { main: '#BFD9EA' }, (g) => put(g, 120, 120, 1.08, flake));
+art('snowfall', 'Snowfall', 'Winter', 1500, 900, { main: '#FFFFFF', accent: '#DCEBF5' }, (g) => {
+  const r = seeded(63);
+  for (let i = 0; i < 130; i++) { const x = r() * 1500; const y = r() * 900; if (i % 8 === 0) g.with(at(x, y, r() * 60, 0.24 + r() * 0.24), () => flake(g, 'accent', 9)); else g.fill(circle(x, y, 3 + r() * 7), 'main', 0.5 + Math.round(r() * 4) / 10); }
+});
+art('snowy-village', 'Snowy village', 'Winter', 1500, 860, { main: '#7C4A4A', dark: '#33415F', accent: '#FFD27A', light: '#F7FBFF', shade: '#C4D6E8', leaf: '#2D5A58', stem: '#3B2C35' }, (g) => {
+  const hill = (c, pts, o) => g.fill(curve(pts) + L(1560, 900) + L(-60, 900) + 'Z', c, o);
+  const home = (x, y, s, wall, w = 200, h = 130) => put(g, x, y, s, () => {
+    g.fill(rect(w * 0.2, -h - 118, 32, 80), 'stem').fill(rect(w * 0.2 - 6, -h - 128, 44, 18, 8), 'light');
+    g.fill(rect(-w / 2, -h, w, h + 14), wall); g.fill(poly(-w / 2, -h, 0, -h - 94, w / 2, -h), wall);
+    g.fill(M(-w / 2 - 28, -h + 14) + L(0, -h - 122) + L(w / 2 + 28, -h + 14) + C(w / 2 + 20, -h + 34, w / 2, -h + 26, w / 2 - 6, -h + 6) + L(0, -h - 82) + L(-w / 2 + 6, -h + 6) + C(-w / 2, -h + 26, -w / 2 - 20, -h + 34, -w / 2 - 28, -h + 14) + 'Z', 'light');
+    g.fill(rect(-20, -74, 40, 88, 6), 'stem'); g.fill(circle(0, -h - 24, 15), 'accent');
+    for (const q of [-w * 0.32, w * 0.32]) { g.fill(rect(q - 24, -h + 34, 48, 52, 4), 'accent'); g.stroke(line(q, -h + 34, q, -h + 86), 'stem', 4).stroke(line(q - 24, -h + 60, q + 24, -h + 60), 'stem', 4); }
+  });
+  hill('shade', [[-60, 330], [220, 190], [520, 320], [840, 170], [1180, 310], [1560, 210]], 0.55);
+  for (const [x, y, h] of [[60, 330, 170], [150, 310, 210], [560, 340, 180], [640, 330, 150], [1130, 330, 200], [1230, 320, 160], [1440, 300, 210]]) put(g, x, y, 1, () => pine(g, h));
+  hill('shade', [[-60, 400], [260, 330], [640, 420], [1000, 330], [1300, 400], [1560, 340]]);
+  put(g, 800, 470, 1, () => { g.fill(rect(-46, -250, 92, 260), 'dark'); g.fill(poly(-62, -244, 0, -420, 62, -244), 'light'); g.stroke(line(0, -420, 0, -474), 'accent', 7).stroke(line(-17, -452, 17, -452), 'accent', 7); g.fill(circle(0, -196, 21), 'accent'); g.fill(M(-18, -60) + L(-18, -118) + C(-18, -146, 18, -146, 18, -118) + L(18, -60) + 'Z', 'accent'); });
+  home(930, 490, 0.95, 'dark', 230, 110); home(380, 500, 1.05, 'main'); home(1270, 510, 1.1, 'main', 220);
+  hill('light', [[-60, 540], [300, 480], [700, 540], [1100, 480], [1560, 550]]);
+  home(150, 650, 1.25, 'dark'); home(620, 640, 1.15, 'main', 230); home(1060, 650, 1.2, 'dark', 220);
+  for (const [x, y, h] of [[330, 660, 230], [410, 670, 170], [830, 670, 250], [1290, 670, 280], [1410, 680, 220]]) put(g, x, y, 1, () => pine(g, h));
+  hill('shade', [[-60, 690], [360, 650], [800, 700], [1200, 650], [1560, 700]]); hill('light', [[-60, 730], [420, 690], [900, 740], [1560, 690]]);
+});
+art('midnight-clock', 'Midnight clock', 'Winter', 900, 900, { main: '#D4AF6A', dark: '#8C6A2C', accent: '#F6E3AC', face: '#101C3D' }, (g) => g.with(at(450, 450), () => {
+  g.fill(circle(0, 0, 436), 'main').fill(circle(0, 0, 412), 'dark').fill(circle(0, 0, 398), 'main').fill(circle(0, 0, 374), 'face');
+  g.stroke(circle(0, 0, 350), 'main', 4).stroke(circle(0, 0, 214), 'main', 3);
+  g.ring(60, (i) => { if (i % 5) g.fill(circle(0, -332, 4), 'accent'); });
+  g.ring(12, (i) => (i % 3 ? g.fill(poly(-7, -326, 7, -326, 4, -258, -4, -258), 'main') : g.fill(poly(0, -340, 20, -286, 0, -226, -20, -286), 'accent')));
+  g.ring(12, () => g.stroke(leaf(190, 46, 0.55), 'main', 2.5, 0.55));
+  g.with(at(0, 0, -30), () => g.fill(poly(-9, 50, -5, -210, -15, -236, 0, -318, 15, -236, 5, -210, 9, 50), 'accent'));
+  g.with(at(0, 0, -2.5), () => g.fill(M(-11, 44) + L(-7, -120) + C(-36, -150, -20, -180, 0, -226) + C(20, -180, 36, -150, 7, -120) + L(11, 44) + 'Z', 'accent'));
+  g.fill(circle(0, 0, 24), 'main').fill(circle(0, 0, 11), 'face');
+}));
+
 art('waves', 'Flowing waves', 'Backdrops', 1500, 700, { main: '#22577A', dark: '#38A3A5', accent: '#57CC99' }, (g) => {
   [['main', 120, 90, 0], ['dark', 300, 80, 1.6], ['accent', 470, 70, 3.1]].forEach(([c, y, a, ph]) => { const p = []; for (let i = 0; i <= 10; i++) p.push([i * 170 - 80, y + Math.sin(i * 0.72 + ph) * a]); g.fill(curve(p) + L(1660, 760) + L(-120, 760) + 'Z', c); });
 });

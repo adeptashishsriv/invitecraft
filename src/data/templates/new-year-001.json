@@ -1,0 +1,261 @@
+{
+  "id": "new-year-001",
+  "name": "Stroke of Midnight",
+  "category": "new-year",
+  "alsoIn": [
+    "party",
+    "festival"
+  ],
+  "subcategory": "party",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A golden clock at five to twelve for a New Year’s Eve countdown.",
+  "tags": [
+    "new year",
+    "nye",
+    "clock",
+    "midnight",
+    "navy",
+    "gold",
+    "countdown"
+  ],
+  "featured": true,
+  "rank": 45,
+  "added": "2026-12-24",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "New Year’s Eve"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Maya & Jordan"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Count down to midnight with us"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "20:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "The Rooftop"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "88 Harbour Street, Vancouver"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0184"
+    },
+    {
+      "key": "dressCode",
+      "label": "Dress code",
+      "type": "text",
+      "value": "Something that sparkles"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#23366E"
+        },
+        {
+          "offset": 1,
+          "color": "#0A1230"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "fireworks-1",
+      "type": "decoration",
+      "asset": "fireworks",
+      "x": -40,
+      "y": 35,
+      "width": 760,
+      "height": 591,
+      "opacity": 0.55,
+      "colors": {
+        "main": "#F6E3AC",
+        "dark": "#D4AF6A",
+        "accent": "#8FA5DA"
+      }
+    },
+    {
+      "id": "fireworks-2",
+      "type": "decoration",
+      "asset": "fireworks",
+      "x": 840,
+      "y": 88,
+      "width": 700,
+      "height": 544,
+      "flipX": true,
+      "opacity": 0.5,
+      "colors": {
+        "main": "#D4AF6A",
+        "dark": "#8FA5DA",
+        "accent": "#F6E3AC"
+      }
+    },
+    {
+      "id": "stars-3",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": 1100,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.12
+    },
+    {
+      "id": "midnight-clock-4",
+      "type": "decoration",
+      "asset": "midnight-clock",
+      "x": 310,
+      "y": 180,
+      "width": 880,
+      "height": 880
+    },
+    {
+      "maxLines": 1,
+      "width": 1260,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 120,
+      "y": 1130,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 56,
+      "fill": "#F6E3AC"
+    },
+    {
+      "lineHeight": 1,
+      "maxLines": 1,
+      "width": 1220,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 140,
+      "y": 1210,
+      "fontFamily": "Abril Fatface",
+      "fontSize": 220,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "divider-7",
+      "type": "decoration",
+      "asset": "divider",
+      "x": 440,
+      "y": 1459,
+      "width": 620,
+      "height": 83,
+      "colors": {
+        "main": "#D4AF6A"
+      }
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1300,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}",
+      "x": 100,
+      "y": 1570,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 54,
+      "fill": "#FFFFFF"
+    },
+    {
+      "lineHeight": 1.35,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}",
+      "x": 150,
+      "y": 1660,
+      "width": 1200,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 50,
+      "fill": "#FFFFFF"
+    },
+    {
+      "lineHeight": 1.4,
+      "id": "text-10",
+      "type": "text",
+      "text": "Dress code: {{dressCode}}\nRSVP {{hostName}}, {{rsvp}}",
+      "x": 150,
+      "y": 1820,
+      "width": 1200,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 46,
+      "fill": "#F6E3AC"
+    },
+    {
+      "id": "border-11",
+      "type": "border",
+      "style": "line",
+      "x": 60,
+      "y": 60,
+      "width": 1380,
+      "height": 1980,
+      "color": "#D4AF6A",
+      "thickness": 4
+    }
+  ]
+}

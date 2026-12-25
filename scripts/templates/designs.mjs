@@ -55,7 +55,7 @@ const F = {
   brideName: ["Bride's name", 'text'], groomName: ["Groom's name", 'text'], partnerOne: ['First name', 'text'],
   partnerTwo: ['Second name', 'text'], years: ['Years together', 'text'], babyName: ["Baby's name", 'text'],
   parents: ["Parents' names", 'text'], program: ['Programme', 'textarea'], dressCode: ['Dress code', 'text'],
-  company: ['Company name', 'text'], speaker: ['Speaker', 'text'], degree: ['Degree or school', 'text'], family: ['Family name', 'text'],
+  company: ['Company name', 'text'], speaker: ['Speaker', 'text'], degree: ['Degree or school', 'text'], family: ['Family name', 'text'], year: ['Year', 'text'],
 };
 const fields = (values) => Object.entries(values).map(([key, value]) => ({ key, label: F[key][0], type: F[key][1], value }));
 
@@ -661,7 +661,7 @@ template('festival-002', 'Crescent & Lanterns', 'festival', 'eid', 'free', {
 }));
 
 template('festival-003', 'Pine & Baubles', 'festival', 'christmas', 'premium', {
-  alsoIn: ['party'], tags: ['christmas', 'pine', 'red', 'winter', 'holiday'],
+  alsoIn: ['christmas', 'party'], tags: ['christmas', 'pine', 'red', 'winter', 'holiday'],
   description: 'A full pine garland with baubles over warm cream.',
   fields: { eventName: 'Christmas Dinner', hostName: 'Sarah & Tom', message: 'Come for the roast, stay for the carols.', eventDate: '2027-12-18', eventTime: '18:30', venue: 'Our place', address: '8 Cedar Close, North Vancouver', rsvp: '604 555 0112' },
 }, () => ({
@@ -822,5 +822,116 @@ template('retirement-002', 'Open Road', 'retirement', 'landscape', 'premium', {
     S('ellipse', 940, 180, 360, 360, '#F28F5B', { opacity: 0.8 }), D('hills', 750, 1725, 1560, { colors: { light: '#C7D3CB', main: '#8FAAA0', dark: '#3E6660', accent: '#24504D' } }), S('rect', 0, 2060, 1500, 60, '#24504D'), D('hot-air-balloon', 1130, 760, 480, { colors: { main: '#C8553D', dark: '#8E3323', accent: '#F9E3C4', basket: '#6B4A33' } }), D('cloud', 1330, 1170, 320, { opacity: 0.85 }),
     T('{{eventName}}', 260, 210, 'DM Serif Display', '#24504D', { x: 120, width: 760, align: 'left', lineHeight: 0.88, maxLines: 3 }), T('{{personName}} is retiring', 800, 64, 'DM Serif Display', '#C8553D', { x: 124, width: 720, align: 'left', italic: true, maxLines: 2 }), T('{{message}}', 960, 48, 'Jost', '#3F5552', { x: 124, width: 660, align: 'left', lineHeight: 1.25, maxLines: 4 }),
     T('{{eventDate}}, {{eventTime}}', 1856, 50, 'Jost', '#FFFFFF', { x: 124, width: 1250, align: 'left', bold: true, maxLines: 1 }), T('{{venue}}, {{address}}\nRSVP {{rsvp}}', 1928, 44, 'Jost', '#FFFFFF', { x: 124, width: 1250, align: 'left', lineHeight: 1.3 }),
+  ],
+}));
+
+/* Christmas ----------------------------------------------------------------------- */
+const SEASON = { added: '2026-12-24' };
+template('christmas-001', 'Evergreen Glow', 'christmas', 'party', 'free', {
+  ...SEASON, featured: true, alsoIn: ['festival', 'party'], tags: ['christmas', 'xmas', 'tree', 'green', 'gold', 'holiday', 'snow'],
+  description: 'A trimmed tree glowing in the snow, for a Christmas party at home.',
+  fields: { eventName: 'Christmas Party', hostName: 'The Bennett Family', message: 'Mulled wine, mince pies and carols by the tree.', eventDate: '2027-12-18', eventTime: '18:00', venue: 'The Bennett home', address: '27 Spruce Avenue, Vancouver', rsvp: '604 555 0125' },
+}, () => ({
+  background: { fill: glow('#1F6148', '#0B2E24') },
+  elements: [
+    D('snowfall', 750, 450, 1500, { opacity: 0.14 }), D('snowfall', 750, 1400, 1500, { flipX: true, opacity: 0.45 }),
+    S('ellipse', -250, 1840, 2000, 700, '#F4F9FB'), D('christmas-tree', 750, 1500, 690, { colors: { leaf: '#3B936C', dark: '#1D5F47' } }),
+    D('gift', 300, 1880, 250, { angle: -5, colors: { main: '#C2263E', dark: '#8E1629', accent: '#F2C14E' } }), D('gift', 1200, 1885, 240, { angle: 6, colors: { main: '#F2C14E', dark: '#D09A2A', accent: '#C2263E' } }),
+    T('{{hostName}} invite you to a', 190, 54, 'Playfair Display', '#F7EBCB', { italic: true, maxLines: 1, width: 1240 }), T('{{eventName}}', 270, 230, 'Great Vibes', GOLD, { maxLines: 1, lineHeight: 1.1, width: 1320 }), T('{{message}}', 560, 50, 'Playfair Display', '#FFFFFF', { italic: true, maxLines: 1, width: 1260 }),
+    T('{{eventDate}}, {{eventTime}}', 668, 56, 'Playfair Display', '#F2C14E', { bold: true, maxLines: 1, width: 1320 }), T('{{venue}}, {{address}}\nRSVP {{rsvp}}', 762, 48, 'Playfair Display', '#FFFFFF', { lineHeight: 1.3, width: 1300 }), B('double', 55, '#C99A45', 4),
+  ],
+}));
+
+template('christmas-002', 'Frosty & Friends', 'christmas', 'kids', 'free', {
+  ...SEASON, featured: true, alsoIn: ['party'], tags: ['christmas', 'xmas', 'snowman', 'kids', 'blue', 'winter', 'fun'],
+  description: 'A cheerful snowman waving the children in from the cold.',
+  fields: { eventName: 'Kids’ Christmas Party', hostName: 'Asha & Ben', message: 'Cocoa, cookies and a visit from Santa!', eventDate: '2027-12-11', eventTime: '14:00', venue: 'Maple Community Hall', address: '310 Maple Street, Burnaby', rsvp: '604 555 0136' },
+}, () => ({
+  background: { fill: grad(90, '#8CCBEA', '#D9F0FA') },
+  elements: [
+    D('snowfall', 750, 450, 1500, { opacity: 0.35, colors: { accent: '#FFFFFF' } }), D('snowfall', 750, 1350, 1500, { flipX: true, opacity: 0.7, colors: { accent: '#FFFFFF' } }), D('string-lights', 750, 150, 1540, { colors: { main: '#FFD166', dark: '#26547C' } }),
+    S('ellipse', -300, 1740, 2100, 800, '#FFFFFF'), D('snowman', 1060, 1490, 760),
+    T('{{eventName}}', 325, 200, 'Fredoka', '#C8243C', { bold: true, lineHeight: 0.98, maxLines: 2, width: 1340 }), T('{{message}}', 815, 62, 'Fredoka', '#1D4668', { bold: true, maxLines: 1, width: 1300 }),
+    S('rounded', 80, 990, 620, 480, '#FFFFFF', { radius: 60, opacity: 0.92 }), T('{{eventDate:weekday}}\n{{eventDate:long}}\n{{eventTime}}', 1035, 60, 'Fredoka', '#C8243C', { x: 100, width: 580, bold: true, lineHeight: 1.2 }), T('{{venue}}\n{{address}}', 1290, 46, 'Fredoka', '#1D4668', { x: 100, width: 580, lineHeight: 1.25 }),
+    T('RSVP {{hostName}}\n{{rsvp}}', 1850, 50, 'Fredoka', '#1D4668', { x: 110, width: 640, bold: true, lineHeight: 1.25 }),
+  ],
+}));
+
+template('christmas-003', 'Village Lights', 'christmas', 'greeting', 'premium', {
+  ...SEASON, featured: true, alsoIn: ['festival'], tags: ['christmas', 'xmas', 'greeting card', 'village', 'night', 'snow', 'blue'],
+  description: 'A greeting card: lamplit windows in a snowy village on Christmas Eve.',
+  fields: { eventName: 'Merry Christmas', message: 'Wishing you a season of warmth, laughter and peaceful snowy nights.', hostName: 'With love from the Carter family' },
+}, () => ({
+  background: { fill: grad(90, '#0F1E45', '#2C4A7F', '#8FA9CF') },
+  elements: [
+    D('stars', 750, 450, 1500, { opacity: 0.8 }), D('snowfall', 750, 1000, 1500, { opacity: 0.22 }), S('ellipse', 1070, 130, 270, 270, '#FFF3D0', { opacity: 0.16 }), S('ellipse', 1110, 170, 190, 190, '#FFF3D0'),
+    D('snowy-village', 750, 1680, 1510), T('{{eventName}}', 350, 250, 'Great Vibes', '#FFFFFF', { lineHeight: 1, maxLines: 2, width: 1340 }),
+    T('{{message}}', 1035, 58, 'Cormorant Garamond', '#FFFFFF', { bold: true, italic: true, lineHeight: 1.2, width: 960, maxLines: 3 }), T('{{hostName}}', 1975, 58, 'Cormorant Garamond', '#22386A', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+template('christmas-004', 'Holly Portrait', 'christmas', 'photo', 'premium', {
+  ...SEASON, alsoIn: ['festival'], tags: ['christmas', 'xmas', 'greeting card', 'photo', 'holly', 'red', 'family'],
+  description: 'A greeting card with your family photo, tucked between sprays of holly.',
+  fields: { eventName: 'Merry Christmas', message: 'and a happy New Year', hostName: 'Priya, Daniel, Noah & Isla' },
+}, () => ({
+  background: { fill: '#FBF6EC', pattern: { id: 'stars-tile', color: '#D9B45B', scale: 1.1, opacity: 0.25 } },
+  elements: [
+    B('line', 60, '#B3202E', 6), Photo(300, 270, 900, 1080, 'arch', { borderColor: '#C99A45', borderWidth: 12 }), corner('holly-corner', 'tl', 660, 30), corner('holly-corner', 'br', 600, 30),
+    T('{{eventName}}', 1400, 210, 'Great Vibes', '#B3202E', { lineHeight: 1.1, maxLines: 1, width: 1240 }), T('{{message}}', 1640, 66, 'Playfair Display', '#2A6B4A', { italic: true, maxLines: 1, width: 900 }), caps('{{hostName}}', 1790, 46, 'Playfair Display', '#4A3B32', { width: 860, letterSpacing: 60, bold: true, maxLines: 2, lineHeight: 1.3 }),
+  ],
+}));
+
+/* New Year ------------------------------------------------------------------------- */
+template('new-year-001', 'Stroke of Midnight', 'new-year', 'party', 'free', {
+  ...SEASON, featured: true, alsoIn: ['party', 'festival'], tags: ['new year', 'nye', 'clock', 'midnight', 'navy', 'gold', 'countdown'],
+  description: 'A golden clock at five to twelve for a New Year’s Eve countdown.',
+  fields: { eventName: 'New Year’s Eve', hostName: 'Maya & Jordan', message: 'Count down to midnight with us', eventDate: '2027-12-31', eventTime: '20:30', venue: 'The Rooftop', address: '88 Harbour Street, Vancouver', rsvp: '604 555 0184', dressCode: 'Something that sparkles' },
+}, () => ({
+  background: { fill: glow('#23366E', '#0A1230') },
+  elements: [
+    D('fireworks', 340, 330, 760, { opacity: 0.55, colors: { main: '#F6E3AC', dark: '#D4AF6A', accent: '#8FA5DA' } }), D('fireworks', 1190, 360, 700, { flipX: true, opacity: 0.5, colors: { main: '#D4AF6A', dark: '#8FA5DA', accent: '#F6E3AC' } }), D('stars', 750, 1550, 1500, { opacity: 0.12 }),
+    D('midnight-clock', 750, 620, 880), T('{{message}}', 1130, 56, 'Josefin Sans', '#F6E3AC', { maxLines: 1, width: 1260 }), T('{{eventName}}', 1210, 220, 'Abril Fatface', GOLD, { lineHeight: 1, maxLines: 1, width: 1220 }), D('divider', 750, 1500, 620, { colors: { main: '#D4AF6A' } }),
+    T('{{eventDate}}, {{eventTime}}', 1570, 54, 'Josefin Sans', '#FFFFFF', { bold: true, maxLines: 1, width: 1300 }), T('{{venue}}\n{{address}}', 1660, 50, 'Josefin Sans', '#FFFFFF', { lineHeight: 1.35 }), T('Dress code: {{dressCode}}\nRSVP {{hostName}}, {{rsvp}}', 1820, 46, 'Josefin Sans', '#F6E3AC', { lineHeight: 1.4 }), B('line', 60, '#D4AF6A', 4),
+  ],
+}));
+
+template('new-year-002', 'City Sparks', 'new-year', 'greeting', 'free', {
+  ...SEASON, featured: true, alsoIn: ['festival'], tags: ['new year', 'greeting card', 'fireworks', 'skyline', 'purple', 'bright'],
+  description: 'A greeting card with fireworks bursting over the city.',
+  fields: { eventName: 'Happy New Year', year: '2027', message: 'May every month bring you something worth celebrating.', hostName: 'Love, Nina & Leo' },
+}, () => ({
+  background: { fill: grad(90, '#1B1147', '#5A2A82', '#F0787A') },
+  elements: [
+    D('stars', 750, 450, 1500, { opacity: 0.6 }), D('fireworks', 420, 400, 900), D('fireworks', 1140, 440, 760, { flipX: true, colors: { main: '#7BDFF2', dark: '#FFD166', accent: '#FF9EC4' } }),
+    D('skyline', 750, 1800, 1560, { colors: { main: '#3A1C63', dark: '#1B1147', accent: '#FFD166' } }), S('rect', 0, 1950, 1500, 150, '#1B1147'),
+    T('{{eventName}}', 800, 130, 'Righteous', '#FFFFFF', { maxLines: 1, width: 1340 }), T('{{year}}', 900, 520, 'Righteous', grad(90, '#FFE9A8', '#FFB347'), { lineHeight: 1, maxLines: 1, width: 1400 }),
+    T('{{message}}', 1420, 56, 'Poppins', '#FFFFFF', { bold: true, width: 1080, lineHeight: 1.25, maxLines: 2 }), T('{{hostName}}', 1982, 54, 'Poppins', '#FFE9A8', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+template('new-year-003', 'Champagne Deco', 'new-year', 'gala', 'premium', {
+  ...SEASON, alsoIn: ['party', 'corporate'], tags: ['new year', 'nye', 'art deco', 'champagne', 'black', 'gold', 'gala'],
+  description: 'Black, gold and a champagne toast for a roaring New Year gala.',
+  fields: { eventName: 'New Year Gala', company: 'The Grand Hotel', message: 'Dinner, dancing and a toast at midnight', eventDate: '2027-12-31', eventTime: '19:00', venue: 'The Crystal Ballroom', address: '1 Grand Parade, Toronto', rsvp: 'gala@example.com', dressCode: 'Black tie' },
+}, () => ({
+  background: { fill: '#14120F', pattern: { id: 'deco-fans', color: '#D4AF6A', scale: 1.2, opacity: 0.09 } },
+  elements: [
+    B('deco', 60, '#D4AF6A', 5), D('sunburst', 750, 610, 1080, { opacity: 0.16, colors: { main: '#D4AF6A' } }), D('champagne', 750, 580, 640),
+    caps('{{company}} presents', 1030, 44, 'Josefin Sans', '#F3E3BC', { letterSpacing: 200, maxLines: 1, width: 1160 }), T('{{eventName}}', 1110, 190, 'Limelight', GOLD, { lineHeight: 1.05, maxLines: 1, width: 1180 }), T('{{message}}', 1345, 52, 'Josefin Sans', '#FFFFFF', { maxLines: 1, width: 1160 }), D('divider', 750, 1470, 560, { colors: { main: '#D4AF6A' } }),
+    T('{{eventDate}}\n{{eventTime}}', 1535, 54, 'Josefin Sans', '#F3DC9B', { bold: true, lineHeight: 1.35 }), T('{{venue}}\n{{address}}', 1695, 48, 'Josefin Sans', '#FFFFFF', { lineHeight: 1.35 }), T('{{dressCode}}  ·  {{rsvp}}', 1850, 44, 'Josefin Sans', '#F3E3BC', { maxLines: 1, width: 1100 }),
+  ],
+}));
+
+template('new-year-004', 'Nav Varsh Sunrise', 'new-year', 'hindi', 'premium', {
+  ...SEASON, alsoIn: ['festival'], tags: ['new year', 'nav varsh', 'greeting card', 'hindi', 'lotus', 'sunrise', 'marigold'],
+  description: 'A Hindi and English greeting card: the year’s first sunrise over a lotus.',
+  fields: { eventName: 'Happy New Year', year: '2027', message: 'May the new year bring health, happiness and prosperity to your home.', hostName: 'The Sharma Family' },
+}, () => ({
+  background: { fill: grad(90, '#FFF3D9', '#FFD9A0', '#F79B72') },
+  elements: [
+    D('sunburst', 750, 1560, 2700, { opacity: 0.35, colors: { main: '#FFE7A8' } }), S('ellipse', 380, 1190, 740, 740, '#F9A620'), S('ellipse', 430, 1240, 640, 640, '#FFC94D'), S('rect', 0, 1690, 1500, 410, '#0F6E74'), D('waves', 750, 1990, 1560, { colors: { main: '#0B5563', dark: '#13808A', accent: '#2FA5A5' } }), D('lotus', 750, 1610, 720), D('toran', 750, 230, 1560),
+    T('नव वर्ष की\nशुभकामनाएँ', 470, 170, 'Rozha One', '#A3222F', { lineHeight: 1.1, width: 1300 }), T('{{eventName}} {{year}}', 900, 84, 'Rozha One', '#0B5563', { maxLines: 1, width: 1260 }), T('{{message}}', 1022, 50, 'Poppins', '#6B2A1E', { width: 1120, lineHeight: 1.25, maxLines: 2 }),
+    T('{{hostName}}', 1935, 60, 'Rozha One', '#FFF3D9', { maxLines: 1 }),
   ],
 }));

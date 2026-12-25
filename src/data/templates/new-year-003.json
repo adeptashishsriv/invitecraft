@@ -1,0 +1,240 @@
+{
+  "id": "new-year-003",
+  "name": "Champagne Deco",
+  "category": "new-year",
+  "alsoIn": [
+    "party",
+    "corporate"
+  ],
+  "subcategory": "gala",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Black, gold and a champagne toast for a roaring New Year gala.",
+  "tags": [
+    "new year",
+    "nye",
+    "art deco",
+    "champagne",
+    "black",
+    "gold",
+    "gala"
+  ],
+  "featured": false,
+  "rank": 43,
+  "added": "2026-12-24",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "New Year Gala"
+    },
+    {
+      "key": "company",
+      "label": "Company name",
+      "type": "text",
+      "value": "The Grand Hotel"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Dinner, dancing and a toast at midnight"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "19:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "The Crystal Ballroom"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "1 Grand Parade, Toronto"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "gala@example.com"
+    },
+    {
+      "key": "dressCode",
+      "label": "Dress code",
+      "type": "text",
+      "value": "Black tie"
+    }
+  ],
+  "background": {
+    "fill": "#14120F",
+    "pattern": {
+      "id": "deco-fans",
+      "color": "#D4AF6A",
+      "scale": 1.2,
+      "opacity": 0.09
+    }
+  },
+  "elements": [
+    {
+      "id": "border-1",
+      "type": "border",
+      "style": "deco",
+      "x": 60,
+      "y": 60,
+      "width": 1380,
+      "height": 1980,
+      "color": "#D4AF6A",
+      "thickness": 5
+    },
+    {
+      "id": "sunburst-2",
+      "type": "decoration",
+      "asset": "sunburst",
+      "x": 210,
+      "y": 70,
+      "width": 1080,
+      "height": 1080,
+      "opacity": 0.16,
+      "colors": {
+        "main": "#D4AF6A"
+      }
+    },
+    {
+      "id": "champagne-3",
+      "type": "decoration",
+      "asset": "champagne",
+      "x": 430,
+      "y": 200,
+      "width": 640,
+      "height": 760
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 200,
+      "maxLines": 1,
+      "width": 1160,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{company}} presents",
+      "x": 170,
+      "y": 1030,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 44,
+      "fill": "#F3E3BC"
+    },
+    {
+      "lineHeight": 1.05,
+      "maxLines": 1,
+      "width": 1180,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 160,
+      "y": 1110,
+      "fontFamily": "Limelight",
+      "fontSize": 190,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "maxLines": 1,
+      "width": 1160,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 170,
+      "y": 1345,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 52,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "divider-7",
+      "type": "decoration",
+      "asset": "divider",
+      "x": 470,
+      "y": 1433,
+      "width": 560,
+      "height": 75,
+      "colors": {
+        "main": "#D4AF6A"
+      }
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.35,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{eventDate}}\n{{eventTime}}",
+      "x": 150,
+      "y": 1535,
+      "width": 1200,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 54,
+      "fill": "#F3DC9B"
+    },
+    {
+      "lineHeight": 1.35,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}",
+      "x": 150,
+      "y": 1695,
+      "width": 1200,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 48,
+      "fill": "#FFFFFF"
+    },
+    {
+      "maxLines": 1,
+      "width": 1100,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{dressCode}}  ·  {{rsvp}}",
+      "x": 200,
+      "y": 1850,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 44,
+      "fill": "#F3E3BC"
+    }
+  ]
+}

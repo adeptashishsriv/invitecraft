@@ -1,0 +1,230 @@
+{
+  "id": "christmas-002",
+  "name": "Frosty & Friends",
+  "category": "christmas",
+  "alsoIn": [
+    "party"
+  ],
+  "subcategory": "kids",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A cheerful snowman waving the children in from the cold.",
+  "tags": [
+    "christmas",
+    "xmas",
+    "snowman",
+    "kids",
+    "blue",
+    "winter",
+    "fun"
+  ],
+  "featured": true,
+  "rank": 48,
+  "added": "2026-12-24",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Kids’ Christmas Party"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Asha & Ben"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Cocoa, cookies and a visit from Santa!"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-11"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "14:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Maple Community Hall"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "310 Maple Street, Burnaby"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0136"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#8CCBEA"
+        },
+        {
+          "offset": 1,
+          "color": "#D9F0FA"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "snowfall-1",
+      "type": "decoration",
+      "asset": "snowfall",
+      "x": 0,
+      "y": 0,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.35,
+      "colors": {
+        "accent": "#FFFFFF"
+      }
+    },
+    {
+      "id": "snowfall-2",
+      "type": "decoration",
+      "asset": "snowfall",
+      "x": 0,
+      "y": 900,
+      "width": 1500,
+      "height": 900,
+      "flipX": true,
+      "opacity": 0.7,
+      "colors": {
+        "accent": "#FFFFFF"
+      }
+    },
+    {
+      "id": "string-lights-3",
+      "type": "decoration",
+      "asset": "string-lights",
+      "x": -20,
+      "y": -19,
+      "width": 1540,
+      "height": 339,
+      "colors": {
+        "main": "#FFD166",
+        "dark": "#26547C"
+      }
+    },
+    {
+      "id": "shape-4",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": -300,
+      "y": 1740,
+      "width": 2100,
+      "height": 800,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "snowman-5",
+      "type": "decoration",
+      "asset": "snowman",
+      "x": 680,
+      "y": 1023,
+      "width": 760,
+      "height": 934
+    },
+    {
+      "bold": true,
+      "lineHeight": 0.98,
+      "maxLines": 2,
+      "width": 1340,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 80,
+      "y": 325,
+      "fontFamily": "Fredoka",
+      "fontSize": 200,
+      "fill": "#C8243C"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1300,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 100,
+      "y": 815,
+      "fontFamily": "Fredoka",
+      "fontSize": 62,
+      "fill": "#1D4668"
+    },
+    {
+      "id": "shape-8",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 80,
+      "y": 990,
+      "width": 620,
+      "height": 480,
+      "fill": "#FFFFFF",
+      "radius": 60,
+      "opacity": 0.92
+    },
+    {
+      "x": 100,
+      "width": 580,
+      "bold": true,
+      "lineHeight": 1.2,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{eventDate:weekday}}\n{{eventDate:long}}\n{{eventTime}}",
+      "y": 1035,
+      "fontFamily": "Fredoka",
+      "fontSize": 60,
+      "fill": "#C8243C"
+    },
+    {
+      "x": 100,
+      "width": 580,
+      "lineHeight": 1.25,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}",
+      "y": 1290,
+      "fontFamily": "Fredoka",
+      "fontSize": 46,
+      "fill": "#1D4668"
+    },
+    {
+      "x": 110,
+      "width": 640,
+      "bold": true,
+      "lineHeight": 1.25,
+      "id": "text-11",
+      "type": "text",
+      "text": "RSVP {{hostName}}\n{{rsvp}}",
+      "y": 1850,
+      "fontFamily": "Fredoka",
+      "fontSize": 50,
+      "fill": "#1D4668"
+    }
+  ]
+}

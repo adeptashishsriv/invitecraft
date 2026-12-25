@@ -8,6 +8,8 @@
   { "id": "graduation", "name": "Graduation", "group": "occasions", "description": "Caps in the air for the class of the year.", "icon": "graduation-cap", "color": "#1F2A44" },
   { "id": "retirement", "name": "Retirement", "group": "occasions", "description": "A proper send-off after a long career.", "icon": "sailboat", "color": "#2A6F8E" },
   { "id": "corporate", "name": "Corporate Events", "group": "occasions", "description": "Summits, launches and annual dinners.", "icon": "building", "color": "#22577A" },
+  { "id": "christmas", "name": "Christmas", "group": "occasions", "description": "Trimmed trees, snowmen and greeting cards for the season.", "icon": "tree-pine", "color": "#1F5C45" },
+  { "id": "new-year", "name": "New Year", "group": "occasions", "description": "Countdowns, fireworks and wishes for the year ahead.", "icon": "clock", "color": "#23366E" },
   { "id": "festival", "name": "Festivals", "group": "occasions", "description": "Diwali, Eid, Christmas and more.", "icon": "sparkles", "color": "#6B1E5E" },
   { "id": "religious", "name": "Religious Ceremonies", "group": "occasions", "description": "Pujas, baptisms and quiet blessings.", "icon": "flame", "color": "#C2562A" },
   { "id": "party", "name": "General Parties", "group": "occasions", "description": "Pool days, suppers and any excuse to gather.", "icon": "party-popper", "color": "#1F7A5C" },

@@ -994,6 +994,106 @@
     }
   },
   {
+    "id": "christmas-tree",
+    "name": "Christmas tree",
+    "group": "Winter",
+    "tier": "free",
+    "width": 760,
+    "height": 1040,
+    "colors": {
+      "leaf": "#2F7D5B",
+      "dark": "#1B5540",
+      "main": "#C2263E",
+      "accent": "#F2C14E",
+      "light": "#FFF6DC",
+      "stem": "#6B4A33"
+    }
+  },
+  {
+    "id": "snowman",
+    "name": "Snowman",
+    "group": "Winter",
+    "tier": "free",
+    "width": 700,
+    "height": 860,
+    "colors": {
+      "main": "#D6334A",
+      "dark": "#26364D",
+      "accent": "#F28B3C",
+      "light": "#FFFFFF",
+      "shade": "#CFE2F0",
+      "stem": "#6B4A33"
+    }
+  },
+  {
+    "id": "holly-corner",
+    "name": "Holly corner",
+    "group": "Winter",
+    "tier": "free",
+    "width": 760,
+    "height": 760,
+    "colors": {
+      "leaf": "#2A6B4A",
+      "leaf2": "#6FA583",
+      "stem": "#1B4731",
+      "main": "#C2263E"
+    }
+  },
+  {
+    "id": "snowflake",
+    "name": "Snowflake",
+    "group": "Winter",
+    "tier": "free",
+    "width": 240,
+    "height": 240,
+    "colors": {
+      "main": "#BFD9EA"
+    }
+  },
+  {
+    "id": "snowfall",
+    "name": "Snowfall",
+    "group": "Winter",
+    "tier": "free",
+    "width": 1500,
+    "height": 900,
+    "colors": {
+      "main": "#FFFFFF",
+      "accent": "#DCEBF5"
+    }
+  },
+  {
+    "id": "snowy-village",
+    "name": "Snowy village",
+    "group": "Winter",
+    "tier": "free",
+    "width": 1500,
+    "height": 860,
+    "colors": {
+      "main": "#7C4A4A",
+      "dark": "#33415F",
+      "accent": "#FFD27A",
+      "light": "#F7FBFF",
+      "shade": "#C4D6E8",
+      "leaf": "#2D5A58",
+      "stem": "#3B2C35"
+    }
+  },
+  {
+    "id": "midnight-clock",
+    "name": "Midnight clock",
+    "group": "Winter",
+    "tier": "free",
+    "width": 900,
+    "height": 900,
+    "colors": {
+      "main": "#D4AF6A",
+      "dark": "#8C6A2C",
+      "accent": "#F6E3AC",
+      "face": "#101C3D"
+    }
+  },
+  {
     "id": "waves",
     "name": "Flowing waves",
     "group": "Backdrops",
