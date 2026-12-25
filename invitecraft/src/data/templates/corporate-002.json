@@ -1,0 +1,194 @@
+{
+  "id": "corporate-002",
+  "name": "Clear Waters",
+  "category": "corporate",
+  "alsoIn": [],
+  "subcategory": "launch",
+  "type": "premium",
+  "width": 2100,
+  "height": 1500,
+  "orientation": "landscape",
+  "description": "A bright landscape card with flowing waves for a product launch.",
+  "tags": [
+    "business",
+    "launch",
+    "waves",
+    "teal",
+    "landscape",
+    "modern"
+  ],
+  "featured": false,
+  "rank": 65,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "company",
+      "label": "Company name",
+      "type": "text",
+      "value": "Tidal Studio"
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Product Launch"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "An evening of demos, drinks and good questions."
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-03-18"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "18:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Pier 32 Gallery"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "32 Water Street, Vancouver"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "hello@example.com"
+    }
+  ],
+  "background": {
+    "fill": "#F4FBF9"
+  },
+  "elements": [
+    {
+      "id": "waves-1",
+      "type": "decoration",
+      "asset": "waves",
+      "x": -80,
+      "y": 803,
+      "width": 2260,
+      "height": 1055
+    },
+    {
+      "x": 150,
+      "width": 1000,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-2",
+      "type": "text",
+      "text": "{{company}}",
+      "y": 140,
+      "fontFamily": "Poppins",
+      "fontSize": 60,
+      "fill": "#22577A"
+    },
+    {
+      "x": 140,
+      "width": 1300,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 0.86,
+      "maxLines": 2,
+      "id": "text-3",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 300,
+      "fontFamily": "Poppins",
+      "fontSize": 270,
+      "fill": "#22577A"
+    },
+    {
+      "x": 150,
+      "width": 900,
+      "align": "left",
+      "lineHeight": 1.25,
+      "maxLines": 2,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{message}}",
+      "y": 850,
+      "fontFamily": "Poppins",
+      "fontSize": 56,
+      "fill": "#3D6B80"
+    },
+    {
+      "id": "shape-5",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1480,
+      "y": 160,
+      "width": 8,
+      "height": 640,
+      "fill": "#38A3A5"
+    },
+    {
+      "x": 1540,
+      "width": 460,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 0.9,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventDate:day}}",
+      "y": 130,
+      "fontFamily": "Poppins",
+      "fontSize": 260,
+      "fill": "#38A3A5"
+    },
+    {
+      "x": 1546,
+      "width": 470,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.25,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{eventDate:month}}\n{{eventDate:year}}, {{eventTime}}",
+      "y": 420,
+      "fontFamily": "Poppins",
+      "fontSize": 54,
+      "fill": "#22577A"
+    },
+    {
+      "x": 1546,
+      "width": 430,
+      "align": "left",
+      "lineHeight": 1.25,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}",
+      "y": 600,
+      "fontFamily": "Poppins",
+      "fontSize": 44,
+      "fill": "#3D6B80"
+    },
+    {
+      "x": 150,
+      "width": 1200,
+      "align": "left",
+      "bold": true,
+      "id": "text-9",
+      "type": "text",
+      "text": "RSVP {{rsvp}}",
+      "y": 1370,
+      "fontFamily": "Poppins",
+      "fontSize": 50,
+      "fill": "#10394F"
+    }
+  ]
+}

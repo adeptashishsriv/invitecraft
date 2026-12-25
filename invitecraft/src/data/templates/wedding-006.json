@@ -1,0 +1,241 @@
+{
+  "id": "wedding-006",
+  "name": "Arched Portrait",
+  "category": "wedding",
+  "alsoIn": [
+    "engagement"
+  ],
+  "subcategory": "photo",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Your favourite photo in a tall arch, framed by olive branches.",
+  "tags": [
+    "photo",
+    "arch",
+    "sage",
+    "modern",
+    "save the date"
+  ],
+  "featured": false,
+  "rank": 89,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "brideName",
+      "label": "Bride's name",
+      "type": "text",
+      "value": "Meera"
+    },
+    {
+      "key": "groomName",
+      "label": "Groom's name",
+      "type": "text",
+      "value": "Kabir"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-05-29"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "16:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Olive Grove Estate"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "210 Vineyard Way, Kelowna"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "meerakabir@example.com"
+    }
+  ],
+  "background": {
+    "fill": "#E9EDE4"
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "arch",
+      "x": 310,
+      "y": 130,
+      "width": 880,
+      "height": 1130,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "photo-2",
+      "type": "image",
+      "src": "",
+      "x": 345,
+      "y": 165,
+      "width": 810,
+      "height": 1060,
+      "mask": "arch"
+    },
+    {
+      "id": "olive-3",
+      "type": "decoration",
+      "asset": "olive",
+      "x": 135,
+      "y": 570,
+      "width": 330,
+      "height": 760,
+      "angle": -24,
+      "colors": {
+        "leaf": "#6F8463",
+        "stem": "#4E6147"
+      }
+    },
+    {
+      "id": "eucalyptus-4",
+      "type": "decoration",
+      "asset": "eucalyptus",
+      "x": 40,
+      "y": 718,
+      "width": 280,
+      "height": 665,
+      "angle": -48
+    },
+    {
+      "id": "olive-5",
+      "type": "decoration",
+      "asset": "olive",
+      "x": 1050,
+      "y": 570,
+      "width": 330,
+      "height": 760,
+      "angle": 24,
+      "flipX": true,
+      "colors": {
+        "leaf": "#6F8463",
+        "stem": "#4E6147"
+      }
+    },
+    {
+      "id": "eucalyptus-6",
+      "type": "decoration",
+      "asset": "eucalyptus",
+      "x": 1190,
+      "y": 718,
+      "width": 280,
+      "height": 665,
+      "angle": 48,
+      "flipX": true
+    },
+    {
+      "lineHeight": 1,
+      "maxLines": 1,
+      "width": 1320,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{brideName}} & {{groomName}}",
+      "x": 90,
+      "y": 1310,
+      "fontFamily": "DM Serif Display",
+      "fontSize": 170,
+      "fill": "#36452F"
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 280,
+      "id": "text-8",
+      "type": "text",
+      "text": "are getting married",
+      "x": 150,
+      "y": 1520,
+      "width": 1200,
+      "fontFamily": "Jost",
+      "fontSize": 42,
+      "fill": "#6F8463"
+    },
+    {
+      "id": "shape-9",
+      "type": "shape",
+      "shape": "line",
+      "x": 250,
+      "y": 1616,
+      "width": 1000,
+      "height": 20,
+      "fill": "#A9B8A0",
+      "stroke": "#A9B8A0",
+      "strokeWidth": 3
+    },
+    {
+      "x": 200,
+      "width": 330,
+      "lineHeight": 1.4,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{eventDate:weekday}}\n{{eventTime}}",
+      "y": 1662,
+      "fontFamily": "Jost",
+      "fontSize": 44,
+      "fill": "#36452F"
+    },
+    {
+      "x": 560,
+      "width": 380,
+      "lineHeight": 1,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{eventDate:day}}",
+      "y": 1634,
+      "fontFamily": "DM Serif Display",
+      "fontSize": 150,
+      "fill": "#36452F"
+    },
+    {
+      "x": 970,
+      "width": 330,
+      "lineHeight": 1.4,
+      "id": "text-12",
+      "type": "text",
+      "text": "{{eventDate:month}}\n{{eventDate:year}}",
+      "y": 1662,
+      "fontFamily": "Jost",
+      "fontSize": 44,
+      "fill": "#36452F"
+    },
+    {
+      "id": "shape-13",
+      "type": "shape",
+      "shape": "line",
+      "x": 250,
+      "y": 1826,
+      "width": 1000,
+      "height": 20,
+      "fill": "#A9B8A0",
+      "stroke": "#A9B8A0",
+      "strokeWidth": 3
+    },
+    {
+      "lineHeight": 1.35,
+      "width": 1300,
+      "id": "text-14",
+      "type": "text",
+      "text": "{{venue}}, {{address}}\nRSVP {{rsvp}}",
+      "x": 100,
+      "y": 1870,
+      "fontFamily": "Jost",
+      "fontSize": 42,
+      "fill": "#55684C"
+    }
+  ]
+}

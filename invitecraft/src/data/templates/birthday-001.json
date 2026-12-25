@@ -1,0 +1,256 @@
+{
+  "id": "birthday-001",
+  "name": "Confetti Cake",
+  "category": "birthday",
+  "alsoIn": [],
+  "subcategory": "kids",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A two-tier cake, bunting and a shower of confetti for a cheerful birthday.",
+  "tags": [
+    "cake",
+    "confetti",
+    "kids",
+    "pink",
+    "fun"
+  ],
+  "featured": true,
+  "rank": 100,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Birthday Party"
+    },
+    {
+      "key": "personName",
+      "label": "Person's name",
+      "type": "text",
+      "value": "Mia"
+    },
+    {
+      "key": "age",
+      "label": "Age",
+      "type": "text",
+      "value": "7"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-03-13"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "15:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "The Garden Pavilion"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "14 Orchard Lane, Vancouver"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Asha, 604 555 0142"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FFF1F3"
+        },
+        {
+          "offset": 1,
+          "color": "#FFE1E8"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "confetti-1",
+      "type": "decoration",
+      "asset": "confetti",
+      "x": 0,
+      "y": 150,
+      "width": 1500,
+      "height": 900
+    },
+    {
+      "id": "bunting-2",
+      "type": "decoration",
+      "asset": "bunting",
+      "x": -10,
+      "y": -7,
+      "width": 1520,
+      "height": 334
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 190,
+      "y": 350,
+      "width": 1120,
+      "height": 560,
+      "fill": {
+        "type": "radial",
+        "angle": 0,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FFF1F3"
+          },
+          {
+            "offset": 0.6,
+            "color": "#FFF1F3"
+          },
+          {
+            "offset": 1,
+            "color": "#FFE9EE"
+          }
+        ]
+      },
+      "opacity": 0.94
+    },
+    {
+      "id": "text-4",
+      "type": "text",
+      "text": "You're invited to",
+      "x": 150,
+      "y": 400,
+      "width": 1200,
+      "fontFamily": "Fredoka",
+      "fontSize": 62,
+      "fill": "#5B3A5E"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "lineHeight": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{personName}}'s",
+      "x": 150,
+      "y": 478,
+      "width": 1200,
+      "fontFamily": "Fredoka",
+      "fontSize": 250,
+      "fill": "#E23E6D"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{age}}th {{eventName}}",
+      "x": 150,
+      "y": 768,
+      "width": 1200,
+      "fontFamily": "Fredoka",
+      "fontSize": 100,
+      "fill": "#118AB2"
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 300,
+      "y": 930,
+      "width": 900,
+      "height": 128,
+      "fill": "#FFFFFF",
+      "radius": 64
+    },
+    {
+      "bold": true,
+      "width": 860,
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{eventDate}}",
+      "x": 320,
+      "y": 962,
+      "fontFamily": "Fredoka",
+      "fontSize": 52,
+      "fill": "#5B3A5E"
+    },
+    {
+      "lineHeight": 1.3,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{eventTime}} at {{venue}}\n{{address}}",
+      "x": 150,
+      "y": 1100,
+      "width": 1200,
+      "fontFamily": "Fredoka",
+      "fontSize": 54,
+      "fill": "#5B3A5E"
+    },
+    {
+      "bold": true,
+      "id": "text-10",
+      "type": "text",
+      "text": "RSVP {{rsvp}}",
+      "x": 150,
+      "y": 1272,
+      "width": 1200,
+      "fontFamily": "Fredoka",
+      "fontSize": 46,
+      "fill": "#E23E6D"
+    },
+    {
+      "id": "birthday-cake-11",
+      "type": "decoration",
+      "asset": "birthday-cake",
+      "x": 420,
+      "y": 1359,
+      "width": 660,
+      "height": 743
+    },
+    {
+      "id": "gift-12",
+      "type": "decoration",
+      "asset": "gift",
+      "x": 105,
+      "y": 1721,
+      "width": 290,
+      "height": 318,
+      "angle": -6
+    },
+    {
+      "id": "gift-13",
+      "type": "decoration",
+      "asset": "gift",
+      "x": 1120,
+      "y": 1732,
+      "width": 270,
+      "height": 296,
+      "angle": 7,
+      "colors": {
+        "main": "#118AB2",
+        "dark": "#0B6485",
+        "accent": "#FFFFFF"
+      }
+    }
+  ]
+}

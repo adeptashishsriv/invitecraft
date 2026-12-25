@@ -1,0 +1,222 @@
+{
+  "id": "griha-pravesh-001",
+  "name": "Kalash Blessing",
+  "category": "griha-pravesh",
+  "alsoIn": [
+    "housewarming",
+    "religious"
+  ],
+  "subcategory": "traditional",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A kalash under a marigold toran to welcome blessings home.",
+  "tags": [
+    "kalash",
+    "toran",
+    "traditional",
+    "red",
+    "hindi",
+    "puja"
+  ],
+  "featured": true,
+  "rank": 75,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Griha Pravesh"
+    },
+    {
+      "key": "family",
+      "label": "Family name",
+      "type": "text",
+      "value": "The Iyer Family"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-02-15"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "09:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Our new home"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "12 Lotus Enclave, Pune"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "98765 00001"
+    },
+    {
+      "key": "program",
+      "label": "Programme",
+      "type": "textarea",
+      "value": "Puja at 9:30 AM\nLunch from 12:30 PM"
+    }
+  ],
+  "background": {
+    "fill": "#FFF5DF",
+    "pattern": {
+      "id": "buti",
+      "color": "#E2711D",
+      "scale": 0.8,
+      "opacity": 0.1
+    }
+  },
+  "elements": [
+    {
+      "id": "border-1",
+      "type": "border",
+      "style": "double",
+      "x": 70,
+      "y": 70,
+      "width": 1360,
+      "height": 1960,
+      "color": "#A3222F",
+      "thickness": 7
+    },
+    {
+      "id": "toran-2",
+      "type": "decoration",
+      "asset": "toran",
+      "x": -10,
+      "y": -23,
+      "width": 1520,
+      "height": 567
+    },
+    {
+      "id": "mandala-line-3",
+      "type": "decoration",
+      "asset": "mandala-line",
+      "x": 370,
+      "y": 440,
+      "width": 760,
+      "height": 760,
+      "colors": {
+        "main": "#E2A33B"
+      },
+      "opacity": 0.55
+    },
+    {
+      "id": "kalash-4",
+      "type": "decoration",
+      "asset": "kalash",
+      "x": 550,
+      "y": 521,
+      "width": 400,
+      "height": 539
+    },
+    {
+      "lineHeight": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "गृह प्रवेश",
+      "x": 150,
+      "y": 1110,
+      "width": 1200,
+      "fontFamily": "Yatra One",
+      "fontSize": 150,
+      "fill": "#A3222F"
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 200,
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 150,
+      "y": 1290,
+      "width": 1200,
+      "fontFamily": "Cinzel",
+      "fontSize": 58,
+      "fill": "#7A1430"
+    },
+    {
+      "width": 1040,
+      "lineHeight": 1.15,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{family}} warmly invite you to bless their new home",
+      "x": 230,
+      "y": 1384,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 52,
+      "fill": "#5D2A2A"
+    },
+    {
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{eventDate}}",
+      "x": 150,
+      "y": 1534,
+      "width": 1200,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 56,
+      "fill": "#A3222F"
+    },
+    {
+      "lineHeight": 1.15,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{program}}",
+      "x": 150,
+      "y": 1614,
+      "width": 1200,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 48,
+      "fill": "#5D2A2A"
+    },
+    {
+      "lineHeight": 1.15,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{address}}\n{{rsvp}}",
+      "x": 150,
+      "y": 1744,
+      "width": 1200,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 48,
+      "fill": "#5D2A2A"
+    },
+    {
+      "id": "diya-11",
+      "type": "decoration",
+      "asset": "diya",
+      "x": 120,
+      "y": 1730,
+      "width": 240,
+      "height": 240
+    },
+    {
+      "id": "diya-12",
+      "type": "decoration",
+      "asset": "diya",
+      "x": 1140,
+      "y": 1730,
+      "width": 240,
+      "height": 240
+    }
+  ]
+}

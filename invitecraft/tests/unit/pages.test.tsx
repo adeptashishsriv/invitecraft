@@ -1,0 +1,53 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { App } from '@/App';
+import { allPaths, getSeo } from '@/data/seo';
+import { templates } from '@/services/templateService';
+
+const open = (path: string) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
+
+describe('pages', () => {
+  it('shows the home page with its headline and calls to action', () => {
+    open('/');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Create Beautiful Invitations for Every Occasion');
+    expect(screen.getByRole('link', { name: 'Explore Templates' })).toHaveAttribute('href', '/templates');
+    expect(screen.getByRole('link', { name: 'Create Invitation' })).toHaveAttribute('href', '/editor');
+  });
+  it('filters templates as you type', async () => {
+    open('/templates');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search templates' }), 'peacock');
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Customize Peacock Reception' })).toHaveAttribute('href', '/editor?template=reception-001');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search templates' }), 'xyz');
+    expect(screen.getByText('No designs match those filters')).toBeInTheDocument();
+  });
+  it('offers no way to pay on the pricing page', () => {
+    open('/pricing');
+    expect(screen.getAllByText('Coming soon')).toHaveLength(2);
+    expect(within(screen.getByRole('main')).queryByRole('button', { name: /buy|pay|purchase|subscribe/i })).toBeNull();
+  });
+  it('tells people that designs stay on this device', async () => {
+    open('/my-designs');
+    expect(screen.getByText(/do not sync to your other devices/)).toBeInTheDocument();
+    expect(await screen.findByText('Nothing saved yet')).toBeInTheDocument();
+  });
+  it('shows no sign-in while accounts are not set up', () => {
+    open('/');
+    expect(screen.queryByRole('button', { name: 'Sign in' })).toBeNull();
+  });
+  it('handles unknown addresses', () => {
+    open('/templates/nope');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('lost in the post');
+  });
+});
+
+describe('seo', () => {
+  it('gives every page its own title and description', () => {
+    expect(allPaths).toContain(`/templates/${templates[0].id}`);
+    const titles = allPaths.map((p) => getSeo(p).title);
+    expect(new Set(titles).size).toBe(titles.length);
+    for (const p of allPaths) expect(getSeo(p).description.length, p).toBeGreaterThan(20);
+    expect(getSeo('/editor/').index).toBe(false);
+  });
+});

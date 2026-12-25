@@ -1,0 +1,269 @@
+{
+  "id": "birthday-006",
+  "name": "First Balloon Ride",
+  "category": "birthday",
+  "alsoIn": [],
+  "subcategory": "first birthday",
+  "type": "free",
+  "width": 2100,
+  "height": 1500,
+  "orientation": "landscape",
+  "description": "A landscape card with a round photo floating among balloons and clouds.",
+  "tags": [
+    "photo",
+    "first birthday",
+    "balloon",
+    "blue",
+    "landscape",
+    "clouds"
+  ],
+  "featured": true,
+  "rank": 95,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "First Birthday"
+    },
+    {
+      "key": "personName",
+      "label": "Person's name",
+      "type": "text",
+      "value": "Baby Ella"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-07-10"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "12:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "The Garden Pavilion"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "14 Orchard Lane, Vancouver"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Priya and Sam"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0188"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#BFE3F0"
+        },
+        {
+          "offset": 0.5,
+          "color": "#E9F6F5"
+        },
+        {
+          "offset": 1,
+          "color": "#FFF4E4"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "cloud-1",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 10,
+      "y": 1156,
+      "width": 640,
+      "height": 348
+    },
+    {
+      "id": "cloud-2",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": -280,
+      "y": 1266,
+      "width": 640,
+      "height": 348
+    },
+    {
+      "id": "cloud-3",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 1400,
+      "y": 1194,
+      "width": 760,
+      "height": 413
+    },
+    {
+      "id": "cloud-4",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 930,
+      "y": 1302,
+      "width": 620,
+      "height": 337
+    },
+    {
+      "id": "cloud-5",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 1800,
+      "y": 40,
+      "width": 260,
+      "height": 141,
+      "opacity": 0.8
+    },
+    {
+      "id": "cloud-6",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 870,
+      "y": 70,
+      "width": 220,
+      "height": 120,
+      "opacity": 0.7
+    },
+    {
+      "id": "photo-7",
+      "type": "image",
+      "src": "",
+      "x": 170,
+      "y": 300,
+      "width": 720,
+      "height": 720,
+      "mask": "circle",
+      "borderColor": "#FFFFFF",
+      "borderWidth": 22
+    },
+    {
+      "id": "hot-air-balloon-8",
+      "type": "decoration",
+      "asset": "hot-air-balloon",
+      "x": 695,
+      "y": 779,
+      "width": 330,
+      "height": 482,
+      "angle": 6
+    },
+    {
+      "id": "balloons-9",
+      "type": "decoration",
+      "asset": "balloons",
+      "x": 0,
+      "y": 704,
+      "width": 380,
+      "height": 513,
+      "angle": -8
+    },
+    {
+      "x": 1020,
+      "width": 960,
+      "id": "text-10",
+      "type": "text",
+      "text": "Our little one is turning ONE",
+      "y": 250,
+      "fontFamily": "Fredoka",
+      "fontSize": 54,
+      "fill": "#2F6F8F"
+    },
+    {
+      "x": 1010,
+      "width": 980,
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{personName}}",
+      "y": 330,
+      "fontFamily": "Dancing Script",
+      "fontSize": 180,
+      "fill": "#C95B66"
+    },
+    {
+      "x": 1020,
+      "width": 960,
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-12",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 580,
+      "fontFamily": "Fredoka",
+      "fontSize": 84,
+      "fill": "#2F6F8F"
+    },
+    {
+      "id": "shape-13",
+      "type": "shape",
+      "shape": "wave",
+      "x": 1340,
+      "y": 706,
+      "width": 320,
+      "height": 26,
+      "fill": "#F28482",
+      "stroke": "#F28482",
+      "strokeWidth": 8
+    },
+    {
+      "x": 1020,
+      "width": 960,
+      "bold": true,
+      "lineHeight": 1.25,
+      "id": "text-14",
+      "type": "text",
+      "text": "{{eventDate}}\nat {{eventTime}}",
+      "y": 770,
+      "fontFamily": "Fredoka",
+      "fontSize": 54,
+      "fill": "#33566B"
+    },
+    {
+      "x": 1020,
+      "width": 960,
+      "lineHeight": 1.25,
+      "id": "text-15",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}",
+      "y": 926,
+      "fontFamily": "Fredoka",
+      "fontSize": 48,
+      "fill": "#33566B"
+    },
+    {
+      "x": 1020,
+      "width": 960,
+      "lineHeight": 1.3,
+      "id": "text-16",
+      "type": "text",
+      "text": "With love, {{hostName}}\nRSVP {{rsvp}}",
+      "y": 1074,
+      "fontFamily": "Fredoka",
+      "fontSize": 44,
+      "fill": "#C95B66"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "id": "anniversary-002",
+  "name": "Cherry Blossom",
+  "category": "anniversary",
+  "alsoIn": [
+    "party"
+  ],
+  "subcategory": "floral",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A blossom branch reaching across a pale spring sky.",
+  "tags": [
+    "blossom",
+    "pink",
+    "spring",
+    "japanese",
+    "calm"
+  ],
+  "featured": false,
+  "rank": 83,
+  "added": "2026-12-01",
+  "fields": [
+    {
+      "key": "personName",
+      "label": "Person's name",
+      "type": "text",
+      "value": "Yuki & Ben"
+    },
+    {
+      "key": "years",
+      "label": "Years together",
+      "type": "text",
+      "value": "10"
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Ten springs together"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-04-10"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "16:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Nitobe Garden"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "1895 Lower Mall, Vancouver"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0171"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#E8F1F5"
+        },
+        {
+          "offset": 1,
+          "color": "#FDF1F1"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 830,
+      "y": 250,
+      "width": 520,
+      "height": 520,
+      "fill": "#F6B9B3",
+      "opacity": 0.55
+    },
+    {
+      "id": "blossom-branch-2",
+      "type": "decoration",
+      "asset": "blossom-branch",
+      "x": -50,
+      "y": 11,
+      "width": 1480,
+      "height": 918
+    },
+    {
+      "id": "blossom-3",
+      "type": "decoration",
+      "asset": "blossom",
+      "x": 1145,
+      "y": 1285,
+      "width": 90,
+      "height": 90,
+      "angle": 20,
+      "opacity": 0.8
+    },
+    {
+      "id": "blossom-4",
+      "type": "decoration",
+      "asset": "blossom",
+      "x": 1258,
+      "y": 1578,
+      "width": 64,
+      "height": 64,
+      "opacity": 0.7
+    },
+    {
+      "id": "blossom-5",
+      "type": "decoration",
+      "asset": "blossom",
+      "x": 1022,
+      "y": 1842,
+      "width": 76,
+      "height": 76,
+      "angle": 40,
+      "opacity": 0.6
+    },
+    {
+      "x": 150,
+      "width": 1100,
+      "align": "left",
+      "italic": true,
+      "lineHeight": 0.95,
+      "maxLines": 2,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 1010,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 130,
+      "fill": "#8A3352"
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "rect",
+      "x": 154,
+      "y": 1306,
+      "width": 130,
+      "height": 8,
+      "fill": "#D7688A"
+    },
+    {
+      "x": 150,
+      "width": 1000,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{personName}}",
+      "y": 1340,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 74,
+      "fill": "#3E3140"
+    },
+    {
+      "x": 150,
+      "width": 860,
+      "align": "left",
+      "lineHeight": 1.15,
+      "id": "text-9",
+      "type": "text",
+      "text": "are celebrating {{years}} years, and would love you there.",
+      "y": 1436,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 52,
+      "fill": "#3E3140"
+    },
+    {
+      "x": 150,
+      "width": 1100,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.22,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}\n{{venue}}\n{{address}}",
+      "y": 1590,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 50,
+      "fill": "#3E3140"
+    },
+    {
+      "x": 150,
+      "width": 900,
+      "align": "left",
+      "id": "text-11",
+      "type": "text",
+      "text": "RSVP {{rsvp}}",
+      "y": 1812,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 48,
+      "fill": "#8A3352"
+    }
+  ]
+}
