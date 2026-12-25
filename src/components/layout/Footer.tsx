@@ -3,7 +3,7 @@ import { LogoMark } from '@/components/common/Logo';
 import { accountsEnabled } from '@/data/site';
 
 const COLUMNS = [
-  { title: 'Occasions', links: [['Birthday', '/categories/birthday'], ['Wedding', '/categories/wedding'], ['Baby shower', '/categories/baby-shower'], ['Housewarming', '/categories/housewarming'], ['All categories', '/categories']] },
+  { title: 'Occasions', links: [['Birthday', '/categories/birthday'], ['Wedding', '/categories/wedding'], ['Baby shower', '/categories/baby-shower'], ['Housewarming', '/categories/housewarming'], ['Christmas', '/categories/christmas'], ['New Year', '/categories/new-year'], ['All categories', '/categories']] },
   { title: 'Indian celebrations', links: [['Haldi', '/categories/haldi'], ['Mehndi', '/categories/mehndi'], ['Sangeet', '/categories/sangeet'], ['Griha Pravesh', '/categories/griha-pravesh'], ['Naming ceremony', '/categories/naming-ceremony']] },
   { title: 'Toran Cards', links: [['About us', '/about'], ['Pricing', '/pricing'], ['FAQ', '/faq'], ['Contact us', '/contact'], ['My designs', '/my-designs']] },
   { title: 'Legal', links: [['Privacy policy', '/privacy'], ['Terms and conditions', '/terms']] },

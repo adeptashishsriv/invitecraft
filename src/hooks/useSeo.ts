@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getSeo } from '@/data/seo';
+import { getSeo, robots } from '@/data/seo';
 
 /** Keep the tab title and description right while navigating inside the app. */
 export function useSeo() {
@@ -18,7 +18,7 @@ export function useSeo() {
       tag.content = content;
     };
     set('description', seo.description);
-    set('robots', seo.index ? 'index, follow' : 'noindex');
+    set('robots', robots(seo));
     window.scrollTo(0, 0);
   }, [pathname]);
 }

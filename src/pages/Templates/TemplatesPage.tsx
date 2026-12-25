@@ -1,10 +1,12 @@
 import { Search, SearchX, X } from 'lucide-react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/common/PageHeader';
+import { CategoryGuide } from '@/components/templates/CategoryGuide';
 import { TemplateGrid } from '@/components/templates/TemplateCard';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
+import { categoryHeading } from '@/data/seo';
 import { NotFoundPage } from '@/pages/NotFound/NotFoundPage';
 import { categories, getCategory, queryTemplates, type SortOrder, type TemplateQuery } from '@/services/templateService';
 import { cn } from '@/utils';
@@ -40,7 +42,7 @@ export function TemplatesPage() {
 
   return (
     <>
-      <PageHeader title={category ? `${category.name} invitations` : 'Find your invitation'}>
+      <PageHeader title={category ? categoryHeading(category) : 'Find your invitation'}>
         {category?.description ?? 'Search by occasion, colour, motif or mood. Try “marigold”, “gold” or “dinosaur”.'}
       </PageHeader>
       <div className="wrap">
@@ -71,6 +73,7 @@ export function TemplatesPage() {
             </div>
           </div>
         )}
+        {category && <CategoryGuide category={category} />}
       </div>
     </>
   );

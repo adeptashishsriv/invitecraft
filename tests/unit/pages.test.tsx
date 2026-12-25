@@ -2,8 +2,9 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from '@/App';
+import { categoryGuides } from '@/data/category-guides';
 import { allPaths, getSeo } from '@/data/seo';
-import { templates } from '@/services/templateService';
+import { categories, templates } from '@/services/templateService';
 
 const open = (path: string) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 
@@ -49,5 +50,13 @@ describe('seo', () => {
     expect(new Set(titles).size).toBe(titles.length);
     for (const p of allPaths) expect(getSeo(p).description.length, p).toBeGreaterThan(20);
     expect(getSeo('/editor/').index).toBe(false);
+  });
+  it('has a guide for every category, short enough for search results', () => {
+    expect(Object.keys(categoryGuides).sort()).toEqual(categories.map((c) => c.id).sort());
+    for (const c of categories) {
+      const seo = getSeo(`/categories/${c.id}`);
+      expect(seo.title.length, c.id).toBeLessThanOrEqual(65);
+      expect(seo.description.length, c.id).toBeLessThanOrEqual(160);
+    }
   });
 });

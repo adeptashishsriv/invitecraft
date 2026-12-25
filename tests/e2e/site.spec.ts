@@ -61,9 +61,14 @@ test.describe('GitHub Pages hosting', () => {
 
   test('pages carry their own content and metadata without JavaScript', async ({ request }) => {
     const html = await (await request.get('templates/haldi-001/')).text();
-    expect(html).toContain('<title>Marigold Morning, haldi invitation template | Toran Cards</title>');
+    expect(html).toContain('<title>Marigold Morning: Haldi invitation template | Toran Cards</title>');
     expect(html).toContain('rel="canonical" href="https://example.github.io/torancards/templates/haldi-001/"');
     expect(html).toMatch(/<h1[^>]*>Marigold Morning<\/h1>/);
+    // Links go straight to the final address, and structured data is valid JSON.
+    expect(html).toContain('href="/torancards/categories/haldi/"');
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
+    expect(data['@graph'].map((x: { '@type': string }) => x['@type'])).toEqual(['BreadcrumbList', 'CreativeWork']);
+    for (const icon of ['favicon.ico', 'apple-touch-icon.png', 'site.webmanifest', 'icon-512.png']) expect((await request.get(icon)).status(), icon).toBe(200);
     expect(await (await request.get('sitemap.xml')).text()).toContain('/categories/sangeet/</loc>');
     expect(await (await request.get('robots.txt')).text()).toContain('Sitemap: https://example.github.io/torancards/sitemap.xml');
   });

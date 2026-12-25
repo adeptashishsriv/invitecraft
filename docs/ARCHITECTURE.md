@@ -47,7 +47,7 @@ Each file in `src/data/templates` is one template. Elements may leave out anythi
 
 **Add a template.** Add it to `scripts/templates/designs.mjs`, then run `npm run templates` and `npm run previews`. The unit tests check its fonts, fields and artwork.
 
-**Add a category.** Add an entry to `src/data/categories.json`. No code changes are needed.
+**Add a category.** Add an entry to `src/data/categories.json`, and its search title, wording ideas and tips to `src/data/category-guides.ts`.
 
 ## Exports
 

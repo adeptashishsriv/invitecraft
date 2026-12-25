@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { TemplateGrid } from '@/components/templates/TemplateCard';
 import { TierBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { templateLabel } from '@/data/seo';
 import { describeSize } from '@/features/exports/sizes';
 import { NotFoundPage } from '@/pages/NotFound/NotFoundPage';
 import { getCategory, getTemplate, queryTemplates, templatePreview } from '@/services/templateService';
@@ -24,15 +25,16 @@ export function TemplateDetailsPage() {
       </nav>
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <div className="grid place-items-center rounded-[1.75rem] bg-mist p-6 sm:p-12">
-          <img src={templatePreview(t.id)} alt={`${t.name}: ${t.description}`} width={t.width / 2} height={t.height / 2} fetchPriority="high" className="max-h-[42rem] w-auto rounded-lg shadow-lift" />
+          <img src={templatePreview(t.id)} alt={`${t.name}, ${templateLabel(t).toLowerCase()}. ${t.description}`} width={t.width / 2} height={t.height / 2} fetchPriority="high" className="max-h-[42rem] w-auto rounded-lg shadow-lift" />
         </div>
         <div className="lg:pt-8">
           <TierBadge tier={t.type} />
           <h1 className="display mt-4 text-4xl sm:text-5xl">{t.name}</h1>
+          <p className="mt-2 font-semibold text-rani">{templateLabel(t)}</p>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">{t.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg"><Link to={`/editor?template=${t.id}`}>Customize this design</Link></Button>
-            <Button asChild size="lg" variant="secondary"><Link to={`/categories/${t.category}`}>More {category?.name.toLowerCase()} designs</Link></Button>
+            <Button asChild size="lg" variant="secondary"><Link to={`/categories/${t.category}`}>More {category?.name} designs</Link></Button>
           </div>
           {t.type === 'premium' && <p className="mt-5 rounded-2xl bg-marigold-soft px-5 py-4 text-sm leading-relaxed">Premium designs are open to everyone while Toran Cards is in preview. You can edit and download this one for free.</p>}
           <dl className="mt-8 divide-y border-y text-[0.95rem]">

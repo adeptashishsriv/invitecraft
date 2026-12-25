@@ -3,9 +3,9 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { App } from './App';
 
-export { allPaths, getSeo } from './data/seo';
+export { allPaths, getSeo, robots } from './data/seo';
+export { structuredData } from './data/structured-data';
 export { site } from './data/site';
-export { faqs } from './data/faq';
 
 export const render = (path: string) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');

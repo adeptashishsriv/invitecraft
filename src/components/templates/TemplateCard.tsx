@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { TierBadge } from '@/components/ui/badge';
+import { templateLabel } from '@/data/seo';
 import { getCategory, templatePreview } from '@/services/templateService';
 import type { TemplateSummary } from '@/types';
 
@@ -9,7 +10,7 @@ export function TemplateCard({ template: t, eager = false }: { template: Templat
     <article className="group flex flex-col">
       <Link to={`/templates/${t.id}`} className="relative block aspect-[5/6.4] overflow-hidden rounded-card bg-mist transition-shadow duration-300 group-hover:shadow-lift" aria-label={`Preview ${t.name}`}>
         <img
-          src={templatePreview(t.id, 'small')} alt={`${t.name} invitation`} width={t.width / 5} height={t.height / 5}
+          src={templatePreview(t.id, 'small')} alt={`${t.name}, ${templateLabel(t).toLowerCase()}`} width={t.width / 5} height={t.height / 5}
           loading={eager ? 'eager' : 'lazy'} decoding="async"
           className="absolute inset-0 m-auto h-auto max-h-[calc(100%-2.5rem)] w-auto max-w-[calc(100%-2.5rem)] rounded-md shadow-soft transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-1"
         />

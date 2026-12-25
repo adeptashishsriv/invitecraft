@@ -1,16 +1,34 @@
-import { categories, getCategory, getTemplate, templates, templatesIn } from '@/services/templateService';
+import { categories, getCategory, getTemplate, queryTemplates, templates } from '@/services/templateService';
+import type { Category, TemplateSummary } from '@/types';
+import { categoryGuides } from './category-guides';
 import { accountsEnabled, site } from './site';
 
-export interface PageSeo { title: string; description: string; image: string; index: boolean }
+export interface PageImage { path: string; width: number; height: number; alt: string }
+export interface PageSeo { title: string; description: string; image: PageImage; index: boolean }
 
-const page = (title: string, description: string, image = 'images/og-cover.jpg', index = true): PageSeo => ({
+/** Lets search engines show large previews of the cards. */
+export const robots = (seo: PageSeo) => (seo.index ? 'index, follow, max-image-preview:large' : 'noindex');
+
+const COVER: PageImage = { path: 'images/og-cover.jpg', width: 1200, height: 630, alt: 'Two invitation cards made with Toran Cards' };
+
+export const categoryHeading = (c: Category) => categoryGuides[c.id].heading ?? `${c.name} invitations`;
+/** "Haldi invitation template", or "Christmas card template" for a greeting card. */
+export const templateLabel = (t: TemplateSummary) => `${categoryGuides[t.category].noun} ${t.tags.includes('greeting card') ? 'card' : 'invitation'} template`;
+
+/** Previews are drawn with a long side of 1050 pixels. */
+const cardImage = (t: TemplateSummary): PageImage => {
+  const scale = 1050 / Math.max(t.width, t.height);
+  return { path: `templates/${t.id}.webp`, width: Math.round(t.width * scale), height: Math.round(t.height * scale), alt: `${t.name}, ${templateLabel(t).toLowerCase()}` };
+};
+
+const page = (title: string, description: string, image = COVER, index = true): PageSeo => ({
   title: title.includes(site.name) ? title : `${title} | ${site.name}`, description, image, index,
 });
 
 const STATIC: Record<string, PageSeo> = {
-  '/': page('Toran Cards: free invitation cards to customise, print and share', 'Choose an invitation for a birthday, wedding, haldi, housewarming or any occasion. Edit it in your browser and download a print-ready card, free.'),
-  '/templates': page('Invitation templates', `Browse ${templates.length} original, fully editable invitation templates for birthdays, weddings, Indian ceremonies and more.`),
-  '/categories': page('Invitation categories', 'Find invitations by occasion: birthdays, weddings, mehndi, sangeet, haldi, griha pravesh, baby showers, graduations and more.'),
+  '/': page('Free Invitation Maker & Printable Cards | Toran Cards', 'Make beautiful invitations online for free. Pick a birthday, wedding, haldi or Christmas design, edit it in your browser, then print or share it.'),
+  '/templates': page('Free Invitation Templates to Edit & Print', `Browse ${templates.length} original invitation templates for birthdays, weddings, Indian ceremonies and festivals. Edit online, then download a PDF or picture.`),
+  '/categories': page('Invitation Cards by Occasion', 'Find invitations by occasion: birthdays, weddings, mehndi, sangeet, haldi, griha pravesh, baby showers, graduations and more.'),
   '/pricing': page('Pricing', 'Toran Cards is free during the preview. See what is included and which premium plans are planned.'),
   '/about': page('About us', 'Toran Cards makes beautiful invitations simple: original artwork, a real editor and print-ready files, all in your browser.'),
   '/contact': page('Contact us', 'Questions, ideas or a problem with a card? Get in touch with Toran Cards.'),
@@ -29,11 +47,11 @@ export function getSeo(rawPath: string): PageSeo {
   const [, section, id] = path.split('/');
   if (section === 'templates') {
     const t = getTemplate(id);
-    if (t) return page(`${t.name}, ${getCategory(t.category)?.name.toLowerCase()} invitation template`, `${t.description} Edit the text, colours and artwork online, then download or print it.`, `templates/${t.id}.webp`);
+    if (t) return page(`${t.name}: ${templateLabel(t)}`, `${t.description} Edit the text, colours and artwork online, then download or print it.`, cardImage(t));
   }
   if (section === 'categories') {
     const c = getCategory(id);
-    if (c) return page(`${c.name} invitation templates`, `${c.description} ${templatesIn(c.id).length} editable ${c.name.toLowerCase()} invitations to customise, print and share.`);
+    if (c) return page(categoryGuides[c.id].title, categoryGuides[c.id].meta, cardImage(queryTemplates({ category: c.id })[0]));
   }
   return page('Page not found', 'This page does not exist.', undefined, false);
 }
