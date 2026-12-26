@@ -1,0 +1,1 @@
+{"id":"biz-shield","name":"Shield","group":"Business","tier":"free","width":200,"height":200,"colors":{"main":"#14264B","accent":"#C9973F","light":"#FFFFFF"},"layers":[{"d":"M100 10C128 30 154 38 176 38C178 112 156 162 100 192C44 162 22 112 24 38C46 38 72 30 100 10Z","fill":"main"},{"d":"M62 102L90 130L140 74","stroke":"accent","strokeWidth":17}]}

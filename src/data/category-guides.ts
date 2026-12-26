@@ -71,11 +71,11 @@ export const categoryGuides: Record<string, CategoryGuide> = {
     tips: ['Invite former colleagues as well as the current team.', 'Ask guests to bring a photo or a short story to share.', 'Say if the party is a surprise.'],
   },
   corporate: {
-    noun: 'Corporate Event', title: 'Corporate Event Invitation Templates', heading: 'Corporate event invitations',
-    meta: 'Professional invitation templates for conferences, product launches and annual dinners. Add your company name and colours, then print or email.',
-    intro: 'Clean layouts for summits, launches and annual dinners. Set your brand colours, add your logo as a picture and keep every invitation consistent.',
+    noun: 'Corporate Event', title: 'Free Corporate Flyer & Invitation Templates', heading: 'Corporate flyers and invitations',
+    meta: 'Free corporate flyer templates for webinars, training and conferences in finance, medical, engineering, energy and tech. Edit online, then share.',
+    intro: 'Flyers and invitations for webinars, training days, conferences and launches. Pick your industry, add your speakers’ photos, and change the colours to match your brand.',
     wording: ['Northwind Partners invites you to the Annual Leadership Summit on Thursday 23 September at 9 AM.', 'Join us for an evening of demos, drinks and good questions as we launch our new product.'],
-    tips: ['Put the start time and the registration contact where they are easy to find.', 'State the dress code for evening events.', 'Send a save-the-date six to eight weeks before a conference.'],
+    tips: ['Speakers in several cities? List the time for each time zone.', 'Share meeting passcodes only with the people you invite, not on public posts.', 'Put the start time and the registration contact where they are easy to find.', 'State the dress code for evening events.', 'Send a save-the-date six to eight weeks before a conference.'],
   },
   christmas: {
     noun: 'Christmas', title: 'Free Christmas Cards & Party Invitations', heading: 'Christmas cards and invitations',

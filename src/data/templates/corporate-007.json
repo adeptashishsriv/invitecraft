@@ -1,0 +1,395 @@
+{
+  "id": "corporate-007",
+  "name": "Community Health Fair",
+  "category": "corporate",
+  "alsoIn": [],
+  "subcategory": "medical",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A friendly flyer for a clinic open day or health fair, with three services listed.",
+  "tags": [
+    "flyer",
+    "medical",
+    "health",
+    "clinic",
+    "stethoscope",
+    "community",
+    "coral",
+    "teal"
+  ],
+  "featured": false,
+  "rank": 37,
+  "added": "2026-12-25",
+  "fields": [
+    {
+      "key": "company",
+      "label": "Company name",
+      "type": "text",
+      "value": "Maple Grove Clinic"
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Community Health Fair"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Friendly advice and free check-ups for the whole family."
+    },
+    {
+      "key": "topicOne",
+      "label": "Topic 1",
+      "type": "text",
+      "value": "Blood pressure checks"
+    },
+    {
+      "key": "topicTwo",
+      "label": "Topic 2",
+      "type": "text",
+      "value": "Heart health advice"
+    },
+    {
+      "key": "topicThree",
+      "label": "Topic 3",
+      "type": "text",
+      "value": "Vaccination questions"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-04-17"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "10:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Maple Grove Hall"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "45 Example Road, Calgary"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "hello@example.com"
+    }
+  ],
+  "background": {
+    "fill": "#F3FAF8"
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 820,
+      "y": -260,
+      "width": 1100,
+      "height": 1100,
+      "fill": "#CDEBE5"
+    },
+    {
+      "id": "shape-2",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 960,
+      "y": -120,
+      "width": 820,
+      "height": 820,
+      "fill": "#FFFFFF",
+      "opacity": 0.55
+    },
+    {
+      "id": "stethoscope-3",
+      "type": "decoration",
+      "asset": "stethoscope",
+      "x": 900,
+      "y": 166,
+      "width": 560,
+      "height": 709,
+      "angle": 8
+    },
+    {
+      "id": "medical-cross-4",
+      "type": "decoration",
+      "asset": "medical-cross",
+      "x": 105,
+      "y": 105,
+      "width": 130,
+      "height": 130,
+      "colors": {
+        "main": "#E4604E"
+      }
+    },
+    {
+      "x": 260,
+      "width": 640,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{company}}",
+      "y": 140,
+      "fontFamily": "Poppins",
+      "fontSize": 50,
+      "fill": "#134E5E"
+    },
+    {
+      "x": 100,
+      "width": 860,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 0.92,
+      "maxLines": 2,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 320,
+      "fontFamily": "Poppins",
+      "fontSize": 170,
+      "fill": "#134E5E"
+    },
+    {
+      "x": 104,
+      "width": 780,
+      "align": "left",
+      "lineHeight": 1.25,
+      "maxLines": 3,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{message}}",
+      "y": 740,
+      "fontFamily": "Poppins",
+      "fontSize": 50,
+      "fill": "#3E6672"
+    },
+    {
+      "id": "shape-11",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 100,
+      "y": 1040,
+      "width": 1300,
+      "height": 146,
+      "fill": "#FFFFFF",
+      "radius": 73,
+      "stroke": "#CDEBE5",
+      "strokeWidth": 4
+    },
+    {
+      "id": "shape-12",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 127,
+      "y": 1040,
+      "width": 146,
+      "height": 146,
+      "fill": "#E4604E"
+    },
+    {
+      "id": "biz-report-8",
+      "type": "decoration",
+      "asset": "biz-report",
+      "x": 158,
+      "y": 1071,
+      "width": 84,
+      "height": 84,
+      "colors": {
+        "main": "#FFFFFF",
+        "accent": "#FFFFFF",
+        "light": "#E4604E"
+      }
+    },
+    {
+      "x": 330,
+      "width": 1020,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-13",
+      "type": "text",
+      "text": "{{topicOne}}",
+      "y": 1080,
+      "fontFamily": "Poppins",
+      "fontSize": 54,
+      "fill": "#134E5E"
+    },
+    {
+      "id": "shape-14",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 100,
+      "y": 1230,
+      "width": 1300,
+      "height": 146,
+      "fill": "#FFFFFF",
+      "radius": 73,
+      "stroke": "#CDEBE5",
+      "strokeWidth": 4
+    },
+    {
+      "id": "shape-15",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 127,
+      "y": 1230,
+      "width": 146,
+      "height": 146,
+      "fill": "#E4604E"
+    },
+    {
+      "id": "shape-9",
+      "type": "shape",
+      "shape": "heart",
+      "x": 162,
+      "y": 1269,
+      "width": 76,
+      "height": 68,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 330,
+      "width": 1020,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-16",
+      "type": "text",
+      "text": "{{topicTwo}}",
+      "y": 1270,
+      "fontFamily": "Poppins",
+      "fontSize": 54,
+      "fill": "#134E5E"
+    },
+    {
+      "id": "shape-17",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 100,
+      "y": 1420,
+      "width": 1300,
+      "height": 146,
+      "fill": "#FFFFFF",
+      "radius": 73,
+      "stroke": "#CDEBE5",
+      "strokeWidth": 4
+    },
+    {
+      "id": "shape-18",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 127,
+      "y": 1420,
+      "width": 146,
+      "height": 146,
+      "fill": "#E4604E"
+    },
+    {
+      "id": "biz-shield-10",
+      "type": "decoration",
+      "asset": "biz-shield",
+      "x": 158,
+      "y": 1451,
+      "width": 84,
+      "height": 84,
+      "colors": {
+        "main": "#FFFFFF",
+        "accent": "#E4604E"
+      }
+    },
+    {
+      "x": 330,
+      "width": 1020,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-19",
+      "type": "text",
+      "text": "{{topicThree}}",
+      "y": 1460,
+      "fontFamily": "Poppins",
+      "fontSize": 54,
+      "fill": "#134E5E"
+    },
+    {
+      "id": "shape-20",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 1690,
+      "width": 1500,
+      "height": 410,
+      "fill": "#134E5E"
+    },
+    {
+      "x": 100,
+      "width": 590,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.25,
+      "maxLines": 3,
+      "id": "text-21",
+      "type": "text",
+      "text": "{{eventDate:weekday}}\n{{eventDate:long}}\nfrom {{eventTime}}",
+      "y": 1750,
+      "fontFamily": "Poppins",
+      "fontSize": 54,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-22",
+      "type": "shape",
+      "shape": "rect",
+      "x": 730,
+      "y": 1756,
+      "width": 5,
+      "height": 250,
+      "fill": "#7FC5BA"
+    },
+    {
+      "x": 780,
+      "width": 640,
+      "align": "left",
+      "lineHeight": 1.18,
+      "maxLines": 3,
+      "id": "text-23",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}",
+      "y": 1750,
+      "fontFamily": "Poppins",
+      "fontSize": 46,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 780,
+      "width": 640,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-24",
+      "type": "text",
+      "text": "{{rsvp}}",
+      "y": 1944,
+      "fontFamily": "Poppins",
+      "fontSize": 44,
+      "fill": "#FFC2B6"
+    }
+  ]
+}

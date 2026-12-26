@@ -23,6 +23,16 @@ describe('pages', () => {
     await userEvent.type(screen.getByRole('searchbox', { name: 'Search templates' }), 'xyz');
     expect(screen.getByText('No designs match those filters')).toBeInTheDocument();
   });
+  it('filters corporate designs by industry', async () => {
+    open('/categories/corporate');
+    const all = screen.getAllByRole('article').length;
+    await userEvent.click(screen.getByRole('button', { name: 'Medical' }));
+    expect(screen.getByRole('button', { name: 'Medical' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('link', { name: 'Preview Clinical Update' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Preview Clean Power Forum' })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'All industries' }));
+    expect(screen.getAllByRole('article')).toHaveLength(all);
+  });
   it('offers no way to pay on the pricing page', () => {
     open('/pricing');
     expect(screen.getAllByText('Coming soon')).toHaveLength(2);

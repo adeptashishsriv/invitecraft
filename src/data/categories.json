@@ -7,7 +7,15 @@
   { "id": "housewarming", "name": "Housewarming", "group": "celebrations", "description": "New keys, new neighbours, first party.", "icon": "house", "color": "#B5533C" },
   { "id": "graduation", "name": "Graduation", "group": "occasions", "description": "Caps in the air for the class of the year.", "icon": "graduation-cap", "color": "#1F2A44" },
   { "id": "retirement", "name": "Retirement", "group": "occasions", "description": "A proper send-off after a long career.", "icon": "sailboat", "color": "#2A6F8E" },
-  { "id": "corporate", "name": "Corporate Events", "group": "occasions", "description": "Summits, launches and annual dinners.", "icon": "building", "color": "#22577A" },
+  { "id": "corporate", "name": "Corporate", "group": "occasions", "description": "Flyers and invitations for webinars, training, conferences and launches.", "icon": "building", "color": "#22577A",
+    "subcategories": [
+      { "id": "finance", "name": "Finance" },
+      { "id": "medical", "name": "Medical" },
+      { "id": "engineering", "name": "Engineering" },
+      { "id": "energy", "name": "Energy" },
+      { "id": "technology", "name": "Technology" },
+      { "id": "business", "name": "General business" }
+    ] },
   { "id": "christmas", "name": "Christmas", "group": "occasions", "description": "Trimmed trees, snowmen and greeting cards for the season.", "icon": "tree-pine", "color": "#1F5C45" },
   { "id": "new-year", "name": "New Year", "group": "occasions", "description": "Countdowns, fireworks and wishes for the year ahead.", "icon": "clock", "color": "#23366E" },
   { "id": "festival", "name": "Festivals", "group": "occasions", "description": "Diwali, Eid, Christmas and more.", "icon": "sparkles", "color": "#6B1E5E" },

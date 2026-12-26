@@ -1,0 +1,1 @@
+{"id":"trend-line","name":"Trend arrow","group":"Business","tier":"free","width":900,"height":600,"colors":{"main":"#F7C948"},"layers":[{"d":"M20 540L250 330L420 450L750 130","stroke":"main","strokeWidth":44},{"d":"M860 20L826 236L650 56Z","fill":"main"}]}

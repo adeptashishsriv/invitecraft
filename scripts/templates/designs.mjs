@@ -56,6 +56,13 @@ const F = {
   partnerTwo: ['Second name', 'text'], years: ['Years together', 'text'], babyName: ["Baby's name", 'text'],
   parents: ["Parents' names", 'text'], program: ['Programme', 'textarea'], dressCode: ['Dress code', 'text'],
   company: ['Company name', 'text'], speaker: ['Speaker', 'text'], degree: ['Degree or school', 'text'], family: ['Family name', 'text'], year: ['Year', 'text'],
+  tagline: ['Tagline', 'text'], audience: ['Who it is for', 'text'], topics: ['Topics', 'textarea'], timeZones: ['Times', 'textarea'], role: ['Role', 'text'], note: ['Note', 'text'],
+  meetingId: ['Meeting ID', 'text'], passcode: ['Passcode', 'text'],
+  speakerOne: ['Speaker 1', 'text'], speakerTwo: ['Speaker 2', 'text'], speakerThree: ['Speaker 3', 'text'], speakerFour: ['Speaker 4', 'text'],
+  topicOne: ['Topic 1', 'text'], topicTwo: ['Topic 2', 'text'], topicThree: ['Topic 3', 'text'], topicFour: ['Topic 4', 'text'],
+  detailOne: ['Detail 1', 'text'], detailTwo: ['Detail 2', 'text'], detailThree: ['Detail 3', 'text'], detailFour: ['Detail 4', 'text'],
+  sessionOne: ['Session 1', 'text'], sessionTwo: ['Session 2', 'text'], sessionThree: ['Session 3', 'text'], sessionFour: ['Session 4', 'text'],
+  timeOne: ['Session time 1', 'text'], timeTwo: ['Session time 2', 'text'], timeThree: ['Session time 3', 'text'], timeFour: ['Session time 4', 'text'],
 };
 const fields = (values) => Object.entries(values).map(([key, value]) => ({ key, label: F[key][0], type: F[key][1], value }));
 
@@ -608,7 +615,7 @@ template('retirement-001', 'Smooth Sailing', 'retirement', 'illustrated', 'free'
   ],
 }));
 
-template('corporate-001', 'Skyline Summit', 'corporate', 'conference', 'free', {
+template('corporate-001', 'Skyline Summit', 'corporate', 'business', 'free', {
   featured: true, tags: ['business', 'conference', 'city', 'navy', 'professional'],
   description: 'A night skyline for launches, summits and annual dinners.',
   fields: { company: 'Northwind Partners', eventName: 'Annual Leadership Summit', speaker: 'Keynote by Dr Elena Park', eventDate: '2027-09-23', eventTime: '09:00', venue: 'Convention Centre West', address: '1055 Canada Place, Vancouver', rsvp: 'events@example.com' },
@@ -621,7 +628,7 @@ template('corporate-001', 'Skyline Summit', 'corporate', 'conference', 'free', {
   ],
 }));
 
-template('corporate-002', 'Clear Waters', 'corporate', 'launch', 'premium', {
+template('corporate-002', 'Clear Waters', 'corporate', 'business', 'premium', {
   size: [2100, 1500], tags: ['business', 'launch', 'waves', 'teal', 'landscape', 'modern'],
   description: 'A bright landscape card with flowing waves for a product launch.',
   fields: { company: 'Tidal Studio', eventName: 'Product Launch', message: 'An evening of demos, drinks and good questions.', eventDate: '2027-03-18', eventTime: '18:30', venue: 'Pier 32 Gallery', address: '32 Water Street, Vancouver', rsvp: 'hello@example.com' },
@@ -933,5 +940,202 @@ template('new-year-004', 'Nav Varsh Sunrise', 'new-year', 'hindi', 'premium', {
     D('sunburst', 750, 1560, 2700, { opacity: 0.35, colors: { main: '#FFE7A8' } }), S('ellipse', 380, 1190, 740, 740, '#F9A620'), S('ellipse', 430, 1240, 640, 640, '#FFC94D'), S('rect', 0, 1690, 1500, 410, '#0F6E74'), D('waves', 750, 1990, 1560, { colors: { main: '#0B5563', dark: '#13808A', accent: '#2FA5A5' } }), D('lotus', 750, 1610, 720), D('toran', 750, 230, 1560),
     T('नव वर्ष की\nशुभकामनाएँ', 470, 170, 'Rozha One', '#A3222F', { lineHeight: 1.1, width: 1300 }), T('{{eventName}} {{year}}', 900, 84, 'Rozha One', '#0B5563', { maxLines: 1, width: 1260 }), T('{{message}}', 1022, 50, 'Poppins', '#6B2A1E', { width: 1120, lineHeight: 1.25, maxLines: 2 }),
     T('{{hostName}}', 1935, 60, 'Rozha One', '#FFF3D9', { maxLines: 1 }),
+  ],
+}));
+
+/* Corporate flyers ------------------------------------------------------------------ */
+const FLYER = { size: [1600, 2000], added: '2026-12-25' };
+const L_ = (text, x, y, width, fontSize, font, fill, o = {}) => T(text, y, fontSize, font, fill, { x, width, align: 'left', ...o });
+const SPEAKERS = ['One', 'Two', 'Three', 'Four'];
+const speakers = (...list) => Object.fromEntries(list.flatMap(([name, topic], i) => [[`speaker${SPEAKERS[i]}`, name], [`topic${SPEAKERS[i]}`, topic]]));
+const ONLINE = { meetingId: '000 0000 0000', passcode: 'your-code' };
+const ZONES = '4:00 – 5:15 PM (Vancouver)\n5:00 – 6:15 PM (Edmonton)\n6:00 – 7:15 PM (Winnipeg)\n7:00 – 8:15 PM (Toronto)';
+const PANEL = [['Anita Rao', 'Planning with purpose'], ['Marcus Bell', 'Building your team'], ['Claire Dubois', 'Reading the numbers'], ['Omar Haddad', 'Investing basics']];
+
+template('corporate-003', 'Midweek Momentum', 'corporate', 'finance', 'free', {
+  ...FLYER, featured: true, tags: ['flyer', 'webinar', 'finance', 'speakers', 'photo', 'dark', 'yellow', 'business', 'online'],
+  description: 'A bold webinar flyer with four speakers, time zones and joining details.',
+  fields: { company: 'Harbour Financial Group', tagline: 'Growing together', eventName: 'Money Matters', eventDate: '2027-01-20', timeZones: ZONES, ...speakers(...PANEL), ...ONLINE },
+}, () => ({
+  background: { fill: '#292B2F' },
+  elements: [
+    ...[[60, 1500, 500], [420, 1250, 750], [780, 1020, 980], [1140, 760, 1240]].map(([x, y, h]) => S('rect', x, y, 260, h, '#33424A', { opacity: 0.55 })), D('trend-line', 850, 760, 1500, { opacity: 0.16 }),
+    caps('{{company}}', 80, 74, 'Poppins', '#FFFFFF', { bold: true, letterSpacing: 20, maxLines: 1, width: 1400 }), S('rounded', 100, 190, 1400, 90, '#E8E8EC', { radius: 14 }), caps('{{tagline}}', 209, 44, 'Poppins', '#292B2F', { letterSpacing: 420, maxLines: 1, width: 1360 }),
+    caps('{{eventDate:weekday}}', 330, 180, 'Poppins', '#FFFFFF', { bold: true, letterSpacing: 0, maxLines: 1, width: 1400, lineHeight: 1 }), caps('{{eventName}}', 520, 350, 'Bebas Neue', '#FFD54A', { letterSpacing: 0, maxLines: 1, width: 1400, lineHeight: 1 }),
+    S('rounded', 100, 920, 960, 340, '#FFFFFF', { radius: 18 }), D('biz-clock', 185, 1000, 90, { colors: { main: '#292B2F', accent: '#292B2F' } }), L_('{{timeZones}}', 260, 950, 780, 46, 'Poppins', '#292B2F', { bold: true, lineHeight: 1.36, maxLines: 4 }),
+    S('rounded', 1090, 920, 410, 340, '#FFFFFF', { radius: 18 }), S('rounded', 1125, 950, 340, 280, '#DCDDE2', { radius: 14 }), T('{{eventDate:weekday}}', 970, 40, 'Poppins', '#292B2F', { bold: true, cx: 1295, width: 320, maxLines: 1 }), T('{{eventDate:day}}', 1012, 150, 'Poppins', '#292B2F', { bold: true, cx: 1295, width: 320, lineHeight: 1 }), caps('{{eventDate:month}}', 1172, 38, 'Poppins', '#292B2F', { bold: true, cx: 1295, width: 320, letterSpacing: 20, maxLines: 1 }),
+    S('rounded', 100, 1290, 1400, 76, '#FFFFFF', { radius: 14 }), caps('Our speakers', 1308, 34, 'Poppins', '#292B2F', { bold: true, letterSpacing: 380 }),
+    ...SPEAKERS.flatMap((s, i) => { const cx = 275 + i * 350; return [Photo(cx - 120, 1400, 240, 240, 'circle', { borderColor: '#FFD54A', borderWidth: 6 }), T(`{{speaker${s}}}`, 1662, 40, 'Poppins', '#FFFFFF', { bold: true, cx, width: 335, maxLines: 1 }), T(`{{topic${s}}}`, 1722, 34, 'Poppins', '#FFD54A', { cx, width: 310, maxLines: 2, lineHeight: 1.15 })]; }),
+    S('rounded', 100, 1850, 1400, 96, '#FFFFFF', { radius: 14 }), T('Meeting ID: {{meetingId}}   Passcode: {{passcode}}', 1872, 42, 'Poppins', '#292B2F', { bold: true, maxLines: 1, width: 1340 }),
+  ],
+}));
+
+template('corporate-004', 'Finance Academy', 'corporate', 'finance', 'free', {
+  added: '2026-12-25', tags: ['flyer', 'training', 'finance', 'schedule', 'agenda', 'green', 'gold', 'elegant', 'serif'],
+  description: 'An editorial training-day flyer with topics, a timetable and speakers. No photos needed.',
+  fields: { eventName: 'Finance Academy', eventDate: '2027-02-20', audience: 'Registered members only', topics: 'Budgeting  ·  Investing  ·  Tax\nInsurance  ·  Retirement', sessionOne: 'Session 1', timeOne: '10:00 AM – 1:00 PM', sessionTwo: 'Lunch', timeTwo: '1:00 – 2:15 PM', sessionThree: 'Session 2', timeThree: '2:15 – 5:15 PM', speakerOne: 'Anita Rao', speakerTwo: 'Marcus Bell', speakerThree: 'Claire Dubois', speakerFour: 'Omar Haddad', venue: 'Harbour Conference Centre', address: '200 Bay Street, Toronto', rsvp: 'academy@example.com' },
+}, () => ({
+  background: { fill: '#12332B' },
+  elements: [
+    rule(90, 1300, '#D9B36C', 3), caps('Introducing', 120, 38, 'Jost', '#D9B36C', { x: 100, width: 700, align: 'left', bold: true, letterSpacing: 260 }), L_('{{eventName}}', 96, 180, 880, 190, 'Playfair Display', '#FBF1DA', { lineHeight: 0.92, maxLines: 2 }), D('open-book', 1200, 390, 380),
+    rule(620, 1300, '#D9B36C', 3), L_('{{eventDate:long}}', 100, 650, 680, 58, 'Playfair Display', '#FBF1DA', { bold: true, maxLines: 1 }), caps('{{audience}}', 664, 36, 'Jost', '#D9B36C', { x: 800, width: 600, align: 'right', bold: true, letterSpacing: 60, maxLines: 1 }),
+    S('rect', 0, 760, 1500, 340, '#D9B36C'), rule(822, 340, '#8A6A2E', 3, 270), rule(822, 340, '#8A6A2E', 3, 1230), caps('In-depth training on', 799, 36, 'Jost', '#12332B', { bold: true, letterSpacing: 60, width: 560 }), T('{{topics}}', 866, 76, 'Playfair Display', '#12332B', { bold: true, width: 1360, maxLines: 2, lineHeight: 1.15 }),
+    S('rect', 0, 1100, 1500, 490, '#FBF1DA'), L_('Schedule', 100, 1130, 700, 66, 'Playfair Display', '#12332B', { bold: true }),
+    ...['One', 'Two', 'Three'].flatMap((s, i) => { const y = 1252 + i * 108; return [L_(`{{session${s}}}`, 100, y + 8, 480, 48, 'Playfair Display', '#12332B', { maxLines: 1 }), L_(`{{time${s}}}`, 600, y, 800, 62, 'Jost', '#12332B', { bold: true, maxLines: 1 }), ...(i < 2 ? [rule(y + 92, 1300, '#CDB98C', 3)] : [])]; }),
+    caps('Speakers', 1628, 38, 'Jost', '#D9B36C', { x: 100, width: 700, align: 'left', bold: true, letterSpacing: 260 }), rule(1700, 1300, '#D9B36C', 3),
+    ...SPEAKERS.map((s, i) => L_(`{{speaker${s}}}`, i % 2 ? 780 : 100, 1722 + (i >> 1) * 92, 620, 64, 'Playfair Display', '#FBF1DA', { bold: true, maxLines: 1 })),
+    rule(1922, 1300, '#D9B36C', 3), L_('{{venue}}, {{address}}\nRegister: {{rsvp}}', 100, 1942, 1300, 40, 'Jost', '#FBF1DA', { lineHeight: 1.25, maxLines: 2 }),
+  ],
+}));
+
+template('corporate-005', 'Strong Start Workshop', 'corporate', 'finance', 'premium', {
+  ...FLYER, featured: true, tags: ['flyer', 'workshop', 'finance', 'savings', 'home', 'navy', 'gold', 'cream', 'qr code'],
+  description: 'A cream, navy and gold workshop flyer with three takeaways and space for a QR code.',
+  fields: { eventName: 'Smart Start', year: '2027', company: 'Money skills workshop', tagline: 'Your plan. Your pace.', topicOne: 'Budget with ease', detailOne: 'Three habits that last', topicTwo: 'Tax made simple', detailTwo: 'Keep good records all year', topicThree: 'Protect your income', detailThree: 'Cover for you and your family', eventDate: '2027-01-24', venue: 'Riverside Library', address: '10 Example Drive, Surrey', timeOne: '3:00 – 3:30 PM', sessionOne: 'Refreshments', timeTwo: '3:30 – 4:30 PM', sessionTwo: 'Workshop', message: 'Free, but please register', rsvp: 'workshop@example.com' },
+}, () => ({
+  background: { fill: '#FCF9F2' },
+  elements: [
+    S('rounded', 1010, 210, 640, 640, '#F4ECDD', { radius: 260 }), S('ellipse', 1330, -190, 520, 520, '#D0A250'), D('dot-grid', 1120, 120, 200), S('ellipse', 1290, 1590, 560, 560, '#D0A250'), D('home-growth', 1235, 620, 640), D('biz-growth', 195, 150, 170),
+    L_('{{eventName}}', 104, 262, 880, 150, 'Poppins', '#14264B', { bold: true, uppercase: true, maxLines: 1, lineHeight: 1 }), L_('{{year}}', 104, 386, 880, 220, 'Playfair Display', '#B98632', { maxLines: 1, lineHeight: 1 }), caps('{{company}}', 660, 42, 'Jost', '#14264B', { x: 110, width: 800, align: 'left', letterSpacing: 200, maxLines: 1 }), L_('{{tagline}}', 110, 726, 800, 70, 'Playfair Display', '#14264B', { italic: true, maxLines: 1 }), rule(870, 1400, '#D9BD85', 3),
+    S('rounded', 100, 915, 300, 76, '#C4933F', { radius: 14 }), caps('Learn', 929, 38, 'Poppins', '#FFFFFF', { x: 100, width: 300, bold: true, letterSpacing: 200 }),
+    ...[['One', 'biz-report'], ['Two', 'biz-growth'], ['Three', 'biz-shield']].flatMap(([s, art], i) => { const y = 1030 + i * 190; return [S('ellipse', 100, y, 156, 156, '#F4ECDD', { stroke: '#C4933F', strokeWidth: 3 }), D(art, 178, y + 78, 88), L_(`{{topic${s}}}`, 290, y + 22, 520, 48, 'Poppins', '#14264B', { bold: true, maxLines: 1 }), L_(`{{detail${s}}}`, 290, y + 88, 520, 36, 'Poppins', '#4A5672', { maxLines: 1 }), ...(i < 2 ? [rule(y + 173, 700, '#E5D6B6', 3, 450)] : [])]; }),
+    S('rounded', 870, 915, 630, 660, '#FFFFFF', { radius: 36, stroke: '#D9BD85', strokeWidth: 3 }), D('biz-calendar', 955, 1010, 96), L_('{{eventDate:weekday}},\n{{eventDate:long}}', 1035, 950, 440, 44, 'Poppins', '#14264B', { bold: true, lineHeight: 1.2, maxLines: 2 }), rule(1090, 550, '#E5D6B6', 3, 1185),
+    D('biz-pin', 955, 1190, 100), L_('{{venue}}', 1035, 1118, 440, 44, 'Poppins', '#14264B', { bold: true, maxLines: 1 }), L_('{{address}}', 1035, 1182, 440, 34, 'Poppins', '#4A5672', { maxLines: 2 }), rule(1290, 550, '#E5D6B6', 3, 1185),
+    ...['One', 'Two'].flatMap((s, i) => [D('biz-clock', 955, 1368 + i * 126, 88), L_(`{{time${s}}}`, 1035, 1316 + i * 126, 440, 42, 'Poppins', '#14264B', { bold: true, maxLines: 1 }), L_(`{{session${s}}}`, 1035, 1374 + i * 126, 440, 34, 'Poppins', '#4A5672', { maxLines: 1 })]),
+    S('rounded', 60, 1650, 1480, 420, '#14264B', { radius: 60 }), caps('Registration', 1706, 40, 'Poppins', '#FFFFFF', { x: 140, width: 900, align: 'left', letterSpacing: 200 }), rule(1786, 130, '#D0A250', 5, 205), L_('{{message}}', 140, 1808, 960, 50, 'Poppins', '#E3BC72', { bold: true, maxLines: 1 }), L_('{{rsvp}}', 140, 1884, 960, 44, 'Poppins', '#FFFFFF', { maxLines: 1 }), Photo(1180, 1690, 270, 270, 'rounded', { borderColor: '#FFFFFF', borderWidth: 8 }),
+  ],
+}));
+
+template('corporate-006', 'Clinical Update', 'corporate', 'medical', 'free', {
+  ...FLYER, featured: true, tags: ['flyer', 'medical', 'healthcare', 'doctors', 'webinar', 'speakers', 'photo', 'teal'],
+  description: 'A clean teal flyer for medical talks: four presenters, a host and online details.',
+  fields: { company: 'Lakeside Health Network', tagline: 'Learning that reaches patients', message: 'Continuing education', eventName: 'Clinical Update', ...speakers(['Dr Anita Rao', 'Heart health'], ['Dr Marcus Bell', 'Diabetes care'], ['Dr Claire Dubois', 'Sleep medicine'], ['Dr Omar Haddad', 'Patient safety']), hostName: 'Grace Lin', role: 'Host', eventDate: '2027-02-10', timeZones: ZONES, ...ONLINE },
+}, () => ({
+  background: { fill: grad(90, '#FFFFFF', '#E3F4F3') },
+  elements: [
+    D('slant-bars', 300, 110, 600), T('{{company}}', 74, 56, 'Poppins', '#0B4F5C', { x: 660, width: 860, align: 'right', bold: true, maxLines: 1 }), T('{{tagline}}', 148, 46, 'Playfair Display', '#0B4F5C', { x: 660, width: 860, align: 'right', italic: true, maxLines: 1 }),
+    D('heartbeat', 800, 560, 1660, { opacity: 0.2 }), T('{{message}}', 300, 92, 'Poppins', '#12343B', { bold: true, maxLines: 1, width: 1440 }), caps('{{eventName}}', 420, 330, 'Bebas Neue', '#0F8B8D', { letterSpacing: 0, maxLines: 1, width: 1440, lineHeight: 1 }),
+    ...SPEAKERS.flatMap((s, i) => { const x = 60 + i * 375; return [Photo(x, 830, 355, 450, 'none'), S('rect', x, 1290, 355, 190, '#0B4F5C'), T(`{{speaker${s}}}`, 1312, 34, 'Poppins', '#BDEBE4', { x: x + 10, width: 335, maxLines: 1 }), T(`{{topic${s}}}`, 1366, 42, 'Poppins', '#FFFFFF', { x: x + 15, width: 325, bold: true, maxLines: 2, lineHeight: 1.05 })]; }),
+    Photo(115, 1530, 245, 245, 'circle', { borderColor: '#0F8B8D', borderWidth: 8 }), T('{{hostName}}', 1798, 44, 'Poppins', '#12343B', { x: 60, width: 355, bold: true, maxLines: 1 }), T('{{role}}', 1862, 40, 'Poppins', '#0F8B8D', { x: 60, width: 355, bold: true, maxLines: 1 }),
+    S('rect', 450, 1520, 1090, 420, '#0F7C80'), D('biz-calendar', 525, 1640, 90, { colors: { main: '#FFFFFF', accent: '#0F7C80', light: '#DDF3F0' } }), L_('{{eventDate:weekday}}\n{{eventDate:short}}', 590, 1590, 300, 42, 'Poppins', '#FFFFFF', { bold: true, lineHeight: 1.2, maxLines: 2 }), D('biz-clock', 950, 1640, 86, { colors: { main: '#FFFFFF', accent: '#0F7C80', light: '#DDF3F0' } }), L_('{{timeZones}}', 1010, 1548, 510, 34, 'Poppins', '#FFFFFF', { lineHeight: 1.28, maxLines: 4 }),
+    rule(1808, 1010, '#8FD3CC', 3, 995), T('ID: {{meetingId}}   Passcode: {{passcode}}', 1844, 46, 'Poppins', '#FFFFFF', { x: 480, width: 1030, bold: true, maxLines: 1 }),
+  ],
+}));
+
+template('corporate-007', 'Community Health Fair', 'corporate', 'medical', 'premium', {
+  added: '2026-12-25', tags: ['flyer', 'medical', 'health', 'clinic', 'stethoscope', 'community', 'coral', 'teal'],
+  description: 'A friendly flyer for a clinic open day or health fair, with three services listed.',
+  fields: { company: 'Maple Grove Clinic', eventName: 'Community Health Fair', message: 'Friendly advice and free check-ups for the whole family.', topicOne: 'Blood pressure checks', topicTwo: 'Heart health advice', topicThree: 'Vaccination questions', eventDate: '2027-04-17', eventTime: '10:00', venue: 'Maple Grove Hall', address: '45 Example Road, Calgary', rsvp: 'hello@example.com' },
+}, () => ({
+  background: { fill: '#F3FAF8' },
+  elements: [
+    S('ellipse', 820, -260, 1100, 1100, '#CDEBE5'), S('ellipse', 960, -120, 820, 820, '#FFFFFF', { opacity: 0.55 }), D('stethoscope', 1180, 520, 560, { angle: 8 }), D('medical-cross', 170, 170, 130, { colors: { main: '#E4604E' } }), L_('{{company}}', 260, 140, 640, 50, 'Poppins', '#134E5E', { bold: true, maxLines: 1 }),
+    L_('{{eventName}}', 100, 320, 860, 170, 'Poppins', '#134E5E', { bold: true, lineHeight: 0.92, maxLines: 2 }), L_('{{message}}', 104, 740, 780, 50, 'Poppins', '#3E6672', { lineHeight: 1.25, maxLines: 3 }),
+    ...[['One', D('biz-report', 200, 1204, 84, { colors: { main: '#FFFFFF', accent: '#FFFFFF', light: '#E4604E' } })], ['Two', S('heart', 162, 1346, 76, 68, '#FFFFFF')], ['Three', D('biz-shield', 200, 1550, 84, { colors: { main: '#FFFFFF', accent: '#E4604E' } })]].flatMap(([s, art], i) => { const y = 1040 + i * 190; return [S('rounded', 100, y, 1300, 146, '#FFFFFF', { radius: 73, stroke: '#CDEBE5', strokeWidth: 4 }), S('ellipse', 127, y, 146, 146, '#E4604E'), { ...art, y: y + 73 - art.height / 2 }, L_(`{{topic${s}}}`, 330, y + 40, 1020, 54, 'Poppins', '#134E5E', { bold: true, maxLines: 1 })]; }),
+    S('rect', 0, 1690, 1500, 410, '#134E5E'), L_('{{eventDate:weekday}}\n{{eventDate:long}}\nfrom {{eventTime}}', 100, 1750, 590, 54, 'Poppins', '#FFFFFF', { bold: true, lineHeight: 1.25, maxLines: 3 }), S('rect', 730, 1756, 5, 250, '#7FC5BA'), L_('{{venue}}\n{{address}}', 780, 1750, 640, 46, 'Poppins', '#FFFFFF', { lineHeight: 1.18, maxLines: 3 }), L_('{{rsvp}}', 780, 1944, 640, 44, 'Poppins', '#FFC2B6', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+template('corporate-008', 'Blueprint Summit', 'corporate', 'engineering', 'premium', {
+  ...FLYER, featured: true, tags: ['flyer', 'engineering', 'construction', 'blueprint', 'conference', 'speakers', 'photo', 'blue', 'gear'],
+  description: 'A blueprint-style conference flyer with a keynote and three panel speakers.',
+  fields: { company: 'Northbridge Engineers', eventName: 'Design & Build Summit', tagline: 'Better structures, smarter sites', ...speakers(['Dr Anita Rao', 'Keynote: Bridges for 2050'], ['Marcus Bell', 'Low-carbon concrete'], ['Claire Dubois', 'Digital twins on site'], ['Omar Haddad', 'Lessons from the field']), eventDate: '2027-05-13', eventTime: '09:00', venue: 'Foundry Hall', address: '300 Example Avenue, Edmonton', rsvp: 'summit@example.com' },
+}, () => ({
+  background: { fill: grad(60, '#0F3B7A', '#0A2A5C'), pattern: { id: 'grid', color: '#8FC1FF', scale: 0.8, opacity: 0.16 } },
+  elements: [
+    D('gear', 1370, 250, 620, { opacity: 0.16, colors: { main: '#8FC1FF', light: '#0D3570' } }), D('gear', 1010, 60, 320, { angle: 15, opacity: 0.12, colors: { main: '#8FC1FF', light: '#0D3570' } }), B('corners', 50, '#8FC1FF', 5),
+    caps('{{company}}', 130, 44, 'Jost', '#F2B632', { x: 120, width: 1300, align: 'left', bold: true, letterSpacing: 160, maxLines: 1 }), L_('{{eventName}}', 114, 200, 1240, 260, 'Bebas Neue', '#FFFFFF', { lineHeight: 0.86, maxLines: 2 }), L_('{{tagline}}', 120, 730, 1300, 56, 'Jost', '#CFE3FF', { maxLines: 1 }),
+    S('rect', 120, 850, 620, 700, '#FFFFFF'), Photo(140, 870, 580, 480, 'none'), T('{{speakerOne}}', 1372, 56, 'Jost', '#0A2A5C', { x: 140, width: 580, bold: true, maxLines: 1 }), T('{{topicOne}}', 1450, 40, 'Jost', '#3A5785', { x: 140, width: 580, maxLines: 2, lineHeight: 1.05 }),
+    ...['Two', 'Three', 'Four'].flatMap((s, i) => { const y = 850 + i * 240; return [S('rect', 780, y, 700, 220, '#17478D', { stroke: '#8FC1FF', strokeWidth: 3 }), Photo(805, y + 20, 180, 180, 'circle', { borderColor: '#F2B632', borderWidth: 6 }), L_(`{{speaker${s}}}`, 1015, y + 46, 445, 48, 'Jost', '#FFFFFF', { bold: true, maxLines: 1 }), L_(`{{topic${s}}}`, 1015, y + 112, 445, 38, 'Jost', '#CFE3FF', { maxLines: 2, lineHeight: 1.05 })]; }),
+    S('rect', 120, 1610, 1360, 260, '#F2B632'), L_('{{eventDate:day}}', 160, 1632, 260, 210, 'Bebas Neue', '#0A2A5C', { lineHeight: 1, maxLines: 1 }), L_('{{eventDate:month}}\n{{eventDate:year}}\n{{eventTime}}', 400, 1648, 380, 50, 'Jost', '#0A2A5C', { bold: true, lineHeight: 1.1, maxLines: 3 }), S('rect', 800, 1645, 5, 190, '#0A2A5C'), L_('{{venue}}', 850, 1648, 600, 50, 'Jost', '#0A2A5C', { bold: true, maxLines: 1 }), L_('{{address}}\n{{rsvp}}', 850, 1714, 600, 42, 'Jost', '#0A2A5C', { lineHeight: 1.2, maxLines: 2 }),
+  ],
+}));
+
+template('corporate-009', 'Site Safety Briefing', 'corporate', 'engineering', 'free', {
+  size: [1800, 1800], added: '2026-12-25', tags: ['flyer', 'engineering', 'construction', 'safety', 'training', 'hard hat', 'photo', 'yellow', 'black', 'square'],
+  description: 'A square training notice in hazard yellow with one presenter.',
+  fields: { company: 'Northbridge Engineers', eventName: 'Site Safety Training', audience: 'For all site crews', message: 'Working at height and safe lifting', speakerOne: 'Marcus Bell', role: 'Safety lead', eventDate: '2027-03-04', eventTime: '07:30', ...ONLINE, note: 'Please bring your site card.' },
+}, () => ({
+  background: { fill: '#FFC82E' },
+  elements: [
+    ...Array.from({ length: 16 }, (_, i) => S('rect', -60 + i * 130, 1060, 62, 240, '#1D1F23', { angle: 35 })), S('rect', 0, 1020, 1800, 110, '#FFC82E'), S('rect', 0, 1220, 1800, 580, '#1D1F23'),
+    D('hard-hat', 1500, 210, 420, { angle: 10, colors: { main: '#FFFFFF', dark: '#D8D9DE', accent: '#F1F2F5' } }), L_('{{company}}', 110, 110, 1100, 50, 'Poppins', '#1D1F23', { bold: true, maxLines: 1 }), L_('{{eventName}}', 106, 210, 1180, 280, 'Bebas Neue', '#1D1F23', { lineHeight: 0.86, maxLines: 2 }), L_('{{audience}}', 110, 780, 860, 62, 'Poppins', '#1D1F23', { bold: true, maxLines: 1 }), L_('{{message}}', 110, 872, 860, 52, 'Poppins', '#1D1F23', { lineHeight: 1.2, maxLines: 3 }),
+    S('ellipse', 1050, 560, 640, 640, '#1D1F23'), Photo(1080, 590, 580, 580, 'circle', { borderColor: '#FFFFFF', borderWidth: 16 }), T('{{speakerOne}}', 1290, 64, 'Poppins', '#FFC82E', { cx: 1370, width: 720, bold: true, maxLines: 1 }), T('{{role}}', 1378, 44, 'Poppins', '#FFFFFF', { cx: 1370, width: 720, maxLines: 1 }),
+    D('biz-calendar', 180, 1378, 120, { colors: { main: '#FFC82E', accent: '#1D1F23', light: '#FFFFFF' } }), L_('{{eventDate}}\n{{eventTime}}', 280, 1312, 720, 48, 'Poppins', '#FFFFFF', { bold: true, lineHeight: 1.2, maxLines: 2 }), D('biz-video', 180, 1552, 120, { colors: { main: '#FFC82E', accent: '#1D1F23', light: '#1D1F23' } }), L_('Meeting ID: {{meetingId}}\nPasscode: {{passcode}}', 280, 1486, 720, 48, 'Poppins', '#FFFFFF', { lineHeight: 1.2, maxLines: 2 }),
+    S('rounded', 110, 1668, 1580, 84, '#FFC82E', { radius: 42 }), T('{{note}}', 1684, 44, 'Poppins', '#1D1F23', { width: 1500, bold: true, maxLines: 1 }),
+  ],
+}));
+
+template('corporate-010', 'Clean Power Forum', 'corporate', 'energy', 'free', {
+  ...FLYER, featured: true, tags: ['flyer', 'energy', 'renewable', 'wind', 'solar', 'conference', 'speakers', 'photo', 'green', 'sustainability'],
+  description: 'Wind turbines and solar panels at sunrise, with three speakers.',
+  fields: { company: 'Prairie Renewables', eventName: 'Clean Power Forum', tagline: 'Wind, sun and what comes next', ...speakers(['Anita Rao', 'Storage at scale'], ['Marcus Bell', 'Wind in winter'], ['Claire Dubois', 'Community solar']), eventDate: '2027-06-09', eventTime: '10:00', venue: 'Horizon Centre', address: '88 Example Way, Calgary', rsvp: 'forum@example.com' },
+}, () => ({
+  background: { fill: grad(90, '#0B5C6B', '#4FA9A2', '#FBE3A6') },
+  elements: [
+    S('ellipse', 1010, 760, 420, 420, '#FFD36B', { opacity: 0.9 }), D('cloud', 640, 830, 260, { opacity: 0.4 }), D('wind-turbine', 1330, 860, 560), D('wind-turbine', 1010, 980, 380), D('wind-turbine', 170, 1010, 330), D('hills', 800, 1210, 1680, { colors: { light: '#A8CF9B', main: '#6DB07C', dark: '#2F7D5B', accent: '#14523F' } }), S('rect', 0, 1330, 1600, 670, '#14523F'), D('solar-panel', 420, 1165, 340), D('solar-panel', 740, 1185, 300),
+    caps('{{company}}', 110, 48, 'Poppins', '#FFE29A', { x: 110, width: 1300, align: 'left', bold: true, letterSpacing: 120, maxLines: 1 }), L_('{{eventName}}', 104, 190, 1150, 190, 'Poppins', '#FFFFFF', { bold: true, lineHeight: 0.9, maxLines: 2 }), L_('{{tagline}}', 110, 610, 860, 54, 'Poppins', '#FFFFFF', { maxLines: 1 }),
+    ...['One', 'Two', 'Three'].flatMap((s, i) => { const cx = 310 + i * 490; return [Photo(cx - 125, 1290, 250, 250, 'circle', { borderColor: '#FFFFFF', borderWidth: 10 }), T(`{{speaker${s}}}`, 1562, 46, 'Poppins', '#FFFFFF', { cx, width: 460, bold: true, maxLines: 1 }), T(`{{topic${s}}}`, 1626, 38, 'Poppins', '#FFE29A', { cx, width: 460, maxLines: 1 })]; }),
+    S('rounded', 90, 1715, 1420, 220, '#FFFFFF', { radius: 40 }), D('biz-calendar', 190, 1825, 110, { colors: { main: '#14523F', accent: '#E9A92C' } }), L_('{{eventDate:weekday}}, {{eventTime}}\n{{eventDate:long}}', 275, 1762, 510, 46, 'Poppins', '#14523F', { bold: true, lineHeight: 1.25, maxLines: 2 }), D('biz-pin', 855, 1825, 110, { colors: { main: '#14523F', accent: '#E9A92C' } }), L_('{{venue}}\n{{address}}\n{{rsvp}}', 940, 1752, 540, 38, 'Poppins', '#14523F', { lineHeight: 1.2, maxLines: 3 }),
+  ],
+}));
+
+template('corporate-011', 'Grid Masterclass', 'corporate', 'energy', 'premium', {
+  size: [1800, 1800], added: '2026-12-25', tags: ['flyer', 'energy', 'electricity', 'training', 'webinar', 'photo', 'green', 'square', 'bolt'],
+  description: 'A square flyer for an online energy class with one expert.',
+  fields: { company: 'Prairie Renewables', eventName: 'Smart Grid Masterclass', topicOne: 'Balancing supply, demand and storage', speakerOne: 'Claire Dubois', role: 'Grid specialist', eventDate: '2027-04-22', eventTime: '18:00', ...ONLINE, note: 'Cameras on, questions welcome.' },
+}, () => ({
+  background: { fill: '#FFFFFF' },
+  elements: [
+    S('ellipse', 860, -500, 1700, 1700, '#0E6B48'), S('ellipse', 1010, -400, 1500, 1500, '#128A5B'), S('rect', 0, 1120, 1800, 680, '#0B4F37'), D('dot-grid', 170, 120, 220, { colors: { main: '#128A5B' } }), D('bolt', 1610, 260, 200),
+    L_('{{company}}', 110, 230, 760, 48, 'Poppins', '#128A5B', { bold: true, maxLines: 1 }), L_('{{eventName}}', 106, 340, 740, 140, 'Poppins', '#0B4F37', { bold: true, lineHeight: 0.95, maxLines: 3 }), L_('Learn about', 110, 806, 760, 44, 'Poppins', '#1F2937', { bold: true }), L_('{{topicOne}}', 110, 866, 760, 56, 'Poppins', '#128A5B', { bold: true, italic: true, lineHeight: 1.15, maxLines: 3 }),
+    S('hexagon', 940, 400, 780, 780, '#FFC933'), S('hexagon', 970, 430, 720, 720, '#FFFFFF'), Photo(1040, 500, 580, 580, 'circle'), T('{{speakerOne}}', 1230, 66, 'Poppins', '#FFFFFF', { cx: 1330, width: 760, bold: true, maxLines: 1 }), T('{{role}}', 1322, 46, 'Poppins', '#FFC933', { cx: 1330, width: 760, maxLines: 1 }),
+    D('biz-calendar', 180, 1290, 120, { colors: { main: '#FFFFFF', accent: '#128A5B', light: '#E3F5EC' } }), L_('{{eventDate}}\n{{eventTime}}', 280, 1224, 640, 48, 'Poppins', '#FFFFFF', { bold: true, lineHeight: 1.2, maxLines: 2 }), D('biz-video', 180, 1490, 120, { colors: { main: '#FFFFFF', accent: '#128A5B', light: '#128A5B' } }), L_('Meeting ID: {{meetingId}}\nPasscode: {{passcode}}', 280, 1424, 640, 48, 'Poppins', '#FFFFFF', { lineHeight: 1.2, maxLines: 2 }),
+    S('rounded', 110, 1640, 1580, 90, '#FFFFFF', { radius: 45 }), T('{{note}}', 1658, 44, 'Poppins', '#0B4F37', { width: 1500, bold: true, maxLines: 1 }),
+  ],
+}));
+
+template('corporate-012', 'Cloud & AI Live', 'corporate', 'technology', 'free', {
+  ...FLYER, featured: true, tags: ['flyer', 'technology', 'ai', 'cloud', 'software', 'webinar', 'speakers', 'photo', 'purple', 'dark'],
+  description: 'Glowing circuit lines and four speakers for a tech webinar or meetup.',
+  fields: { company: 'Brightstack Labs', eventName: 'Cloud & AI Live', tagline: 'Practical ideas for busy teams', ...speakers(['Anita Rao', 'AI you can trust'], ['Marcus Bell', 'Lower cloud bills'], ['Claire Dubois', 'Secure by default'], ['Omar Haddad', 'Data people use']), eventDate: '2027-03-17', timeZones: ZONES, ...ONLINE },
+}, () => ({
+  background: { fill: grad(60, '#150F3A', '#2B1B6B', '#4B2A9B') },
+  elements: [
+    D('circuit', 350, 450, 1000, { opacity: 0.18 }), D('circuit', 1350, 1500, 1000, { flipX: true, opacity: 0.16 }), D('biz-chip', 195, 185, 150, { colors: { main: '#5EEAD4', accent: '#A78BFA', light: '#150F3A' } }), L_('{{company}}', 310, 150, 1100, 56, 'Poppins', '#5EEAD4', { bold: true, maxLines: 1 }),
+    L_('{{eventName}}', 114, 300, 1380, 220, 'Poppins', '#FFFFFF', { bold: true, maxLines: 1, lineHeight: 1 }), L_('{{tagline}}', 122, 530, 1360, 60, 'Poppins', '#D8CCFF', { maxLines: 1 }),
+    ...SPEAKERS.flatMap((s, i) => { const x = 110 + (i % 2) * 705; const y = 670 + (i >> 1) * 400; return [S('rounded', x, y, 675, 370, '#FFFFFF', { radius: 40, opacity: 0.1 }), Photo(x + 30, y + 40, 260, 290, 'rounded', { borderColor: '#5EEAD4', borderWidth: 6 }), L_(`{{speaker${s}}}`, x + 325, y + 96, 330, 48, 'Poppins', '#FFFFFF', { bold: true, maxLines: 1 }), L_(`{{topic${s}}}`, x + 325, y + 170, 325, 42, 'Poppins', '#5EEAD4', { maxLines: 3, lineHeight: 1.15 })]; }),
+    S('rounded', 110, 1490, 1380, 410, '#FFFFFF', { radius: 40 }), L_('{{eventDate:day}}', 165, 1510, 300, 220, 'Poppins', '#4B2A9B', { bold: true, lineHeight: 1, maxLines: 1 }), L_('{{eventDate:weekday}}\n{{eventDate:month}}', 460, 1546, 360, 50, 'Poppins', '#150F3A', { bold: true, lineHeight: 1.25, maxLines: 2 }), S('rect', 820, 1530, 5, 210, '#CFC3F5'), L_('{{timeZones}}', 860, 1524, 600, 38, 'Poppins', '#150F3A', { lineHeight: 1.26, maxLines: 4 }),
+    S('rounded', 150, 1775, 1300, 90, '#2B1B6B', { radius: 45 }), T('Meeting ID: {{meetingId}}   Passcode: {{passcode}}', 1794, 42, 'Poppins', '#FFFFFF', { width: 1220, bold: true, maxLines: 1 }),
+  ],
+}));
+
+template('corporate-013', 'Developer Day', 'corporate', 'technology', 'premium', {
+  size: [2100, 1500], added: '2026-12-25', tags: ['flyer', 'technology', 'software', 'agenda', 'schedule', 'landscape', 'coral', 'modern', 'meetup'],
+  description: 'A crisp landscape agenda for a developer day or team offsite. No photos needed.',
+  fields: { company: 'Brightstack Labs', eventName: 'Developer Day', message: 'Talks, demos and time to build.', sessionOne: 'Welcome and coffee', timeOne: '9:00', sessionTwo: 'Shipping without fear', timeTwo: '9:45', sessionThree: 'Lunch and demos', timeThree: '12:30', sessionFour: 'Build something small', timeFour: '14:00', eventDate: '2027-05-20', venue: 'The Loft', address: '12 Example Lane, Montreal', rsvp: 'devday@example.com' },
+}, () => ({
+  background: { fill: '#FFF6F0' },
+  elements: [
+    S('rect', 0, 0, 980, 1500, '#FF5C47'), D('circuit', 490, 1330, 980, { opacity: 0.16, colors: { main: '#FFFFFF', accent: '#FFFFFF' } }), L_('{{company}}', 110, 120, 780, 50, 'Poppins', '#FFFFFF', { bold: true, maxLines: 1 }), L_('{{eventName}}', 102, 240, 820, 200, 'Poppins', '#FFFFFF', { bold: true, lineHeight: 0.9, maxLines: 2 }), L_('{{message}}', 110, 680, 780, 56, 'Poppins', '#FFFFFF', { lineHeight: 1.2, maxLines: 2 }),
+    S('rounded', 110, 1090, 760, 290, '#1B1B2F', { radius: 36 }), L_('{{eventDate}}\n{{venue}}, {{address}}\n{{rsvp}}', 155, 1130, 680, 42, 'Poppins', '#FFFFFF', { lineHeight: 1.3, maxLines: 4 }),
+    L_('Agenda', 1090, 120, 880, 90, 'Poppins', '#1B1B2F', { bold: true }),
+    ...SPEAKERS.flatMap((s, i) => { const y = 310 + i * 270; return [L_(`{{time${s}}}`, 1090, y, 300, 90, 'Bebas Neue', '#FF5C47', { maxLines: 1 }), L_(`{{session${s}}}`, 1380, y + 6, 620, 56, 'Poppins', '#1B1B2F', { bold: true, maxLines: 2, lineHeight: 1.1 }), ...(i < 3 ? [rule(y + 200, 900, '#F3CFC3', 4, 1540)] : [])]; }),
+  ],
+}));
+
+template('corporate-014', 'The Year Ahead', 'corporate', 'business', 'premium', {
+  ...FLYER, featured: true, alsoIn: ['new-year'], tags: ['flyer', 'business plan', 'leadership', 'webinar', 'speakers', 'photo', 'navy', 'gold', 'white'],
+  description: 'Navy and gold ribbons around a lead speaker and four team members.',
+  fields: { company: 'Summit & Co', tagline: 'Leadership series', year: '2027', eventName: 'Business Plan', message: 'Clear goals for the year ahead', ...speakers(['Anita Rao', 'Chief executive'], ['Marcus Bell', 'Operations'], ['Claire Dubois', 'Finance'], ['Omar Haddad', 'Sales']), hostName: 'Grace Lin', role: 'People', eventDate: '2027-01-13', timeZones: ZONES, ...ONLINE },
+}, () => ({
+  background: { fill: grad(90, '#FFFFFF', '#F1F3F8') },
+  elements: [
+    corner('swoosh-corner', 'tr', 500, 0, { flipX: false }), D('swoosh-corner', 290, 1775, 580, { flipX: true, flipY: true }),
+    L_('{{company}}  |  {{tagline}}', 80, 74, 1000, 44, 'Jost', '#14264B', { bold: true, uppercase: true, letterSpacing: 40, maxLines: 1 }), S('rect', 80, 146, 1000, 5, '#D4A24A'),
+    T('{{year}}\n{{eventName}}', 190, 210, 'Jost', '#14264B', { bold: true, lineHeight: 0.84, maxLines: 2, width: 1400 }), T('{{message}}', 604, 64, 'Playfair Display', '#14264B', { italic: true, maxLines: 1, width: 1000 }), rule(648, 200, '#D4A24A', 4, 180), rule(648, 200, '#D4A24A', 4, 1420),
+    S('rounded', 545, 760, 510, 660, '#FFFFFF', { radius: 48, stroke: '#D4A24A', strokeWidth: 5 }), Photo(600, 810, 400, 400, 'circle', { borderColor: '#14264B', borderWidth: 10 }), T('{{speakerOne}}', 1244, 58, 'Jost', '#14264B', { width: 480, bold: true, maxLines: 1 }), T('{{topicOne}}', 1320, 42, 'Jost', '#8A6420', { width: 480, maxLines: 1 }),
+    ...[['{{speakerTwo}}', '{{topicTwo}}', 80, 720], ['{{speakerThree}}', '{{topicThree}}', 1110, 720], ['{{speakerFour}}', '{{topicFour}}', 80, 1100], ['{{hostName}}', '{{role}}', 1110, 1100]].flatMap(([name, role, x, y]) => [S('rounded', x, y, 410, 360, '#FFFFFF', { radius: 40, stroke: '#C5CCDC', strokeWidth: 4 }), Photo(x + 100, y + 24, 210, 210, 'circle', { borderColor: '#14264B', borderWidth: 6 }), T(name, y + 246, 44, 'Jost', '#14264B', { x: x + 15, width: 380, bold: true, maxLines: 1 }), T(role, y + 300, 36, 'Jost', '#8A6420', { x: x + 15, width: 380, maxLines: 1 })]),
+    S('rounded', 620, 1510, 900, 420, '#14264B', { radius: 40 }), D('biz-calendar', 700, 1590, 84, { colors: { main: '#FFFFFF', accent: '#D4A24A' } }), L_('{{eventDate}}', 770, 1562, 720, 48, 'Jost', '#FFFFFF', { bold: true, maxLines: 1 }), D('biz-clock', 700, 1705, 84, { colors: { main: '#FFFFFF', accent: '#D4A24A' } }), L_('{{timeZones}}', 770, 1642, 720, 36, 'Jost', '#FFFFFF', { lineHeight: 1.14, maxLines: 4 }), L_('ID: {{meetingId}}   Passcode: {{passcode}}', 660, 1850, 830, 42, 'Jost', '#F0CB82', { bold: true, maxLines: 1 }),
   ],
 }));

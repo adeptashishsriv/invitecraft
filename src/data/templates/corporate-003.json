@@ -1,0 +1,551 @@
+{
+  "id": "corporate-003",
+  "name": "Midweek Momentum",
+  "category": "corporate",
+  "alsoIn": [],
+  "subcategory": "finance",
+  "type": "free",
+  "width": 1600,
+  "height": 2000,
+  "orientation": "portrait",
+  "description": "A bold webinar flyer with four speakers, time zones and joining details.",
+  "tags": [
+    "flyer",
+    "webinar",
+    "finance",
+    "speakers",
+    "photo",
+    "dark",
+    "yellow",
+    "business",
+    "online"
+  ],
+  "featured": true,
+  "rank": 41,
+  "added": "2026-12-25",
+  "fields": [
+    {
+      "key": "company",
+      "label": "Company name",
+      "type": "text",
+      "value": "Harbour Financial Group"
+    },
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "Growing together"
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Money Matters"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-01-20"
+    },
+    {
+      "key": "timeZones",
+      "label": "Times",
+      "type": "textarea",
+      "value": "4:00 – 5:15 PM (Vancouver)\n5:00 – 6:15 PM (Edmonton)\n6:00 – 7:15 PM (Winnipeg)\n7:00 – 8:15 PM (Toronto)"
+    },
+    {
+      "key": "speakerOne",
+      "label": "Speaker 1",
+      "type": "text",
+      "value": "Anita Rao"
+    },
+    {
+      "key": "topicOne",
+      "label": "Topic 1",
+      "type": "text",
+      "value": "Planning with purpose"
+    },
+    {
+      "key": "speakerTwo",
+      "label": "Speaker 2",
+      "type": "text",
+      "value": "Marcus Bell"
+    },
+    {
+      "key": "topicTwo",
+      "label": "Topic 2",
+      "type": "text",
+      "value": "Building your team"
+    },
+    {
+      "key": "speakerThree",
+      "label": "Speaker 3",
+      "type": "text",
+      "value": "Claire Dubois"
+    },
+    {
+      "key": "topicThree",
+      "label": "Topic 3",
+      "type": "text",
+      "value": "Reading the numbers"
+    },
+    {
+      "key": "speakerFour",
+      "label": "Speaker 4",
+      "type": "text",
+      "value": "Omar Haddad"
+    },
+    {
+      "key": "topicFour",
+      "label": "Topic 4",
+      "type": "text",
+      "value": "Investing basics"
+    },
+    {
+      "key": "meetingId",
+      "label": "Meeting ID",
+      "type": "text",
+      "value": "000 0000 0000"
+    },
+    {
+      "key": "passcode",
+      "label": "Passcode",
+      "type": "text",
+      "value": "your-code"
+    }
+  ],
+  "background": {
+    "fill": "#292B2F"
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "rect",
+      "x": 60,
+      "y": 1500,
+      "width": 260,
+      "height": 500,
+      "fill": "#33424A",
+      "opacity": 0.55
+    },
+    {
+      "id": "shape-2",
+      "type": "shape",
+      "shape": "rect",
+      "x": 420,
+      "y": 1250,
+      "width": 260,
+      "height": 750,
+      "fill": "#33424A",
+      "opacity": 0.55
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "rect",
+      "x": 780,
+      "y": 1020,
+      "width": 260,
+      "height": 980,
+      "fill": "#33424A",
+      "opacity": 0.55
+    },
+    {
+      "id": "shape-4",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1140,
+      "y": 760,
+      "width": 260,
+      "height": 1240,
+      "fill": "#33424A",
+      "opacity": 0.55
+    },
+    {
+      "id": "trend-line-5",
+      "type": "decoration",
+      "asset": "trend-line",
+      "x": 100,
+      "y": 260,
+      "width": 1500,
+      "height": 1000,
+      "opacity": 0.16
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 20,
+      "bold": true,
+      "maxLines": 1,
+      "width": 1400,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{company}}",
+      "x": 100,
+      "y": 80,
+      "fontFamily": "Poppins",
+      "fontSize": 74,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 100,
+      "y": 190,
+      "width": 1400,
+      "height": 90,
+      "fill": "#E8E8EC",
+      "radius": 14
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 420,
+      "maxLines": 1,
+      "width": 1360,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{tagline}}",
+      "x": 120,
+      "y": 209,
+      "fontFamily": "Poppins",
+      "fontSize": 44,
+      "fill": "#292B2F"
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 0,
+      "bold": true,
+      "maxLines": 1,
+      "width": 1400,
+      "lineHeight": 1,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{eventDate:weekday}}",
+      "x": 100,
+      "y": 330,
+      "fontFamily": "Poppins",
+      "fontSize": 180,
+      "fill": "#FFFFFF"
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 0,
+      "maxLines": 1,
+      "width": 1400,
+      "lineHeight": 1,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 100,
+      "y": 520,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 350,
+      "fill": "#FFD54A"
+    },
+    {
+      "id": "shape-11",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 100,
+      "y": 920,
+      "width": 960,
+      "height": 340,
+      "fill": "#FFFFFF",
+      "radius": 18
+    },
+    {
+      "id": "biz-clock-12",
+      "type": "decoration",
+      "asset": "biz-clock",
+      "x": 140,
+      "y": 955,
+      "width": 90,
+      "height": 90,
+      "colors": {
+        "main": "#292B2F",
+        "accent": "#292B2F"
+      }
+    },
+    {
+      "x": 260,
+      "width": 780,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.36,
+      "maxLines": 4,
+      "id": "text-13",
+      "type": "text",
+      "text": "{{timeZones}}",
+      "y": 950,
+      "fontFamily": "Poppins",
+      "fontSize": 46,
+      "fill": "#292B2F"
+    },
+    {
+      "id": "shape-14",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 1090,
+      "y": 920,
+      "width": 410,
+      "height": 340,
+      "fill": "#FFFFFF",
+      "radius": 18
+    },
+    {
+      "id": "shape-15",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 1125,
+      "y": 950,
+      "width": 340,
+      "height": 280,
+      "fill": "#DCDDE2",
+      "radius": 14
+    },
+    {
+      "bold": true,
+      "width": 320,
+      "maxLines": 1,
+      "id": "text-16",
+      "type": "text",
+      "text": "{{eventDate:weekday}}",
+      "x": 1135,
+      "y": 970,
+      "fontFamily": "Poppins",
+      "fontSize": 40,
+      "fill": "#292B2F"
+    },
+    {
+      "bold": true,
+      "width": 320,
+      "lineHeight": 1,
+      "id": "text-17",
+      "type": "text",
+      "text": "{{eventDate:day}}",
+      "x": 1135,
+      "y": 1012,
+      "fontFamily": "Poppins",
+      "fontSize": 150,
+      "fill": "#292B2F"
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 20,
+      "bold": true,
+      "width": 320,
+      "maxLines": 1,
+      "id": "text-18",
+      "type": "text",
+      "text": "{{eventDate:month}}",
+      "x": 1135,
+      "y": 1172,
+      "fontFamily": "Poppins",
+      "fontSize": 38,
+      "fill": "#292B2F"
+    },
+    {
+      "id": "shape-19",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 100,
+      "y": 1290,
+      "width": 1400,
+      "height": 76,
+      "fill": "#FFFFFF",
+      "radius": 14
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 380,
+      "bold": true,
+      "id": "text-20",
+      "type": "text",
+      "text": "Our speakers",
+      "x": 150,
+      "y": 1308,
+      "width": 1300,
+      "fontFamily": "Poppins",
+      "fontSize": 34,
+      "fill": "#292B2F"
+    },
+    {
+      "id": "photo-21",
+      "type": "image",
+      "src": "",
+      "x": 155,
+      "y": 1400,
+      "width": 240,
+      "height": 240,
+      "mask": "circle",
+      "borderColor": "#FFD54A",
+      "borderWidth": 6
+    },
+    {
+      "bold": true,
+      "width": 335,
+      "maxLines": 1,
+      "id": "text-22",
+      "type": "text",
+      "text": "{{speakerOne}}",
+      "x": 107.5,
+      "y": 1662,
+      "fontFamily": "Poppins",
+      "fontSize": 40,
+      "fill": "#FFFFFF"
+    },
+    {
+      "width": 310,
+      "maxLines": 2,
+      "lineHeight": 1.15,
+      "id": "text-23",
+      "type": "text",
+      "text": "{{topicOne}}",
+      "x": 120,
+      "y": 1722,
+      "fontFamily": "Poppins",
+      "fontSize": 34,
+      "fill": "#FFD54A"
+    },
+    {
+      "id": "photo-24",
+      "type": "image",
+      "src": "",
+      "x": 505,
+      "y": 1400,
+      "width": 240,
+      "height": 240,
+      "mask": "circle",
+      "borderColor": "#FFD54A",
+      "borderWidth": 6
+    },
+    {
+      "bold": true,
+      "width": 335,
+      "maxLines": 1,
+      "id": "text-25",
+      "type": "text",
+      "text": "{{speakerTwo}}",
+      "x": 457.5,
+      "y": 1662,
+      "fontFamily": "Poppins",
+      "fontSize": 40,
+      "fill": "#FFFFFF"
+    },
+    {
+      "width": 310,
+      "maxLines": 2,
+      "lineHeight": 1.15,
+      "id": "text-26",
+      "type": "text",
+      "text": "{{topicTwo}}",
+      "x": 470,
+      "y": 1722,
+      "fontFamily": "Poppins",
+      "fontSize": 34,
+      "fill": "#FFD54A"
+    },
+    {
+      "id": "photo-27",
+      "type": "image",
+      "src": "",
+      "x": 855,
+      "y": 1400,
+      "width": 240,
+      "height": 240,
+      "mask": "circle",
+      "borderColor": "#FFD54A",
+      "borderWidth": 6
+    },
+    {
+      "bold": true,
+      "width": 335,
+      "maxLines": 1,
+      "id": "text-28",
+      "type": "text",
+      "text": "{{speakerThree}}",
+      "x": 807.5,
+      "y": 1662,
+      "fontFamily": "Poppins",
+      "fontSize": 40,
+      "fill": "#FFFFFF"
+    },
+    {
+      "width": 310,
+      "maxLines": 2,
+      "lineHeight": 1.15,
+      "id": "text-29",
+      "type": "text",
+      "text": "{{topicThree}}",
+      "x": 820,
+      "y": 1722,
+      "fontFamily": "Poppins",
+      "fontSize": 34,
+      "fill": "#FFD54A"
+    },
+    {
+      "id": "photo-30",
+      "type": "image",
+      "src": "",
+      "x": 1205,
+      "y": 1400,
+      "width": 240,
+      "height": 240,
+      "mask": "circle",
+      "borderColor": "#FFD54A",
+      "borderWidth": 6
+    },
+    {
+      "bold": true,
+      "width": 335,
+      "maxLines": 1,
+      "id": "text-31",
+      "type": "text",
+      "text": "{{speakerFour}}",
+      "x": 1157.5,
+      "y": 1662,
+      "fontFamily": "Poppins",
+      "fontSize": 40,
+      "fill": "#FFFFFF"
+    },
+    {
+      "width": 310,
+      "maxLines": 2,
+      "lineHeight": 1.15,
+      "id": "text-32",
+      "type": "text",
+      "text": "{{topicFour}}",
+      "x": 1170,
+      "y": 1722,
+      "fontFamily": "Poppins",
+      "fontSize": 34,
+      "fill": "#FFD54A"
+    },
+    {
+      "id": "shape-33",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 100,
+      "y": 1850,
+      "width": 1400,
+      "height": 96,
+      "fill": "#FFFFFF",
+      "radius": 14
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1340,
+      "id": "text-34",
+      "type": "text",
+      "text": "Meeting ID: {{meetingId}}   Passcode: {{passcode}}",
+      "x": 130,
+      "y": 1872,
+      "fontFamily": "Poppins",
+      "fontSize": 42,
+      "fill": "#292B2F"
+    }
+  ]
+}

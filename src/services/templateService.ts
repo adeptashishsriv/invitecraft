@@ -27,6 +27,7 @@ export type SortOrder = 'recommended' | 'newest' | 'name';
 export interface TemplateQuery {
   search?: string;
   category?: string;
+  subcategory?: string;
   tier?: Tier | 'all';
   orientation?: Orientation | 'all';
   photo?: boolean;
@@ -48,6 +49,7 @@ export function queryTemplates(q: TemplateQuery): TemplateSummary[] {
     (t) =>
       words.every((w) => haystacks.get(t.id)?.includes(w)) &&
       (!q.category || q.category === 'all' || inCategory(t, q.category)) &&
+      (!q.subcategory || q.subcategory === 'all' || t.subcategory === q.subcategory) &&
       (!q.tier || q.tier === 'all' || t.type === q.tier) &&
       (!q.orientation || q.orientation === 'all' || t.orientation === q.orientation) &&
       (!q.photo || t.hasPhoto),

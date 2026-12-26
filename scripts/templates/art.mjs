@@ -639,6 +639,67 @@ art('blobs', 'Soft shapes', 'Backdrops', 1500, 2100, { main: '#F8D9D6', dark: '#
   g.fill(curve([[-80, -80], [560, -80], [640, 160], [420, 360], [180, 340], [60, 560], [-80, 600]], true), 'main'); g.fill(curve([[1580, 1300], [1330, 1360], [1280, 1580], [1060, 1700], [900, 1960], [940, 2180], [1580, 2180]], true), 'dark', 0.75); g.fill(curve([[1580, -60], [1200, -60], [1180, 120], [1320, 260], [1580, 300]], true), 'accent'); g.fill(curve([[-80, 1720], [160, 1760], [300, 1940], [280, 2180], [-80, 2180]], true), 'accent');
 });
 
+/* Business ------------------------------------------------------------------ */
+const BIZ = { main: '#14264B', accent: '#C9973F', light: '#FFFFFF' };
+const icon = (id, name, draw, w = 200, h = 200) => art(id, name, 'Business', w, h, BIZ, draw);
+icon('biz-calendar', 'Calendar', (g) => {
+  g.fill(rect(16, 30, 168, 156, 20), 'main').fill(rect(28, 78, 144, 96, 8), 'light');
+  for (const x of [58, 142]) g.fill(rect(x - 8, 12, 16, 40, 8), 'accent');
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) g.fill(rect(42 + c * 31, 90 + r * 27, 20, 16, 3), r === 1 && c === 2 ? 'main' : 'accent');
+});
+icon('biz-clock', 'Clock', (g) => { g.fill(circle(100, 100, 88), 'main').fill(circle(100, 100, 70), 'light'); g.stroke(line(100, 52, 100, 102) + line(100, 102, 134, 122), 'accent', 13).fill(circle(100, 102, 9), 'main'); });
+icon('biz-pin', 'Map pin', (g) => { g.fill(M(100, 194) + C(70, 144, 32, 116, 32, 76) + C(32, 34, 64, 8, 100, 8) + C(136, 8, 168, 34, 168, 76) + C(168, 116, 130, 144, 100, 194) + 'Z', 'main').fill(circle(100, 76, 30), 'light').fill(circle(100, 76, 15), 'accent'); });
+icon('biz-video', 'Video call', (g) => { g.fill(circle(100, 100, 92), 'main').fill(rect(42, 68, 80, 64, 14), 'light').fill(poly(130, 92, 160, 72, 160, 128, 130, 108), 'accent'); });
+icon('biz-shield', 'Shield', (g) => { g.fill(M(100, 10) + C(128, 30, 154, 38, 176, 38) + C(178, 112, 156, 162, 100, 192) + C(44, 162, 22, 112, 24, 38) + C(46, 38, 72, 30, 100, 10) + 'Z', 'main').stroke(line(62, 102, 90, 130, 140, 74), 'accent', 17); });
+icon('biz-report', 'Report', (g) => { g.fill(rect(34, 12, 116, 168, 12), 'main').fill(rect(46, 24, 92, 144, 6), 'light'); for (const [y, w] of [[46, 66], [68, 50], [90, 66]]) g.fill(rect(58, y, w, 9, 4), 'main'); g.fill(rect(98, 104, 78, 86, 10), 'accent').fill(rect(108, 114, 58, 18, 3), 'light'); for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) g.fill(rect(108 + c * 22, 142 + r * 20, 14, 12, 2), 'light'); });
+icon('biz-people', 'People', (g) => { for (const [x, y, s, c] of [[52, 78, 0.8, 'accent'], [148, 78, 0.8, 'accent'], [100, 70, 1.1, 'main']]) g.with(at(x, y, 0, s), () => g.fill(circle(0, -22, 26), c).fill(M(-46, 72) + C(-46, 24, -28, 12, 0, 12) + C(28, 12, 46, 24, 46, 72) + 'Z', c)); });
+icon('biz-chip', 'Computer chip', (g) => { for (const p of [58, 86, 114, 142]) g.fill(rect(p - 5, 14, 10, 172), 'accent').fill(rect(14, p - 5, 172, 10), 'accent'); g.fill(rect(36, 36, 128, 128, 16), 'main').fill(rect(66, 66, 68, 68, 8), 'light').fill(rect(82, 82, 36, 36, 4), 'accent'); });
+icon('biz-growth', 'Growth chart', (g) => { [70, 110, 160, 215].forEach((h, i) => g.fill(rect(30 + i * 92, 350 - h, 66, h, 6), 'main')); g.stroke(M(20, 240) + C(150, 220, 270, 150, 340, 62), 'accent', 18).fill(poly(378, 18, 366, 112, 296, 54), 'accent'); }, 400, 360);
+art('medical-cross', 'Medical cross', 'Business', 200, 200, { main: '#0F8B8D', light: '#FFFFFF' }, (g) => { g.fill(circle(100, 100, 94), 'main').fill(rect(82, 44, 36, 112, 6), 'light').fill(rect(44, 82, 112, 36, 6), 'light'); });
+art('heartbeat', 'Heartbeat', 'Business', 1500, 300, { main: '#0F8B8D' }, (g) => g.stroke(line(0, 170, 420, 170, 465, 130, 510, 170, 590, 170, 625, 210, 690, 20, 760, 285, 810, 170, 890, 170, 945, 110, 1000, 170, 1500, 170), 'main', 10));
+art('stethoscope', 'Stethoscope', 'Business', 600, 760, { main: '#134E5E', dark: '#0B3541', accent: '#C4D4DA', light: '#FFFFFF' }, (g) => {
+  g.stroke(M(110, 60) + C(40, 210, 80, 400, 210, 410) + C(340, 400, 380, 210, 310, 60), 'main', 26); g.stroke(M(210, 410) + C(210, 640, 260, 710, 370, 700) + C(490, 690, 470, 540, 470, 450), 'main', 26);
+  for (const [x, d] of [[118, 24], [302, -24]]) { g.stroke(line(x, 66, x + d * 1.7, 34), 'accent', 18); g.fill(circle(x + d * 2, 28, 19), 'dark'); }
+  g.fill(circle(210, 412, 25), 'accent').fill(circle(470, 390, 78), 'dark').fill(circle(470, 390, 58), 'accent').fill(circle(470, 390, 38), 'light');
+});
+art('gear', 'Gear', 'Business', 400, 400, { main: '#F2B632', light: '#FFFFFF' }, (g) => g.with(at(200, 200), () => {
+  const pts = []; for (let i = 0; i < 12; i++) for (const [a, r] of [[-9, 150], [-6, 192], [6, 192], [9, 150]]) { const t = ((i * 30 + a) * Math.PI) / 180; pts.push(Math.sin(t) * r, -Math.cos(t) * r); }
+  g.fill(poly(...pts), 'main').fill(circle(0, 0, 84), 'light').fill(circle(0, 0, 50), 'main');
+}));
+art('hard-hat', 'Hard hat', 'Business', 640, 420, { main: '#F9B61A', dark: '#D88F0B', accent: '#FFD769' }, (g) => {
+  g.fill(M(90, 320) + C(80, 150, 190, 56, 320, 56) + C(450, 56, 560, 150, 550, 320) + 'Z', 'main'); g.fill(M(140, 290) + C(140, 190, 180, 130, 236, 100) + L(236, 290) + 'Z', 'accent', 0.7);
+  g.fill(rect(268, 26, 104, 250, 30), 'dark').fill(rect(286, 26, 68, 250, 24), 'main'); g.fill(M(20, 340) + C(20, 306, 60, 300, 90, 300) + L(550, 300) + C(580, 300, 620, 306, 620, 340) + C(620, 380, 480, 384, 320, 384) + C(160, 384, 20, 380, 20, 340) + 'Z', 'dark'); g.fill(rect(60, 304, 520, 26, 13), 'accent');
+});
+art('wind-turbine', 'Wind turbine', 'Business', 600, 1000, { main: '#FFFFFF', dark: '#BFD3DA' }, (g) => {
+  g.fill(poly(288, 300, 312, 300, 326, 1000, 274, 1000), 'main').fill(poly(300, 300, 312, 300, 326, 1000, 300, 1000), 'dark', 0.7);
+  g.with(at(300, 300, 14), () => g.ring(3, () => { g.fill(M(-9, 0) + C(-34, -60, -22, -170, 0, -285) + C(12, -170, 14, -60, 9, 0) + 'Z', 'main'); g.fill(M(0, 0) + C(4, -90, 4, -190, 0, -285) + C(12, -170, 14, -60, 9, 0) + 'Z', 'dark', 0.7); }));
+  g.fill(circle(300, 300, 24), 'dark').fill(circle(300, 300, 13), 'main');
+});
+art('solar-panel', 'Solar panel', 'Business', 700, 460, { main: '#1D4E89', dark: '#12305A', accent: '#8EC5F0' }, (g) => {
+  g.fill(rect(334, 340, 32, 100), 'dark').fill(rect(240, 428, 220, 22, 10), 'dark'); g.fill(poly(120, 40, 580, 40, 690, 350, 10, 350), 'dark').fill(poly(132, 54, 568, 54, 668, 336, 32, 336), 'main');
+  for (let i = 1; i < 5; i++) g.stroke(line(132 + 87.2 * i, 54, 32 + 127.2 * i, 336), 'accent', 5); for (const [y, a] of [[134, 104], [226, 71]]) g.stroke(line(a, y, 700 - a, y), 'accent', 5);
+});
+art('bolt', 'Power bolt', 'Business', 260, 400, { main: '#FFC933' }, (g) => g.fill(poly(160, 6, 20, 226, 118, 226, 88, 394, 240, 158, 138, 158), 'main'));
+art('trend-line', 'Trend arrow', 'Business', 900, 600, { main: '#F7C948' }, (g) => g.stroke(line(20, 540, 250, 330, 420, 450, 750, 130), 'main', 44).fill(poly(860, 20, 826, 236, 650, 56), 'main'));
+art('slant-bars', 'Slanted bars', 'Business', 900, 330, { main: '#0F8B8D', dark: '#0B4F5C', accent: '#7FD1C7' }, (g) => {
+  g.fill(poly(0, 0, 210, 0, 146, 110, 0, 110), 'dark').fill(poly(236, 0, 900, 0, 884, 28, 220, 28), 'accent').fill(poly(206, 52, 640, 52, 606, 110, 172, 110), 'main').fill(poly(0, 136, 440, 136, 328, 330, 0, 330), 'main').fill(poly(470, 136, 850, 136, 738, 330, 358, 330), 'dark');
+});
+art('swoosh-corner', 'Ribbon corner', 'Business', 900, 700, { main: '#14264B', dark: '#0C1833', accent: '#D4A24A' }, (g) => {
+  g.fill(M(900, 0) + L(560, 0) + C(560, 250, 330, 430, 40, 560) + C(420, 500, 740, 480, 900, 240) + 'Z', 'accent'); g.fill(M(900, 0) + L(600, 0) + C(610, 250, 420, 400, 170, 500) + C(520, 430, 760, 380, 900, 180) + 'Z', 'main'); g.fill(M(900, 0) + L(700, 0) + C(720, 170, 640, 290, 480, 390) + C(700, 320, 820, 240, 900, 110) + 'Z', 'dark');
+});
+art('dot-grid', 'Dot grid', 'Business', 400, 260, { main: '#14264B' }, (g) => { for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) g.fill(circle(25 + c * 70, 25 + r * 70, 12), 'main'); });
+art('open-book', 'Open book', 'Business', 640, 260, { main: '#D9B36C' }, (g) => { for (let i = 0; i < 9; i++) { const y = 30 + i * 14; g.stroke(M(10, y) + C(120, y - 20, 230, y + 10, 320, y + 74) + C(410, y + 10, 520, y - 20, 630, y), 'main', 5); } });
+art('home-growth', 'Home and savings', 'Business', 900, 620, { main: '#14264B', accent: '#C9973F', light: '#FFFFFF' }, (g) => {
+  g.fill(rect(60, 510, 420, 90), 'main').fill(rect(150, 420, 330, 80), 'main').fill(rect(260, 340, 220, 70), 'main').fill(rect(350, 268, 130, 62), 'accent');
+  g.fill(poly(120, 330, 210, 330, 196, 410, 134, 410), 'accent').stroke(line(165, 330, 165, 230), 'main', 7); for (const [d, y] of [[0, 260], [-48, 300], [48, 300]]) g.with(at(165, y, d), () => g.fill(leaf(110, 52), 'main'));
+  g.fill(rect(760, 210, 44, 110), 'main').fill(rect(540, 370, 290, 230), 'light').stroke(rect(540, 370, 290, 230), 'main', 9); g.fill(poly(490, 392, 685, 200, 880, 392, 850, 422, 685, 262, 520, 422), 'main');
+  g.with(at(685, 492, 0, 1.7), () => g.fill(M(0, 34) + C(-34, 10, -40, -8, -40, -18) + C(-40, -36, -12, -40, 0, -18) + C(12, -40, 40, -36, 40, -18) + C(40, -8, 34, 10, 0, 34) + 'Z', 'accent'));
+  g.stroke(line(20, 604, 890, 604), 'main', 8).stroke(M(300, 190) + C(380, 160, 420, 130, 460, 90) + L(510, 126) + C(580, 100, 640, 60, 690, 14), 'main', 7).stroke(line(640, 14, 692, 12, 684, 62), 'main', 7);
+});
+art('circuit', 'Circuit lines', 'Business', 900, 900, { main: '#5EEAD4', accent: '#A78BFA' }, (g) => {
+  const r = seeded(17); for (let i = 0; i < 12; i++) { const y = 40 + i * 74; const x = 180 + r() * 330; const d = (i % 2 ? 1 : -1) * (50 + r() * 60); const end = Math.min(870, x + Math.abs(d) + 90 + r() * 260); const c = i % 3 ? 'main' : 'accent'; g.stroke(line(0, y, x, y, x + Math.abs(d), y + d, end, y + d), c, 6).stroke(circle(end + 14, y + d, 14), c, 6); }
+});
+
 /* Background patterns --------------------------------------------------------- */
 const pat = (id, name, width, height, draw) => { const g = new Pen(); draw(g); return { id, name, width, height, layers: g.layers }; };
 export const patterns = [

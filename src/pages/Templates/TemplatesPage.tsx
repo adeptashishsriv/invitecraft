@@ -32,13 +32,14 @@ export function TemplatesPage() {
   const query: TemplateQuery = {
     search: get('q', ''),
     category: categoryId ?? 'all',
+    subcategory: category?.subcategories?.find((s) => s.id === params.get('industry'))?.id ?? 'all',
     tier: get('type', 'all') as TemplateQuery['tier'],
     orientation: get('shape', 'all') as TemplateQuery['orientation'],
     photo: params.has('photo'),
     sort: get('sort', 'recommended') as SortOrder,
   };
   const results = queryTemplates(query);
-  const filtered = Boolean(query.search) || query.tier !== 'all' || query.orientation !== 'all' || query.photo;
+  const filtered = Boolean(query.search) || query.subcategory !== 'all' || query.tier !== 'all' || query.orientation !== 'all' || query.photo;
 
   return (
     <>
@@ -55,6 +56,11 @@ export function TemplatesPage() {
           <Select aria-label="Shape" value={query.orientation ?? 'all'} onValueChange={(v) => set('shape', v, 'all')} options={SHAPES} />
           <Select aria-label="Sort by" value={query.sort ?? 'recommended'} onValueChange={(v) => set('sort', v, 'recommended')} options={SORTS} />
         </div>
+        {category?.subcategories && (
+          <div role="group" aria-label="Industry" className="mt-4 flex flex-wrap gap-2">
+            {[{ id: 'all', name: 'All industries' }, ...category.subcategories].map((s) => <Chip key={s.id} active={query.subcategory === s.id} onClick={() => set('industry', s.id, 'all')}>{s.name}</Chip>)}
+          </div>
+        )}
         <div className="mt-4 mb-9 flex flex-wrap items-center gap-2">
           {TIERS.map((t) => <Chip key={t.value} active={query.tier === t.value} onClick={() => set('type', t.value, 'all')}>{t.label}</Chip>)}
           <span className="mx-1 h-6 w-px bg-line" aria-hidden />

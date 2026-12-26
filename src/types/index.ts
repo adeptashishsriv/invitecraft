@@ -174,6 +174,8 @@ export interface Category {
   description: string;
   icon: string;
   color: string;
+  /** Shown as filters on the category page. A template joins one through its `subcategory`. */
+  subcategories?: { id: string; name: string }[];
 }
 
 export interface SavedDesign {

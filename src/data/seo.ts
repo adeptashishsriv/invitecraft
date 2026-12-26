@@ -12,8 +12,11 @@ export const robots = (seo: PageSeo) => (seo.index ? 'index, follow, max-image-p
 const COVER: PageImage = { path: 'images/og-cover.jpg', width: 1200, height: 630, alt: 'Two invitation cards made with Toran Cards' };
 
 export const categoryHeading = (c: Category) => categoryGuides[c.id].heading ?? `${c.name} invitations`;
-/** "Haldi invitation template", or "Christmas card template" for a greeting card. */
-export const templateLabel = (t: TemplateSummary) => `${categoryGuides[t.category].noun} ${t.tags.includes('greeting card') ? 'card' : 'invitation'} template`;
+/** "Haldi invitation template", "Christmas card template" for a greeting card, or "Medical flyer template". */
+export const templateLabel = (t: TemplateSummary) => {
+  if (t.tags.includes('flyer')) return `${getCategory(t.category)?.subcategories?.find((s) => s.id === t.subcategory)?.name ?? categoryGuides[t.category].noun} flyer template`;
+  return `${categoryGuides[t.category].noun} ${t.tags.includes('greeting card') ? 'card' : 'invitation'} template`;
+};
 
 /** Previews are drawn with a long side of 1050 pixels. */
 const cardImage = (t: TemplateSummary): PageImage => {

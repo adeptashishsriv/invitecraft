@@ -1132,5 +1132,304 @@
       "dark": "#E7B9A7",
       "accent": "#D7E0D2"
     }
+  },
+  {
+    "id": "biz-calendar",
+    "name": "Calendar",
+    "group": "Business",
+    "tier": "free",
+    "width": 200,
+    "height": 200,
+    "colors": {
+      "main": "#14264B",
+      "accent": "#C9973F",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "biz-clock",
+    "name": "Clock",
+    "group": "Business",
+    "tier": "free",
+    "width": 200,
+    "height": 200,
+    "colors": {
+      "main": "#14264B",
+      "accent": "#C9973F",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "biz-pin",
+    "name": "Map pin",
+    "group": "Business",
+    "tier": "free",
+    "width": 200,
+    "height": 200,
+    "colors": {
+      "main": "#14264B",
+      "accent": "#C9973F",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "biz-video",
+    "name": "Video call",
+    "group": "Business",
+    "tier": "free",
+    "width": 200,
+    "height": 200,
+    "colors": {
+      "main": "#14264B",
+      "accent": "#C9973F",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "biz-shield",
+    "name": "Shield",
+    "group": "Business",
+    "tier": "free",
+    "width": 200,
+    "height": 200,
+    "colors": {
+      "main": "#14264B",
+      "accent": "#C9973F",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "biz-report",
+    "name": "Report",
+    "group": "Business",
+    "tier": "free",
+    "width": 200,
+    "height": 200,
+    "colors": {
+      "main": "#14264B",
+      "accent": "#C9973F",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "biz-people",
+    "name": "People",
+    "group": "Business",
+    "tier": "free",
+    "width": 200,
+    "height": 200,
+    "colors": {
+      "main": "#14264B",
+      "accent": "#C9973F",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "biz-chip",
+    "name": "Computer chip",
+    "group": "Business",
+    "tier": "free",
+    "width": 200,
+    "height": 200,
+    "colors": {
+      "main": "#14264B",
+      "accent": "#C9973F",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "biz-growth",
+    "name": "Growth chart",
+    "group": "Business",
+    "tier": "free",
+    "width": 400,
+    "height": 360,
+    "colors": {
+      "main": "#14264B",
+      "accent": "#C9973F",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "medical-cross",
+    "name": "Medical cross",
+    "group": "Business",
+    "tier": "free",
+    "width": 200,
+    "height": 200,
+    "colors": {
+      "main": "#0F8B8D",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "heartbeat",
+    "name": "Heartbeat",
+    "group": "Business",
+    "tier": "free",
+    "width": 1500,
+    "height": 300,
+    "colors": {
+      "main": "#0F8B8D"
+    }
+  },
+  {
+    "id": "stethoscope",
+    "name": "Stethoscope",
+    "group": "Business",
+    "tier": "free",
+    "width": 600,
+    "height": 760,
+    "colors": {
+      "main": "#134E5E",
+      "dark": "#0B3541",
+      "accent": "#C4D4DA",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "gear",
+    "name": "Gear",
+    "group": "Business",
+    "tier": "free",
+    "width": 400,
+    "height": 400,
+    "colors": {
+      "main": "#F2B632",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "hard-hat",
+    "name": "Hard hat",
+    "group": "Business",
+    "tier": "free",
+    "width": 640,
+    "height": 420,
+    "colors": {
+      "main": "#F9B61A",
+      "dark": "#D88F0B",
+      "accent": "#FFD769"
+    }
+  },
+  {
+    "id": "wind-turbine",
+    "name": "Wind turbine",
+    "group": "Business",
+    "tier": "free",
+    "width": 600,
+    "height": 1000,
+    "colors": {
+      "main": "#FFFFFF",
+      "dark": "#BFD3DA"
+    }
+  },
+  {
+    "id": "solar-panel",
+    "name": "Solar panel",
+    "group": "Business",
+    "tier": "free",
+    "width": 700,
+    "height": 460,
+    "colors": {
+      "main": "#1D4E89",
+      "dark": "#12305A",
+      "accent": "#8EC5F0"
+    }
+  },
+  {
+    "id": "bolt",
+    "name": "Power bolt",
+    "group": "Business",
+    "tier": "free",
+    "width": 260,
+    "height": 400,
+    "colors": {
+      "main": "#FFC933"
+    }
+  },
+  {
+    "id": "trend-line",
+    "name": "Trend arrow",
+    "group": "Business",
+    "tier": "free",
+    "width": 900,
+    "height": 600,
+    "colors": {
+      "main": "#F7C948"
+    }
+  },
+  {
+    "id": "slant-bars",
+    "name": "Slanted bars",
+    "group": "Business",
+    "tier": "free",
+    "width": 900,
+    "height": 330,
+    "colors": {
+      "main": "#0F8B8D",
+      "dark": "#0B4F5C",
+      "accent": "#7FD1C7"
+    }
+  },
+  {
+    "id": "swoosh-corner",
+    "name": "Ribbon corner",
+    "group": "Business",
+    "tier": "free",
+    "width": 900,
+    "height": 700,
+    "colors": {
+      "main": "#14264B",
+      "dark": "#0C1833",
+      "accent": "#D4A24A"
+    }
+  },
+  {
+    "id": "dot-grid",
+    "name": "Dot grid",
+    "group": "Business",
+    "tier": "free",
+    "width": 400,
+    "height": 260,
+    "colors": {
+      "main": "#14264B"
+    }
+  },
+  {
+    "id": "open-book",
+    "name": "Open book",
+    "group": "Business",
+    "tier": "free",
+    "width": 640,
+    "height": 260,
+    "colors": {
+      "main": "#D9B36C"
+    }
+  },
+  {
+    "id": "home-growth",
+    "name": "Home and savings",
+    "group": "Business",
+    "tier": "free",
+    "width": 900,
+    "height": 620,
+    "colors": {
+      "main": "#14264B",
+      "accent": "#C9973F",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "circuit",
+    "name": "Circuit lines",
+    "group": "Business",
+    "tier": "free",
+    "width": 900,
+    "height": 900,
+    "colors": {
+      "main": "#5EEAD4",
+      "accent": "#A78BFA"
+    }
   }
 ]

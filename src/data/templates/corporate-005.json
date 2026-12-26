@@ -1,0 +1,714 @@
+{
+  "id": "corporate-005",
+  "name": "Strong Start Workshop",
+  "category": "corporate",
+  "alsoIn": [],
+  "subcategory": "finance",
+  "type": "premium",
+  "width": 1600,
+  "height": 2000,
+  "orientation": "portrait",
+  "description": "A cream, navy and gold workshop flyer with three takeaways and space for a QR code.",
+  "tags": [
+    "flyer",
+    "workshop",
+    "finance",
+    "savings",
+    "home",
+    "navy",
+    "gold",
+    "cream",
+    "qr code"
+  ],
+  "featured": true,
+  "rank": 39,
+  "added": "2026-12-25",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Smart Start"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "company",
+      "label": "Company name",
+      "type": "text",
+      "value": "Money skills workshop"
+    },
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "Your plan. Your pace."
+    },
+    {
+      "key": "topicOne",
+      "label": "Topic 1",
+      "type": "text",
+      "value": "Budget with ease"
+    },
+    {
+      "key": "detailOne",
+      "label": "Detail 1",
+      "type": "text",
+      "value": "Three habits that last"
+    },
+    {
+      "key": "topicTwo",
+      "label": "Topic 2",
+      "type": "text",
+      "value": "Tax made simple"
+    },
+    {
+      "key": "detailTwo",
+      "label": "Detail 2",
+      "type": "text",
+      "value": "Keep good records all year"
+    },
+    {
+      "key": "topicThree",
+      "label": "Topic 3",
+      "type": "text",
+      "value": "Protect your income"
+    },
+    {
+      "key": "detailThree",
+      "label": "Detail 3",
+      "type": "text",
+      "value": "Cover for you and your family"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-01-24"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Riverside Library"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "10 Example Drive, Surrey"
+    },
+    {
+      "key": "timeOne",
+      "label": "Session time 1",
+      "type": "text",
+      "value": "3:00 – 3:30 PM"
+    },
+    {
+      "key": "sessionOne",
+      "label": "Session 1",
+      "type": "text",
+      "value": "Refreshments"
+    },
+    {
+      "key": "timeTwo",
+      "label": "Session time 2",
+      "type": "text",
+      "value": "3:30 – 4:30 PM"
+    },
+    {
+      "key": "sessionTwo",
+      "label": "Session 2",
+      "type": "text",
+      "value": "Workshop"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Free, but please register"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "workshop@example.com"
+    }
+  ],
+  "background": {
+    "fill": "#FCF9F2"
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 1010,
+      "y": 210,
+      "width": 640,
+      "height": 640,
+      "fill": "#F4ECDD",
+      "radius": 260
+    },
+    {
+      "id": "shape-2",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1330,
+      "y": -190,
+      "width": 520,
+      "height": 520,
+      "fill": "#D0A250"
+    },
+    {
+      "id": "dot-grid-3",
+      "type": "decoration",
+      "asset": "dot-grid",
+      "x": 1020,
+      "y": 55,
+      "width": 200,
+      "height": 130
+    },
+    {
+      "id": "shape-4",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1290,
+      "y": 1590,
+      "width": 560,
+      "height": 560,
+      "fill": "#D0A250"
+    },
+    {
+      "id": "home-growth-5",
+      "type": "decoration",
+      "asset": "home-growth",
+      "x": 915,
+      "y": 400,
+      "width": 640,
+      "height": 441
+    },
+    {
+      "id": "biz-growth-6",
+      "type": "decoration",
+      "asset": "biz-growth",
+      "x": 110,
+      "y": 74,
+      "width": 170,
+      "height": 153
+    },
+    {
+      "x": 104,
+      "width": 880,
+      "align": "left",
+      "bold": true,
+      "uppercase": true,
+      "maxLines": 1,
+      "lineHeight": 1,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 262,
+      "fontFamily": "Poppins",
+      "fontSize": 150,
+      "fill": "#14264B"
+    },
+    {
+      "x": 104,
+      "width": 880,
+      "align": "left",
+      "maxLines": 1,
+      "lineHeight": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{year}}",
+      "y": 386,
+      "fontFamily": "Playfair Display",
+      "fontSize": 220,
+      "fill": "#B98632"
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 200,
+      "x": 110,
+      "width": 800,
+      "align": "left",
+      "maxLines": 1,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{company}}",
+      "y": 660,
+      "fontFamily": "Jost",
+      "fontSize": 42,
+      "fill": "#14264B"
+    },
+    {
+      "x": 110,
+      "width": 800,
+      "align": "left",
+      "italic": true,
+      "maxLines": 1,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{tagline}}",
+      "y": 726,
+      "fontFamily": "Playfair Display",
+      "fontSize": 70,
+      "fill": "#14264B"
+    },
+    {
+      "id": "shape-11",
+      "type": "shape",
+      "shape": "line",
+      "x": 100,
+      "y": 860,
+      "width": 1400,
+      "height": 20,
+      "fill": "#D9BD85",
+      "stroke": "#D9BD85",
+      "strokeWidth": 3
+    },
+    {
+      "id": "shape-12",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 100,
+      "y": 915,
+      "width": 300,
+      "height": 76,
+      "fill": "#C4933F",
+      "radius": 14
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 200,
+      "x": 100,
+      "width": 300,
+      "bold": true,
+      "id": "text-13",
+      "type": "text",
+      "text": "Learn",
+      "y": 929,
+      "fontFamily": "Poppins",
+      "fontSize": 38,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-14",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 1030,
+      "width": 156,
+      "height": 156,
+      "fill": "#F4ECDD",
+      "stroke": "#C4933F",
+      "strokeWidth": 3
+    },
+    {
+      "id": "biz-report-15",
+      "type": "decoration",
+      "asset": "biz-report",
+      "x": 134,
+      "y": 1064,
+      "width": 88,
+      "height": 88
+    },
+    {
+      "x": 290,
+      "width": 520,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-16",
+      "type": "text",
+      "text": "{{topicOne}}",
+      "y": 1052,
+      "fontFamily": "Poppins",
+      "fontSize": 48,
+      "fill": "#14264B"
+    },
+    {
+      "x": 290,
+      "width": 520,
+      "align": "left",
+      "maxLines": 1,
+      "id": "text-17",
+      "type": "text",
+      "text": "{{detailOne}}",
+      "y": 1118,
+      "fontFamily": "Poppins",
+      "fontSize": 36,
+      "fill": "#4A5672"
+    },
+    {
+      "id": "shape-18",
+      "type": "shape",
+      "shape": "line",
+      "x": 100,
+      "y": 1193,
+      "width": 700,
+      "height": 20,
+      "fill": "#E5D6B6",
+      "stroke": "#E5D6B6",
+      "strokeWidth": 3
+    },
+    {
+      "id": "shape-19",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 1220,
+      "width": 156,
+      "height": 156,
+      "fill": "#F4ECDD",
+      "stroke": "#C4933F",
+      "strokeWidth": 3
+    },
+    {
+      "id": "biz-growth-20",
+      "type": "decoration",
+      "asset": "biz-growth",
+      "x": 134,
+      "y": 1259,
+      "width": 88,
+      "height": 79
+    },
+    {
+      "x": 290,
+      "width": 520,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-21",
+      "type": "text",
+      "text": "{{topicTwo}}",
+      "y": 1242,
+      "fontFamily": "Poppins",
+      "fontSize": 48,
+      "fill": "#14264B"
+    },
+    {
+      "x": 290,
+      "width": 520,
+      "align": "left",
+      "maxLines": 1,
+      "id": "text-22",
+      "type": "text",
+      "text": "{{detailTwo}}",
+      "y": 1308,
+      "fontFamily": "Poppins",
+      "fontSize": 36,
+      "fill": "#4A5672"
+    },
+    {
+      "id": "shape-23",
+      "type": "shape",
+      "shape": "line",
+      "x": 100,
+      "y": 1383,
+      "width": 700,
+      "height": 20,
+      "fill": "#E5D6B6",
+      "stroke": "#E5D6B6",
+      "strokeWidth": 3
+    },
+    {
+      "id": "shape-24",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 1410,
+      "width": 156,
+      "height": 156,
+      "fill": "#F4ECDD",
+      "stroke": "#C4933F",
+      "strokeWidth": 3
+    },
+    {
+      "id": "biz-shield-25",
+      "type": "decoration",
+      "asset": "biz-shield",
+      "x": 134,
+      "y": 1444,
+      "width": 88,
+      "height": 88
+    },
+    {
+      "x": 290,
+      "width": 520,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-26",
+      "type": "text",
+      "text": "{{topicThree}}",
+      "y": 1432,
+      "fontFamily": "Poppins",
+      "fontSize": 48,
+      "fill": "#14264B"
+    },
+    {
+      "x": 290,
+      "width": 520,
+      "align": "left",
+      "maxLines": 1,
+      "id": "text-27",
+      "type": "text",
+      "text": "{{detailThree}}",
+      "y": 1498,
+      "fontFamily": "Poppins",
+      "fontSize": 36,
+      "fill": "#4A5672"
+    },
+    {
+      "id": "shape-28",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 870,
+      "y": 915,
+      "width": 630,
+      "height": 660,
+      "fill": "#FFFFFF",
+      "radius": 36,
+      "stroke": "#D9BD85",
+      "strokeWidth": 3
+    },
+    {
+      "id": "biz-calendar-29",
+      "type": "decoration",
+      "asset": "biz-calendar",
+      "x": 907,
+      "y": 962,
+      "width": 96,
+      "height": 96
+    },
+    {
+      "x": 1035,
+      "width": 440,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.2,
+      "maxLines": 2,
+      "id": "text-30",
+      "type": "text",
+      "text": "{{eventDate:weekday}},\n{{eventDate:long}}",
+      "y": 950,
+      "fontFamily": "Poppins",
+      "fontSize": 44,
+      "fill": "#14264B"
+    },
+    {
+      "id": "shape-31",
+      "type": "shape",
+      "shape": "line",
+      "x": 910,
+      "y": 1080,
+      "width": 550,
+      "height": 20,
+      "fill": "#E5D6B6",
+      "stroke": "#E5D6B6",
+      "strokeWidth": 3
+    },
+    {
+      "id": "biz-pin-32",
+      "type": "decoration",
+      "asset": "biz-pin",
+      "x": 905,
+      "y": 1140,
+      "width": 100,
+      "height": 100
+    },
+    {
+      "x": 1035,
+      "width": 440,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-33",
+      "type": "text",
+      "text": "{{venue}}",
+      "y": 1118,
+      "fontFamily": "Poppins",
+      "fontSize": 44,
+      "fill": "#14264B"
+    },
+    {
+      "x": 1035,
+      "width": 440,
+      "align": "left",
+      "maxLines": 2,
+      "id": "text-34",
+      "type": "text",
+      "text": "{{address}}",
+      "y": 1182,
+      "fontFamily": "Poppins",
+      "fontSize": 34,
+      "fill": "#4A5672"
+    },
+    {
+      "id": "shape-35",
+      "type": "shape",
+      "shape": "line",
+      "x": 910,
+      "y": 1280,
+      "width": 550,
+      "height": 20,
+      "fill": "#E5D6B6",
+      "stroke": "#E5D6B6",
+      "strokeWidth": 3
+    },
+    {
+      "id": "biz-clock-36",
+      "type": "decoration",
+      "asset": "biz-clock",
+      "x": 911,
+      "y": 1324,
+      "width": 88,
+      "height": 88
+    },
+    {
+      "x": 1035,
+      "width": 440,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-37",
+      "type": "text",
+      "text": "{{timeOne}}",
+      "y": 1316,
+      "fontFamily": "Poppins",
+      "fontSize": 42,
+      "fill": "#14264B"
+    },
+    {
+      "x": 1035,
+      "width": 440,
+      "align": "left",
+      "maxLines": 1,
+      "id": "text-38",
+      "type": "text",
+      "text": "{{sessionOne}}",
+      "y": 1374,
+      "fontFamily": "Poppins",
+      "fontSize": 34,
+      "fill": "#4A5672"
+    },
+    {
+      "id": "biz-clock-39",
+      "type": "decoration",
+      "asset": "biz-clock",
+      "x": 911,
+      "y": 1450,
+      "width": 88,
+      "height": 88
+    },
+    {
+      "x": 1035,
+      "width": 440,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-40",
+      "type": "text",
+      "text": "{{timeTwo}}",
+      "y": 1442,
+      "fontFamily": "Poppins",
+      "fontSize": 42,
+      "fill": "#14264B"
+    },
+    {
+      "x": 1035,
+      "width": 440,
+      "align": "left",
+      "maxLines": 1,
+      "id": "text-41",
+      "type": "text",
+      "text": "{{sessionTwo}}",
+      "y": 1500,
+      "fontFamily": "Poppins",
+      "fontSize": 34,
+      "fill": "#4A5672"
+    },
+    {
+      "id": "shape-42",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 60,
+      "y": 1650,
+      "width": 1480,
+      "height": 420,
+      "fill": "#14264B",
+      "radius": 60
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 200,
+      "x": 140,
+      "width": 900,
+      "align": "left",
+      "id": "text-43",
+      "type": "text",
+      "text": "Registration",
+      "y": 1706,
+      "fontFamily": "Poppins",
+      "fontSize": 40,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-44",
+      "type": "shape",
+      "shape": "line",
+      "x": 140,
+      "y": 1776,
+      "width": 130,
+      "height": 20,
+      "fill": "#D0A250",
+      "stroke": "#D0A250",
+      "strokeWidth": 5
+    },
+    {
+      "x": 140,
+      "width": 960,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-45",
+      "type": "text",
+      "text": "{{message}}",
+      "y": 1808,
+      "fontFamily": "Poppins",
+      "fontSize": 50,
+      "fill": "#E3BC72"
+    },
+    {
+      "x": 140,
+      "width": 960,
+      "align": "left",
+      "maxLines": 1,
+      "id": "text-46",
+      "type": "text",
+      "text": "{{rsvp}}",
+      "y": 1884,
+      "fontFamily": "Poppins",
+      "fontSize": 44,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "photo-47",
+      "type": "image",
+      "src": "",
+      "x": 1180,
+      "y": 1690,
+      "width": 270,
+      "height": 270,
+      "mask": "rounded",
+      "borderColor": "#FFFFFF",
+      "borderWidth": 8
+    }
+  ]
+}

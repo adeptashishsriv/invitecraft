@@ -57,6 +57,14 @@ describe('template library', () => {
   });
 });
 
+describe('subcategories', () => {
+  it('has designs for every industry, and no corporate design without one', () => {
+    const industries = categories.find((c) => c.id === 'corporate')!.subcategories!.map((s) => s.id);
+    for (const id of industries) expect(queryTemplates({ category: 'corporate', subcategory: id }).length, id).toBeGreaterThan(1);
+    for (const t of templates.filter((x) => x.category === 'corporate')) expect(industries, t.id).toContain(t.subcategory);
+  });
+});
+
 describe('queryTemplates', () => {
   it('searches names, tags and categories, requiring every word', () => {
     expect(queryTemplates({ search: 'dinosaur' }).map((t) => t.id)).toEqual(['birthday-003']);

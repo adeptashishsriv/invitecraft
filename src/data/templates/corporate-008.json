@@ -1,0 +1,510 @@
+{
+  "id": "corporate-008",
+  "name": "Blueprint Summit",
+  "category": "corporate",
+  "alsoIn": [],
+  "subcategory": "engineering",
+  "type": "premium",
+  "width": 1600,
+  "height": 2000,
+  "orientation": "portrait",
+  "description": "A blueprint-style conference flyer with a keynote and three panel speakers.",
+  "tags": [
+    "flyer",
+    "engineering",
+    "construction",
+    "blueprint",
+    "conference",
+    "speakers",
+    "photo",
+    "blue",
+    "gear"
+  ],
+  "featured": true,
+  "rank": 36,
+  "added": "2026-12-25",
+  "fields": [
+    {
+      "key": "company",
+      "label": "Company name",
+      "type": "text",
+      "value": "Northbridge Engineers"
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Design & Build Summit"
+    },
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "Better structures, smarter sites"
+    },
+    {
+      "key": "speakerOne",
+      "label": "Speaker 1",
+      "type": "text",
+      "value": "Dr Anita Rao"
+    },
+    {
+      "key": "topicOne",
+      "label": "Topic 1",
+      "type": "text",
+      "value": "Keynote: Bridges for 2050"
+    },
+    {
+      "key": "speakerTwo",
+      "label": "Speaker 2",
+      "type": "text",
+      "value": "Marcus Bell"
+    },
+    {
+      "key": "topicTwo",
+      "label": "Topic 2",
+      "type": "text",
+      "value": "Low-carbon concrete"
+    },
+    {
+      "key": "speakerThree",
+      "label": "Speaker 3",
+      "type": "text",
+      "value": "Claire Dubois"
+    },
+    {
+      "key": "topicThree",
+      "label": "Topic 3",
+      "type": "text",
+      "value": "Digital twins on site"
+    },
+    {
+      "key": "speakerFour",
+      "label": "Speaker 4",
+      "type": "text",
+      "value": "Omar Haddad"
+    },
+    {
+      "key": "topicFour",
+      "label": "Topic 4",
+      "type": "text",
+      "value": "Lessons from the field"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-05-13"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "09:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Foundry Hall"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "300 Example Avenue, Edmonton"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "summit@example.com"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 60,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#0F3B7A"
+        },
+        {
+          "offset": 1,
+          "color": "#0A2A5C"
+        }
+      ]
+    },
+    "pattern": {
+      "id": "grid",
+      "color": "#8FC1FF",
+      "scale": 0.8,
+      "opacity": 0.16
+    }
+  },
+  "elements": [
+    {
+      "id": "gear-1",
+      "type": "decoration",
+      "asset": "gear",
+      "x": 1060,
+      "y": -60,
+      "width": 620,
+      "height": 620,
+      "opacity": 0.16,
+      "colors": {
+        "main": "#8FC1FF",
+        "light": "#0D3570"
+      }
+    },
+    {
+      "id": "gear-2",
+      "type": "decoration",
+      "asset": "gear",
+      "x": 850,
+      "y": -100,
+      "width": 320,
+      "height": 320,
+      "angle": 15,
+      "opacity": 0.12,
+      "colors": {
+        "main": "#8FC1FF",
+        "light": "#0D3570"
+      }
+    },
+    {
+      "id": "border-3",
+      "type": "border",
+      "style": "corners",
+      "x": 50,
+      "y": 50,
+      "width": 1500,
+      "height": 1900,
+      "color": "#8FC1FF",
+      "thickness": 5
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 160,
+      "x": 120,
+      "width": 1300,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{company}}",
+      "y": 130,
+      "fontFamily": "Jost",
+      "fontSize": 44,
+      "fill": "#F2B632"
+    },
+    {
+      "x": 114,
+      "width": 1240,
+      "align": "left",
+      "lineHeight": 0.86,
+      "maxLines": 2,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 200,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 260,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 120,
+      "width": 1300,
+      "align": "left",
+      "maxLines": 1,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{tagline}}",
+      "y": 730,
+      "fontFamily": "Jost",
+      "fontSize": 56,
+      "fill": "#CFE3FF"
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "rect",
+      "x": 120,
+      "y": 850,
+      "width": 620,
+      "height": 700,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "photo-8",
+      "type": "image",
+      "src": "",
+      "x": 140,
+      "y": 870,
+      "width": 580,
+      "height": 480,
+      "mask": "none"
+    },
+    {
+      "x": 140,
+      "width": 580,
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{speakerOne}}",
+      "y": 1372,
+      "fontFamily": "Jost",
+      "fontSize": 56,
+      "fill": "#0A2A5C"
+    },
+    {
+      "x": 140,
+      "width": 580,
+      "maxLines": 2,
+      "lineHeight": 1.05,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{topicOne}}",
+      "y": 1450,
+      "fontFamily": "Jost",
+      "fontSize": 40,
+      "fill": "#3A5785"
+    },
+    {
+      "id": "shape-11",
+      "type": "shape",
+      "shape": "rect",
+      "x": 780,
+      "y": 850,
+      "width": 700,
+      "height": 220,
+      "fill": "#17478D",
+      "stroke": "#8FC1FF",
+      "strokeWidth": 3
+    },
+    {
+      "id": "photo-12",
+      "type": "image",
+      "src": "",
+      "x": 805,
+      "y": 870,
+      "width": 180,
+      "height": 180,
+      "mask": "circle",
+      "borderColor": "#F2B632",
+      "borderWidth": 6
+    },
+    {
+      "x": 1015,
+      "width": 445,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-13",
+      "type": "text",
+      "text": "{{speakerTwo}}",
+      "y": 896,
+      "fontFamily": "Jost",
+      "fontSize": 48,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 1015,
+      "width": 445,
+      "align": "left",
+      "maxLines": 2,
+      "lineHeight": 1.05,
+      "id": "text-14",
+      "type": "text",
+      "text": "{{topicTwo}}",
+      "y": 962,
+      "fontFamily": "Jost",
+      "fontSize": 38,
+      "fill": "#CFE3FF"
+    },
+    {
+      "id": "shape-15",
+      "type": "shape",
+      "shape": "rect",
+      "x": 780,
+      "y": 1090,
+      "width": 700,
+      "height": 220,
+      "fill": "#17478D",
+      "stroke": "#8FC1FF",
+      "strokeWidth": 3
+    },
+    {
+      "id": "photo-16",
+      "type": "image",
+      "src": "",
+      "x": 805,
+      "y": 1110,
+      "width": 180,
+      "height": 180,
+      "mask": "circle",
+      "borderColor": "#F2B632",
+      "borderWidth": 6
+    },
+    {
+      "x": 1015,
+      "width": 445,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-17",
+      "type": "text",
+      "text": "{{speakerThree}}",
+      "y": 1136,
+      "fontFamily": "Jost",
+      "fontSize": 48,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 1015,
+      "width": 445,
+      "align": "left",
+      "maxLines": 2,
+      "lineHeight": 1.05,
+      "id": "text-18",
+      "type": "text",
+      "text": "{{topicThree}}",
+      "y": 1202,
+      "fontFamily": "Jost",
+      "fontSize": 38,
+      "fill": "#CFE3FF"
+    },
+    {
+      "id": "shape-19",
+      "type": "shape",
+      "shape": "rect",
+      "x": 780,
+      "y": 1330,
+      "width": 700,
+      "height": 220,
+      "fill": "#17478D",
+      "stroke": "#8FC1FF",
+      "strokeWidth": 3
+    },
+    {
+      "id": "photo-20",
+      "type": "image",
+      "src": "",
+      "x": 805,
+      "y": 1350,
+      "width": 180,
+      "height": 180,
+      "mask": "circle",
+      "borderColor": "#F2B632",
+      "borderWidth": 6
+    },
+    {
+      "x": 1015,
+      "width": 445,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-21",
+      "type": "text",
+      "text": "{{speakerFour}}",
+      "y": 1376,
+      "fontFamily": "Jost",
+      "fontSize": 48,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 1015,
+      "width": 445,
+      "align": "left",
+      "maxLines": 2,
+      "lineHeight": 1.05,
+      "id": "text-22",
+      "type": "text",
+      "text": "{{topicFour}}",
+      "y": 1442,
+      "fontFamily": "Jost",
+      "fontSize": 38,
+      "fill": "#CFE3FF"
+    },
+    {
+      "id": "shape-23",
+      "type": "shape",
+      "shape": "rect",
+      "x": 120,
+      "y": 1610,
+      "width": 1360,
+      "height": 260,
+      "fill": "#F2B632"
+    },
+    {
+      "x": 160,
+      "width": 260,
+      "align": "left",
+      "lineHeight": 1,
+      "maxLines": 1,
+      "id": "text-24",
+      "type": "text",
+      "text": "{{eventDate:day}}",
+      "y": 1632,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 210,
+      "fill": "#0A2A5C"
+    },
+    {
+      "x": 400,
+      "width": 380,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.1,
+      "maxLines": 3,
+      "id": "text-25",
+      "type": "text",
+      "text": "{{eventDate:month}}\n{{eventDate:year}}\n{{eventTime}}",
+      "y": 1648,
+      "fontFamily": "Jost",
+      "fontSize": 50,
+      "fill": "#0A2A5C"
+    },
+    {
+      "id": "shape-26",
+      "type": "shape",
+      "shape": "rect",
+      "x": 800,
+      "y": 1645,
+      "width": 5,
+      "height": 190,
+      "fill": "#0A2A5C"
+    },
+    {
+      "x": 850,
+      "width": 600,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-27",
+      "type": "text",
+      "text": "{{venue}}",
+      "y": 1648,
+      "fontFamily": "Jost",
+      "fontSize": 50,
+      "fill": "#0A2A5C"
+    },
+    {
+      "x": 850,
+      "width": 600,
+      "align": "left",
+      "lineHeight": 1.2,
+      "maxLines": 2,
+      "id": "text-28",
+      "type": "text",
+      "text": "{{address}}\n{{rsvp}}",
+      "y": 1714,
+      "fontFamily": "Jost",
+      "fontSize": 42,
+      "fill": "#0A2A5C"
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "id": "corporate-009",
+  "name": "Site Safety Briefing",
+  "category": "corporate",
+  "alsoIn": [],
+  "subcategory": "engineering",
+  "type": "free",
+  "width": 1800,
+  "height": 1800,
+  "orientation": "square",
+  "description": "A square training notice in hazard yellow with one presenter.",
+  "tags": [
+    "flyer",
+    "engineering",
+    "construction",
+    "safety",
+    "training",
+    "hard hat",
+    "photo",
+    "yellow",
+    "black",
+    "square"
+  ],
+  "featured": false,
+  "rank": 35,
+  "added": "2026-12-25",
+  "fields": [
+    {
+      "key": "company",
+      "label": "Company name",
+      "type": "text",
+      "value": "Northbridge Engineers"
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Site Safety Training"
+    },
+    {
+      "key": "audience",
+      "label": "Who it is for",
+      "type": "text",
+      "value": "For all site crews"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Working at height and safe lifting"
+    },
+    {
+      "key": "speakerOne",
+      "label": "Speaker 1",
+      "type": "text",
+      "value": "Marcus Bell"
+    },
+    {
+      "key": "role",
+      "label": "Role",
+      "type": "text",
+      "value": "Safety lead"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-03-04"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "07:30"
+    },
+    {
+      "key": "meetingId",
+      "label": "Meeting ID",
+      "type": "text",
+      "value": "000 0000 0000"
+    },
+    {
+      "key": "passcode",
+      "label": "Passcode",
+      "type": "text",
+      "value": "your-code"
+    },
+    {
+      "key": "note",
+      "label": "Note",
+      "type": "text",
+      "value": "Please bring your site card."
+    }
+  ],
+  "background": {
+    "fill": "#FFC82E"
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "rect",
+      "x": -60,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-2",
+      "type": "shape",
+      "shape": "rect",
+      "x": 70,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "rect",
+      "x": 200,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-4",
+      "type": "shape",
+      "shape": "rect",
+      "x": 330,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-5",
+      "type": "shape",
+      "shape": "rect",
+      "x": 460,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-6",
+      "type": "shape",
+      "shape": "rect",
+      "x": 590,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "rect",
+      "x": 720,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-8",
+      "type": "shape",
+      "shape": "rect",
+      "x": 850,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-9",
+      "type": "shape",
+      "shape": "rect",
+      "x": 980,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-10",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1110,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-11",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1240,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-12",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1370,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-13",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1500,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-14",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1630,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-15",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1760,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-16",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1890,
+      "y": 1060,
+      "width": 62,
+      "height": 240,
+      "fill": "#1D1F23",
+      "angle": 35
+    },
+    {
+      "id": "shape-17",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 1020,
+      "width": 1800,
+      "height": 110,
+      "fill": "#FFC82E"
+    },
+    {
+      "id": "shape-18",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 1220,
+      "width": 1800,
+      "height": 580,
+      "fill": "#1D1F23"
+    },
+    {
+      "id": "hard-hat-19",
+      "type": "decoration",
+      "asset": "hard-hat",
+      "x": 1290,
+      "y": 72,
+      "width": 420,
+      "height": 276,
+      "angle": 10,
+      "colors": {
+        "main": "#FFFFFF",
+        "dark": "#D8D9DE",
+        "accent": "#F1F2F5"
+      }
+    },
+    {
+      "x": 110,
+      "width": 1100,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-20",
+      "type": "text",
+      "text": "{{company}}",
+      "y": 110,
+      "fontFamily": "Poppins",
+      "fontSize": 50,
+      "fill": "#1D1F23"
+    },
+    {
+      "x": 106,
+      "width": 1180,
+      "align": "left",
+      "lineHeight": 0.86,
+      "maxLines": 2,
+      "id": "text-21",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 210,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 280,
+      "fill": "#1D1F23"
+    },
+    {
+      "x": 110,
+      "width": 860,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-22",
+      "type": "text",
+      "text": "{{audience}}",
+      "y": 780,
+      "fontFamily": "Poppins",
+      "fontSize": 62,
+      "fill": "#1D1F23"
+    },
+    {
+      "x": 110,
+      "width": 860,
+      "align": "left",
+      "lineHeight": 1.2,
+      "maxLines": 3,
+      "id": "text-23",
+      "type": "text",
+      "text": "{{message}}",
+      "y": 872,
+      "fontFamily": "Poppins",
+      "fontSize": 52,
+      "fill": "#1D1F23"
+    },
+    {
+      "id": "shape-24",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1050,
+      "y": 560,
+      "width": 640,
+      "height": 640,
+      "fill": "#1D1F23"
+    },
+    {
+      "id": "photo-25",
+      "type": "image",
+      "src": "",
+      "x": 1080,
+      "y": 590,
+      "width": 580,
+      "height": 580,
+      "mask": "circle",
+      "borderColor": "#FFFFFF",
+      "borderWidth": 16
+    },
+    {
+      "width": 720,
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-26",
+      "type": "text",
+      "text": "{{speakerOne}}",
+      "x": 1010,
+      "y": 1290,
+      "fontFamily": "Poppins",
+      "fontSize": 64,
+      "fill": "#FFC82E"
+    },
+    {
+      "width": 720,
+      "maxLines": 1,
+      "id": "text-27",
+      "type": "text",
+      "text": "{{role}}",
+      "x": 1010,
+      "y": 1378,
+      "fontFamily": "Poppins",
+      "fontSize": 44,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "biz-calendar-28",
+      "type": "decoration",
+      "asset": "biz-calendar",
+      "x": 120,
+      "y": 1318,
+      "width": 120,
+      "height": 120,
+      "colors": {
+        "main": "#FFC82E",
+        "accent": "#1D1F23",
+        "light": "#FFFFFF"
+      }
+    },
+    {
+      "x": 280,
+      "width": 720,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.2,
+      "maxLines": 2,
+      "id": "text-29",
+      "type": "text",
+      "text": "{{eventDate}}\n{{eventTime}}",
+      "y": 1312,
+      "fontFamily": "Poppins",
+      "fontSize": 48,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "biz-video-30",
+      "type": "decoration",
+      "asset": "biz-video",
+      "x": 120,
+      "y": 1492,
+      "width": 120,
+      "height": 120,
+      "colors": {
+        "main": "#FFC82E",
+        "accent": "#1D1F23",
+        "light": "#1D1F23"
+      }
+    },
+    {
+      "x": 280,
+      "width": 720,
+      "align": "left",
+      "lineHeight": 1.2,
+      "maxLines": 2,
+      "id": "text-31",
+      "type": "text",
+      "text": "Meeting ID: {{meetingId}}\nPasscode: {{passcode}}",
+      "y": 1486,
+      "fontFamily": "Poppins",
+      "fontSize": 48,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-32",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 110,
+      "y": 1668,
+      "width": 1580,
+      "height": 84,
+      "fill": "#FFC82E",
+      "radius": 42
+    },
+    {
+      "width": 1500,
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-33",
+      "type": "text",
+      "text": "{{note}}",
+      "x": 150,
+      "y": 1684,
+      "fontFamily": "Poppins",
+      "fontSize": 44,
+      "fill": "#1D1F23"
+    }
+  ]
+}
