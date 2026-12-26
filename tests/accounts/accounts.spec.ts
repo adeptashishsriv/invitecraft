@@ -9,8 +9,10 @@ async function google(page: Page, email: string, action: () => Promise<void>) {
   const opening = page.waitForEvent('popup');
   await action();
   const popup = await opening;
-  const known = popup.getByText(email);
   await popup.getByText('Add new account').waitFor();
+  // The buttons are visible before they work: the script behind them runs last.
+  await popup.waitForLoadState('load');
+  const known = popup.getByText(email);
   if (await known.count()) await known.first().click();
   else {
     await popup.getByText('Add new account').click();
@@ -26,7 +28,12 @@ async function signIn(page: Page, email: string) {
   await google(page, email, () => go.click());
   await expect(page.getByText('You are signed in')).toBeVisible();
 }
-const device = async (browser: Browser) => (await browser.newContext()).newPage();
+/** A separate browser. The emulator's window takes its styling from outside sites, which can be slow and are not needed. */
+const device = async (browser: Browser) => {
+  const context = await browser.newContext();
+  await context.route(/^https:\/\/(unpkg\.com|fonts\.googleapis\.com)\//, (route) => route.abort());
+  return context.newPage();
+};
 const inAccount = (page: Page) => expect(page.getByText('Saved to your account', { exact: true })).toBeVisible({ timeout: 20_000 });
 
 test('register, save a draft, and carry on with it on another device', async ({ browser }) => {
