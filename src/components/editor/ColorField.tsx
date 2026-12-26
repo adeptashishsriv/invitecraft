@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { flatColor } from '@/features/editor/assets';
+import { allElements } from '@/features/editor/document';
 import { useEditorStore } from '@/store/editorStore';
 import type { CardDocument, Fill, Gradient } from '@/types';
 import { cn } from '@/utils';
@@ -27,7 +28,7 @@ function cardColors(doc: CardDocument): string[] {
   const found = new Set<string>();
   const add = (f: Fill) => { if (typeof f === 'string' && /^#[0-9a-f]{6}$/i.test(f)) found.add(f.toUpperCase()); };
   add(doc.background.fill);
-  for (const el of doc.elements) {
+  for (const el of allElements(doc)) {
     if (el.type === 'text' || el.type === 'shape') add(el.fill);
     if (el.type === 'border') add(el.color);
     if (el.type === 'decoration') Object.values(el.colors).forEach(add);

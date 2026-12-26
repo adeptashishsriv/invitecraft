@@ -1,7 +1,7 @@
 /* Editor state. The document is immutable: every change makes a new one, which
    is what gives us undo, redo and cheap change detection on the canvas. */
 import { create } from 'zustand';
-import { createBlankDocument } from '@/features/editor/document';
+import { createBlankDocument, turnPage } from '@/features/editor/document';
 import { resolveText, solePlaceholder } from '@/features/templates/placeholders';
 import type { Background, CardDocument, DesignElement } from '@/types';
 import { createId } from '@/utils';
@@ -36,6 +36,8 @@ export interface EditorState extends DesignMeta {
   undo(): void;
   redo(): void;
   reset(): void;
+  /** Show page 1 or 2 of a two-page card. Not a change, so there is nothing to undo or save. */
+  showPage(page: 1 | 2): void;
   select(ids: string[]): void;
   rename(name: string): void;
   setSaveState(state: SaveState): void;
@@ -124,6 +126,13 @@ export const useEditorStore = create<EditorState>()((set, get) => ({
   reset() {
     get().commit(() => get().original);
     set({ selection: [] });
+  },
+
+  showPage(page) {
+    const { document } = get();
+    if (!document.otherPage || page === (document.shown ?? 1)) return;
+    lastKey = undefined;
+    set({ document: turnPage(document), selection: [] });
   },
 
   select(ids) {

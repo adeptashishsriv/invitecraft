@@ -18,10 +18,12 @@ const save = (path, dataUrl) => writeFileSync(path, Buffer.from(dataUrl.split(',
 mkdirSync('public/templates', { recursive: true });
 mkdirSync('public/images/decorations', { recursive: true });
 
+const twoPage = new Set(await page.evaluate('window.twoPageIds'));
 const ids = await page.evaluate('window.templateIds');
 for (const id of ids.filter((i) => !only.length || only.includes(i))) {
   save(`public/templates/${id}.webp`, await page.evaluate(([i]) => window.renderTemplate(i, 1050), [id]));
   save(`public/templates/${id}-small.webp`, await page.evaluate(([i]) => window.renderTemplate(i, 560), [id]));
+  if (twoPage.has(id)) save(`public/templates/${id}-2.webp`, await page.evaluate(([i]) => window.renderTemplate(i, 1050, 2), [id]));
 }
 if (!only.length) {
   for (const id of await page.evaluate('window.decorationIds')) {

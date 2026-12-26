@@ -19,7 +19,7 @@ export function TemplateCard({ template: t, eager = false }: { template: Templat
       <div className="mt-3.5 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="truncate font-semibold"><Link to={`/templates/${t.id}`} className="hover:text-rani">{t.name}</Link></h3>
-          <p className="text-sm text-ink-soft">{getCategory(t.category)?.name}</p>
+          <p className="text-sm text-ink-soft">{getCategory(t.category)?.name}{t.pages && ', 2 pages'}</p>
         </div>
         <Button asChild size="sm" variant="soft"><Link to={`/editor?template=${t.id}`} aria-label={`Customize ${t.name}`}>Customize</Link></Button>
       </div>

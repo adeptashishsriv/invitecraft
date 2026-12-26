@@ -1,0 +1,437 @@
+{
+  "id": "wedding-013",
+  "name": "Shubh Vivah Patrika",
+  "category": "wedding",
+  "alsoIn": [],
+  "subcategory": "indian",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A traditional wedding card written fully in Hindi, with Ganesha, mantras, muhurat and both families.",
+  "tags": [
+    "indian",
+    "hindu",
+    "ganesha",
+    "ganpati",
+    "mantra",
+    "hindi",
+    "patrika",
+    "kankotri",
+    "lagna patrika",
+    "yellow",
+    "red",
+    "two page",
+    "traditional",
+    "शुभ विवाह",
+    "विवाह पत्रिका"
+  ],
+  "featured": true,
+  "rank": 23,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "brideName",
+      "label": "Bride's name",
+      "type": "text",
+      "value": "सौ. कां. पूजा"
+    },
+    {
+      "key": "groomName",
+      "label": "Groom's name",
+      "type": "text",
+      "value": "चि. राहुल"
+    },
+    {
+      "key": "brideParents",
+      "label": "Bride's parents",
+      "type": "text",
+      "value": "श्रीमती सुनीता एवं श्री महेश शर्मा"
+    },
+    {
+      "key": "groomParents",
+      "label": "Groom's parents",
+      "type": "text",
+      "value": "श्रीमती रेखा एवं श्री अशोक वर्मा"
+    },
+    {
+      "key": "dateWords",
+      "label": "Date in words",
+      "type": "text",
+      "value": "रविवार, 12 दिसंबर 2027"
+    },
+    {
+      "key": "muhurat",
+      "label": "Muhurat",
+      "type": "text",
+      "value": "सायं 7:15 बजे"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "मंगलम् भवन"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "गांधी मार्ग, इंदौर"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "शर्मा परिवार, 98765 00006"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FFE9A8"
+        },
+        {
+          "offset": 1,
+          "color": "#F7C64B"
+        }
+      ]
+    },
+    "pattern": {
+      "id": "jaali",
+      "color": "#C8372D",
+      "scale": 0.7,
+      "opacity": 0.08
+    }
+  },
+  "elements": [
+    {
+      "id": "border-1",
+      "type": "border",
+      "style": "double",
+      "x": 56,
+      "y": 56,
+      "width": 1388,
+      "height": 1988,
+      "color": "#A81C1C",
+      "thickness": 6
+    },
+    {
+      "id": "marigold-string-2",
+      "type": "decoration",
+      "asset": "marigold-string",
+      "x": 90,
+      "y": -7,
+      "width": 200,
+      "height": 714
+    },
+    {
+      "id": "marigold-string-3",
+      "type": "decoration",
+      "asset": "marigold-string",
+      "x": 1210,
+      "y": -7,
+      "width": 200,
+      "height": 714,
+      "flipX": true
+    },
+    {
+      "width": 800,
+      "maxLines": 1,
+      "id": "text-4",
+      "type": "text",
+      "text": "॥ श्री गणेशाय नमः ॥",
+      "x": 350,
+      "y": 140,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 66,
+      "fill": "#A81C1C"
+    },
+    {
+      "id": "ganesha-5",
+      "type": "decoration",
+      "asset": "ganesha",
+      "x": 400,
+      "y": 247,
+      "width": 700,
+      "height": 826,
+      "colors": {
+        "main": "#F0A73A",
+        "cloth": "#C8372D"
+      }
+    },
+    {
+      "width": 1200,
+      "lineHeight": 1.45,
+      "id": "text-6",
+      "type": "text",
+      "text": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+      "x": 150,
+      "y": 1110,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 56,
+      "fill": "#7A1414"
+    },
+    {
+      "lineHeight": 1.15,
+      "maxLines": 1,
+      "id": "text-7",
+      "type": "text",
+      "text": "शुभ विवाह",
+      "x": 150,
+      "y": 1290,
+      "width": 1200,
+      "fontFamily": "Rozha One",
+      "fontSize": 190,
+      "fill": "#A81C1C"
+    },
+    {
+      "maxLines": 1,
+      "lineHeight": 1.15,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{brideName}}",
+      "x": 150,
+      "y": 1540,
+      "width": 1200,
+      "fontFamily": "Yatra One",
+      "fontSize": 116,
+      "fill": "#7A1414"
+    },
+    {
+      "width": 300,
+      "id": "text-9",
+      "type": "text",
+      "text": "संग",
+      "x": 600,
+      "y": 1682,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 58,
+      "fill": "#A81C1C"
+    },
+    {
+      "maxLines": 1,
+      "lineHeight": 1.15,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{groomName}}",
+      "x": 150,
+      "y": 1758,
+      "width": 1200,
+      "fontFamily": "Yatra One",
+      "fontSize": 116,
+      "fill": "#7A1414"
+    },
+    {
+      "id": "kalash-11",
+      "type": "decoration",
+      "asset": "kalash",
+      "x": 135,
+      "y": 1709,
+      "width": 210,
+      "height": 283
+    },
+    {
+      "id": "kalash-12",
+      "type": "decoration",
+      "asset": "kalash",
+      "x": 1155,
+      "y": 1709,
+      "width": 210,
+      "height": 283
+    }
+  ],
+  "otherPage": {
+    "background": {
+      "fill": {
+        "type": "radial",
+        "angle": 0,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FFE9A8"
+          },
+          {
+            "offset": 1,
+            "color": "#F7C64B"
+          }
+        ]
+      },
+      "pattern": {
+        "id": "jaali",
+        "color": "#C8372D",
+        "scale": 0.7,
+        "opacity": 0.08
+      }
+    },
+    "elements": [
+      {
+        "id": "border-13",
+        "type": "border",
+        "style": "double",
+        "x": 56,
+        "y": 56,
+        "width": 1388,
+        "height": 1988,
+        "color": "#A81C1C",
+        "thickness": 6
+      },
+      {
+        "id": "marigold-string-14",
+        "type": "decoration",
+        "asset": "marigold-string",
+        "x": 90,
+        "y": -7,
+        "width": 200,
+        "height": 714
+      },
+      {
+        "id": "marigold-string-15",
+        "type": "decoration",
+        "asset": "marigold-string",
+        "x": 1210,
+        "y": -7,
+        "width": 200,
+        "height": 714,
+        "flipX": true
+      },
+      {
+        "id": "ganesha-16",
+        "type": "decoration",
+        "asset": "ganesha",
+        "x": 585,
+        "y": 136,
+        "width": 330,
+        "height": 389,
+        "colors": {
+          "main": "#F0A73A",
+          "cloth": "#C8372D"
+        }
+      },
+      {
+        "width": 1160,
+        "lineHeight": 1.45,
+        "id": "text-17",
+        "type": "text",
+        "text": "मङ्गलं भगवान् विष्णुः मङ्गलं गरुडध्वजः ।\nमङ्गलं पुण्डरीकाक्षः मङ्गलायतनो हरिः ॥",
+        "x": 170,
+        "y": 550,
+        "fontFamily": "Tiro Devanagari Hindi",
+        "fontSize": 50,
+        "fill": "#A81C1C"
+      },
+      {
+        "width": 1180,
+        "lineHeight": 1.35,
+        "id": "text-18",
+        "type": "text",
+        "text": "{{brideParents}}\nकी सुपुत्री",
+        "x": 160,
+        "y": 750,
+        "fontFamily": "Tiro Devanagari Hindi",
+        "fontSize": 56,
+        "fill": "#5D1A12"
+      },
+      {
+        "maxLines": 1,
+        "lineHeight": 1.15,
+        "id": "text-19",
+        "type": "text",
+        "text": "{{brideName}}",
+        "x": 150,
+        "y": 905,
+        "width": 1200,
+        "fontFamily": "Yatra One",
+        "fontSize": 120,
+        "fill": "#A81C1C"
+      },
+      {
+        "id": "text-20",
+        "type": "text",
+        "text": "का शुभ विवाह",
+        "x": 150,
+        "y": 1056,
+        "width": 1200,
+        "fontFamily": "Tiro Devanagari Hindi",
+        "fontSize": 56,
+        "fill": "#5D1A12"
+      },
+      {
+        "maxLines": 1,
+        "lineHeight": 1.15,
+        "id": "text-21",
+        "type": "text",
+        "text": "{{groomName}}",
+        "x": 150,
+        "y": 1130,
+        "width": 1200,
+        "fontFamily": "Yatra One",
+        "fontSize": 112,
+        "fill": "#A81C1C"
+      },
+      {
+        "width": 1180,
+        "lineHeight": 1.35,
+        "id": "text-22",
+        "type": "text",
+        "text": "सुपुत्र {{groomParents}}\nके साथ होना निश्चित हुआ है।",
+        "x": 160,
+        "y": 1304,
+        "fontFamily": "Tiro Devanagari Hindi",
+        "fontSize": 56,
+        "fill": "#5D1A12"
+      },
+      {
+        "id": "divider-23",
+        "type": "decoration",
+        "asset": "divider",
+        "x": 470,
+        "y": 1443,
+        "width": 560,
+        "height": 75,
+        "colors": {
+          "main": "#A81C1C"
+        }
+      },
+      {
+        "lineHeight": 1.35,
+        "id": "text-24",
+        "type": "text",
+        "text": "{{dateWords}}\nशुभ मुहूर्त: {{muhurat}}",
+        "x": 150,
+        "y": 1520,
+        "width": 1200,
+        "fontFamily": "Tiro Devanagari Hindi",
+        "fontSize": 62,
+        "fill": "#A81C1C"
+      },
+      {
+        "width": 1160,
+        "maxLines": 1,
+        "id": "text-25",
+        "type": "text",
+        "text": "{{venue}}, {{address}}",
+        "x": 170,
+        "y": 1706,
+        "fontFamily": "Tiro Devanagari Hindi",
+        "fontSize": 56,
+        "fill": "#5D1A12"
+      },
+      {
+        "width": 1100,
+        "lineHeight": 1.4,
+        "id": "text-26",
+        "type": "text",
+        "text": "आप सपरिवार सादर आमंत्रित हैं।\n{{rsvp}}",
+        "x": 200,
+        "y": 1800,
+        "fontFamily": "Tiro Devanagari Hindi",
+        "fontSize": 52,
+        "fill": "#5D1A12"
+      }
+    ]
+  }
+}

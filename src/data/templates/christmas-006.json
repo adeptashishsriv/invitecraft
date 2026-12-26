@@ -1,0 +1,194 @@
+{
+  "id": "christmas-006",
+  "name": "Velvet & Pine",
+  "category": "christmas",
+  "alsoIn": [
+    "new-year"
+  ],
+  "subcategory": "greeting",
+  "type": "premium",
+  "width": 2100,
+  "height": 1500,
+  "orientation": "landscape",
+  "description": "Snow-dusted pine and a velvet bow on warm cream, with gold baubles on burgundy.",
+  "tags": [
+    "christmas",
+    "xmas",
+    "season greetings",
+    "greeting card",
+    "holiday",
+    "pine",
+    "burgundy",
+    "cream",
+    "gold",
+    "landscape",
+    "winter"
+  ],
+  "featured": false,
+  "rank": 21,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Season's Greetings"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Wishing you peace, good company and a bright year ahead."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "From all of us at the Moore house"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 20,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#7A1428"
+        },
+        {
+          "offset": 1,
+          "color": "#560C1E"
+        }
+      ]
+    },
+    "pattern": {
+      "id": "damask",
+      "color": "#A33A50",
+      "scale": 0.7,
+      "opacity": 0.3
+    }
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 150,
+      "y": 150,
+      "width": 1800,
+      "height": 1200,
+      "fill": "#FFFAEE",
+      "radius": 22
+    },
+    {
+      "id": "border-2",
+      "type": "border",
+      "style": "double",
+      "x": 182,
+      "y": 182,
+      "width": 1736,
+      "height": 1136,
+      "color": "#C99A45",
+      "thickness": 5
+    },
+    {
+      "id": "winter-bough-3",
+      "type": "decoration",
+      "asset": "winter-bough",
+      "x": -10,
+      "y": -10,
+      "width": 880,
+      "height": 880,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "winter-bough-4",
+      "type": "decoration",
+      "asset": "winter-bough",
+      "x": 1230,
+      "y": 630,
+      "width": 880,
+      "height": 880,
+      "flipX": true,
+      "flipY": true
+    },
+    {
+      "id": "gold-bauble-5",
+      "type": "decoration",
+      "asset": "gold-bauble",
+      "x": 1590,
+      "y": -6,
+      "width": 220,
+      "height": 542
+    },
+    {
+      "id": "gold-bauble-6",
+      "type": "decoration",
+      "asset": "gold-bauble",
+      "x": 1425,
+      "y": -4,
+      "width": 150,
+      "height": 369,
+      "colors": {
+        "main": "#8E1B2E",
+        "accent": "#F6D98F",
+        "dark": "#5B0F22"
+      }
+    },
+    {
+      "width": 1400,
+      "maxLines": 1,
+      "lineHeight": 1.15,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 350,
+      "y": 520,
+      "fontFamily": "Great Vibes",
+      "fontSize": 220,
+      "fill": "#8E1B2E"
+    },
+    {
+      "id": "divider-8",
+      "type": "decoration",
+      "asset": "divider",
+      "x": 790,
+      "y": 796,
+      "width": 520,
+      "height": 69,
+      "colors": {
+        "main": "#B8862F"
+      }
+    },
+    {
+      "bold": true,
+      "width": 1000,
+      "lineHeight": 1.2,
+      "maxLines": 2,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 550,
+      "y": 880,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 66,
+      "fill": "#4A2328"
+    },
+    {
+      "bold": true,
+      "italic": true,
+      "width": 1000,
+      "maxLines": 1,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 550,
+      "y": 1100,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 58,
+      "fill": "#9A6B1F"
+    }
+  ]
+}

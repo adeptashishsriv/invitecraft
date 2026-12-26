@@ -16,6 +16,9 @@ export const templatesIn = (id: string) => templates.filter((t) => inCategory(t,
 export const templatePreview = (id: string, size: 'small' | 'large' = 'large') =>
   assetUrl(`templates/${id}${size === 'small' ? '-small' : ''}.webp`);
 
+/** The second page of a two-page design. */
+export const templateSecondPage = (id: string) => assetUrl(`templates/${id}-2.webp`);
+
 /** A fresh, independent copy of a template. The original is never handed out. */
 export async function loadTemplateDocument(id: string): Promise<CardDocument> {
   const load = loaders[`/src/data/templates/${id}.json`];

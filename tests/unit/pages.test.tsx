@@ -17,7 +17,7 @@ describe('pages', () => {
   });
   it('filters templates as you type', async () => {
     open('/templates');
-    await userEvent.type(screen.getByRole('searchbox', { name: 'Search templates' }), 'peacock');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search templates' }), 'peacock filigree');
     expect(screen.getAllByRole('article')).toHaveLength(1);
     expect(screen.getByRole('link', { name: 'Customize Peacock Reception' })).toHaveAttribute('href', '/editor?template=reception-001');
     await userEvent.type(screen.getByRole('searchbox', { name: 'Search templates' }), 'xyz');

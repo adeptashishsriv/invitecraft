@@ -1,5 +1,6 @@
 /* Toran Cards' original artwork. Colours are slot names (main, dark, accent,
    leaf, ...) that a template or a user can recolour. */
+import { drawBlessings } from './art-blessings.mjs';
 import { C, L, M, Pen, at, circle, cubicAt, curve, leaf, line, notchPetal, petal, poly, rect, seeded } from './pen.mjs';
 
 export const decorations = [];
@@ -700,6 +701,8 @@ art('circuit', 'Circuit lines', 'Business', 900, 900, { main: '#5EEAD4', accent:
   const r = seeded(17); for (let i = 0; i < 12; i++) { const y = 40 + i * 74; const x = 180 + r() * 330; const d = (i % 2 ? 1 : -1) * (50 + r() * 60); const end = Math.min(870, x + Math.abs(d) + 90 + r() * 260); const c = i % 3 ? 'main' : 'accent'; g.stroke(line(0, y, x, y, x + Math.abs(d), y + d, end, y + d), c, 6).stroke(circle(end + 14, y + d, 14), c, 6); }
 });
 
+const { scroll, bloom } = drawBlessings({ art, put });
+
 /* Background patterns --------------------------------------------------------- */
 const pat = (id, name, width, height, draw) => { const g = new Pen(); draw(g); return { id, name, width, height, layers: g.layers }; };
 export const patterns = [
@@ -712,6 +715,13 @@ export const patterns = [
   pat('deco-fans', 'Deco fans', 200, 200, (g) => { for (const [x, y] of [[0, 200], [200, 200], [100, 100], [0, 100 - 100], [200, 0]]) for (let i = 1; i <= 4; i++) { const R = i * 25; g.stroke(M(x - R, y) + C(x - R, y - R * 1.33, x + R, y - R * 1.33, x + R, y), 'main', 3); } }),
   pat('jaali', 'Jaali lattice', 200, 200, (g) => { for (const [x, y] of [[100, 100], [0, 0], [200, 0], [0, 200], [200, 200]]) g.with(at(x, y), () => { g.ring(8, () => g.stroke(leaf(70, 34, 0.5), 'main', 3)); g.fill(circle(0, 0, 7), 'main'); }); g.stroke(poly(100, 0, 200, 100, 100, 200, 0, 100), 'main', 3); }),
   pat('buti', 'Flower buti', 240, 240, (g) => { for (const [x, y] of [[60, 70], [180, 190]]) g.with(at(x, y), () => { g.ring(5, () => g.fill(petal(26, 20), 'main')); g.stroke(M(0, 6) + C(4, 30, 0, 44, -4, 56), 'main', 3); g.with(at(0, 40, 60), () => g.fill(leaf(26, 14), 'main')); g.with(at(0, 46, -60), () => g.fill(leaf(26, 14), 'main')); }); }),
+  pat('damask', 'Damask', 480, 640, (g) => {
+    for (const [x, y] of [[240, 320], [0, 0], [480, 0], [0, 640], [480, 640]]) g.with(at(x, y), () => {
+      for (const s of [1, -1]) g.with(at(0, 0, 0, s, 1), () => { scroll(g, 0, 190, -28, 0.85, 0.85, 'main', 8); scroll(g, 14, 40, -8, 0.7, 0.7, 'main', 8); });
+      for (const d of [-64, 64, -32, 32, 0]) g.with(at(0, -30, d), () => g.fill(leaf(d ? 92 : 118, 44, 0.5), 'main'));
+      g.fill(leaf(60, 34, 0.45), 'main'); bloom(g, 0, 60, 0.5, 'main', 'main'); g.with(at(0, 128, 180), () => g.fill(leaf(72, 40, 0.45), 'main'));
+    });
+  }),
   pat('stars-tile', 'Tiny stars', 200, 200, (g) => { for (const [x, y, s] of [[40, 50, 1], [140, 150, 0.8], [150, 40, 0.5], [60, 150, 0.6]]) g.with(at(x, y, 0, s), () => g.ring(4, () => g.fill(poly(0, -22, 4, -4, 0, 0, -4, -4), 'main'))); }),
   pat('hearts-tile', 'Little hearts', 180, 180, (g) => { for (const [x, y, d] of [[45, 50, -12], [135, 140, 12]]) g.with(at(x, y, d, 0.55), () => g.fill(M(0, 34) + C(-34, 10, -40, -8, -40, -18) + C(-40, -36, -12, -40, 0, -18) + C(12, -40, 40, -36, 40, -18) + C(40, -8, 34, 10, 0, 34) + 'Z', 'main')); }),
   pat('chevron', 'Chevron', 160, 100, (g) => g.stroke(line(-4, 77.5, 80, 25, 164, 77.5), 'main', 14)),

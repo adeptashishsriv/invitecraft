@@ -2,6 +2,7 @@ import { Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Textarea } from '@/components/ui/input';
 import { addFieldText } from '@/features/editor/actions';
+import { allElements } from '@/features/editor/document';
 import { placeholderKeys } from '@/features/templates/placeholders';
 import { useEditorStore } from '@/store/editorStore';
 import type { FieldDefinition } from '@/types';
@@ -9,7 +10,7 @@ import type { FieldDefinition } from '@/types';
 export function EventDetailsPanel() {
   const doc = useEditorStore((s) => s.document);
   const setField = useEditorStore((s) => s.setField);
-  const used = new Set(doc.elements.flatMap((el) => (el.type === 'text' ? placeholderKeys(el.text) : [])));
+  const used = new Set(allElements(doc).flatMap((el) => (el.type === 'text' ? placeholderKeys(el.text) : [])));
   const onCard = doc.fields.filter((f) => used.has(f.key));
   const spare = doc.fields.filter((f) => !used.has(f.key));
 

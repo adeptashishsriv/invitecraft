@@ -57,6 +57,9 @@ const F = {
   parents: ["Parents' names", 'text'], program: ['Programme', 'textarea'], dressCode: ['Dress code', 'text'],
   company: ['Company name', 'text'], speaker: ['Speaker', 'text'], degree: ['Degree or school', 'text'], family: ['Family name', 'text'], year: ['Year', 'text'],
   tagline: ['Tagline', 'text'], audience: ['Who it is for', 'text'], topics: ['Topics', 'textarea'], timeZones: ['Times', 'textarea'], role: ['Role', 'text'], note: ['Note', 'text'],
+  brideParents: ["Bride's parents", 'text'], groomParents: ["Groom's parents", 'text'], muhurat: ['Muhurat', 'text'], dateWords: ['Date in words', 'text'],
+  eventOne: ['Function 1', 'text'], eventTwo: ['Function 2', 'text'], eventThree: ['Function 3', 'text'], eventFour: ['Function 4', 'text'],
+  whenOne: ['Function 1, when and where', 'text'], whenTwo: ['Function 2, when and where', 'text'], whenThree: ['Function 3, when and where', 'text'], whenFour: ['Function 4, when and where', 'text'],
   meetingId: ['Meeting ID', 'text'], passcode: ['Passcode', 'text'],
   speakerOne: ['Speaker 1', 'text'], speakerTwo: ['Speaker 2', 'text'], speakerThree: ['Speaker 3', 'text'], speakerFour: ['Speaker 4', 'text'],
   topicOne: ['Topic 1', 'text'], topicTwo: ['Topic 2', 'text'], topicThree: ['Topic 3', 'text'], topicFour: ['Topic 4', 'text'],
@@ -71,11 +74,12 @@ let rank = 100;
 const template = (idName, name, category, subcategory, type, o, build) => {
   [W, H] = o.size ?? [1500, 2100];
   n = 0;
-  const { background, elements } = build();
+  const { background, elements, otherPage } = build();
   templates.push({
     id: idName, name, category, alsoIn: o.alsoIn ?? [], subcategory, type, width: W, height: H,
     orientation: W === H ? 'square' : W > H ? 'landscape' : 'portrait', description: o.description, tags: o.tags,
     featured: o.featured ?? false, rank: rank--, added: o.added ?? '2026-12-01', fields: fields(o.fields), background, elements,
+    ...(otherPage ? { otherPage } : {}),
   });
 };
 
@@ -1137,5 +1141,233 @@ template('corporate-014', 'The Year Ahead', 'corporate', 'business', 'premium', 
     S('rounded', 545, 760, 510, 660, '#FFFFFF', { radius: 48, stroke: '#D4A24A', strokeWidth: 5 }), Photo(600, 810, 400, 400, 'circle', { borderColor: '#14264B', borderWidth: 10 }), T('{{speakerOne}}', 1244, 58, 'Jost', '#14264B', { width: 480, bold: true, maxLines: 1 }), T('{{topicOne}}', 1320, 42, 'Jost', '#8A6420', { width: 480, maxLines: 1 }),
     ...[['{{speakerTwo}}', '{{topicTwo}}', 80, 720], ['{{speakerThree}}', '{{topicThree}}', 1110, 720], ['{{speakerFour}}', '{{topicFour}}', 80, 1100], ['{{hostName}}', '{{role}}', 1110, 1100]].flatMap(([name, role, x, y]) => [S('rounded', x, y, 410, 360, '#FFFFFF', { radius: 40, stroke: '#C5CCDC', strokeWidth: 4 }), Photo(x + 100, y + 24, 210, 210, 'circle', { borderColor: '#14264B', borderWidth: 6 }), T(name, y + 246, 44, 'Jost', '#14264B', { x: x + 15, width: 380, bold: true, maxLines: 1 }), T(role, y + 300, 36, 'Jost', '#8A6420', { x: x + 15, width: 380, maxLines: 1 })]),
     S('rounded', 620, 1510, 900, 420, '#14264B', { radius: 40 }), D('biz-calendar', 700, 1590, 84, { colors: { main: '#FFFFFF', accent: '#D4A24A' } }), L_('{{eventDate}}', 770, 1562, 720, 48, 'Jost', '#FFFFFF', { bold: true, maxLines: 1 }), D('biz-clock', 700, 1705, 84, { colors: { main: '#FFFFFF', accent: '#D4A24A' } }), L_('{{timeZones}}', 770, 1642, 720, 36, 'Jost', '#FFFFFF', { lineHeight: 1.14, maxLines: 4 }), L_('ID: {{meetingId}}   Passcode: {{passcode}}', 660, 1850, 830, 42, 'Jost', '#F0CB82', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+/* Indian weddings with Ganesha and a mantra ----------------------------------------- */
+const BLESSED = { added: '2026-12-26' };
+const DEVA = 'Tiro Devanagari Hindi';
+const OM_GANESHA = '॥ श्री गणेशाय नमः ॥';
+const OM_GAM = 'ॐ गं गणपतये नमः';
+const VAKRATUNDA = 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥';
+const MANGALAM = 'मङ्गलं भगवान् विष्णुः मङ्गलं गरुडध्वजः ।\nमङ्गलं पुण्डरीकाक्षः मङ्गलायतनो हरिः ॥';
+/** Ganesha as gold line art, for a background of the given colour. */
+const lineArt = (paper, gold = '#E3B04B') => ({ main: paper, accent: paper, light: paper, cloth: paper, line: gold, gem: gold });
+
+template('wedding-007', 'Maroon Medallion', 'wedding', 'indian', 'premium', {
+  ...BLESSED, featured: true, size: [2100, 900], alsoIn: ['reception', 'engagement'], tags: ['indian', 'hindu', 'ganesha', 'ganpati', 'mantra', 'maroon', 'gold', 'damask', 'two page', 'landscape', 'hindi'],
+  description: 'Ganesha in a gold medallion on maroon damask, with a cream page inside for the invitation.',
+  fields: { brideName: 'Meera', groomName: 'Karan', brideParents: 'Mrs Lata and Mr Suresh Iyer', groomParents: 'Mrs Neeta and Mr Prakash Mehta', eventDate: '2027-11-21', eventTime: '19:00', venue: 'Lotus Court', address: 'MG Road, Pune', rsvp: 'Iyer family, 98765 00000' },
+}, () => {
+  const background = { fill: glow('#7F1830', '#560C1E'), pattern: { id: 'damask', color: '#A33A50', scale: 0.62, opacity: 0.42 } };
+  const bands = () => [D('scroll-band', 160, 450, 150), D('scroll-band', 1940, 450, 150)];
+  return {
+    background,
+    elements: [
+      ...bands(), D('medallion', 1050, 450, 700), D('ganesha', 1050, 448, 420, { colors: lineArt('#5B0F22', '#EFC568') }),
+      T('शुभ', 300, 190, 'Rozha One', GOLD, { cx: 480, width: 440, lineHeight: 1.1, maxLines: 1 }), T('{{brideName}}', 545, 66, 'Cormorant Garamond', '#F6D98F', { cx: 480, width: 420, italic: true, maxLines: 1 }),
+      T('विवाह', 300, 190, 'Rozha One', GOLD, { cx: 1620, width: 460, lineHeight: 1.1, maxLines: 1 }), T('{{groomName}}', 545, 66, 'Cormorant Garamond', '#F6D98F', { cx: 1620, width: 420, italic: true, maxLines: 1 }),
+    ],
+    otherPage: {
+      background,
+      elements: [
+        ...bands(), S('rounded', 290, 50, 1520, 800, '#FFF8E9', { radius: 26 }), B('double', 72, '#B8862F', 4, { x: 312, width: 1476 }),
+        D('ganesha', 1050, 176, 124, { colors: { main: '#D9A23B', line: '#6B1220' } }), T(OM_GANESHA, 250, 42, DEVA, '#8E1B2E', { width: 1100 }),
+        T('{{brideParents}}\nrequest the honour of your presence at the wedding of their daughter', 314, 36, 'Cormorant Garamond', '#4A2328', { bold: true, width: 1300, lineHeight: 1.2 }),
+        T('{{brideName}}', 412, 104, 'Great Vibes', '#8E1B2E', { cx: 720, width: 600, maxLines: 1, lineHeight: 1.1 }), T('with', 446, 44, 'Cormorant Garamond', '#B8862F', { italic: true, width: 160 }), T('{{groomName}}', 412, 104, 'Great Vibes', '#8E1B2E', { cx: 1380, width: 600, maxLines: 1, lineHeight: 1.1 }),
+        T('son of {{groomParents}}', 528, 36, 'Cormorant Garamond', '#4A2328', { bold: true, width: 1300, maxLines: 1 }),
+        D('divider', 1050, 602, 360, { colors: { main: '#B8862F' } }),
+        T('{{eventDate}}, {{eventTime}}', 632, 44, 'Cormorant Garamond', '#8E1B2E', { bold: true, width: 1300, maxLines: 1 }), T('{{venue}}, {{address}}\nRSVP {{rsvp}}', 690, 36, 'Cormorant Garamond', '#4A2328', { bold: true, width: 1300, lineHeight: 1.2 }),
+      ],
+    },
+  };
+});
+
+template('wedding-008', 'Ivory Blessing', 'wedding', 'indian', 'free', {
+  ...BLESSED, size: [2100, 900], alsoIn: ['engagement', 'reception'], tags: ['indian', 'hindu', 'ganesha', 'ganpati', 'mantra', 'ivory', 'cream', 'gold', 'two page', 'landscape', 'elegant'],
+  description: 'A soft ivory card with a gold Ganesha on the front and room for both families inside.',
+  fields: { brideName: 'Nandini', groomName: 'Aditya', brideParents: 'Mrs Uma and Mr Ramesh Rao', groomParents: 'Mrs Geeta and Mr Anil Kulkarni', eventDate: '2028-02-06', eventTime: '10:30', venue: 'Chandan Hall', address: 'Temple Street, Bengaluru', rsvp: 'Rao family, 98765 00001' },
+}, () => {
+  const background = { fill: glow('#FFFBF2', '#F5E9D0'), pattern: { id: 'damask', color: '#E3CFA3', scale: 0.7, opacity: 0.3 } };
+  return {
+    background,
+    elements: [
+      S('rect', 690, 0, 720, 900, grad(90, '#FFF9EA', '#F4E2B8', '#FFF9EA')), ...[690, 706, 1394, 1410].map((x, i) => S('rect', x - (i % 3 ? 1 : 4), 0, i % 3 ? 3 : 8, 900, GOLD_DEEP)),
+      D('ganesha', 1050, 395, 540, { colors: { main: '#EBC878', accent: '#FBE9BF', light: '#FFFDF6', cloth: '#D9A23B', line: '#8F6420', gem: '#B3532E' } }), T(OM_GAM, 756, 58, DEVA, '#8F6420', { width: 660, maxLines: 1 }),
+      T('{{brideName}}', 350, 130, 'Great Vibes', '#9A6B1F', { cx: 350, width: 600, maxLines: 1, lineHeight: 1.2 }), T('{{groomName}}', 350, 130, 'Great Vibes', '#9A6B1F', { cx: 1750, width: 600, maxLines: 1, lineHeight: 1.2 }),
+      D('divider', 350, 560, 380, { colors: { main: '#B8862F' } }), D('divider', 1750, 560, 380, { colors: { main: '#B8862F' } }),
+    ],
+    otherPage: {
+      background,
+      elements: [
+        S('rect', 700, 0, 700, 900, grad(90, '#FFF9EA', '#F8EACB', '#FFF9EA')), ...[700, 1400].map((x) => S('rect', x - 3, 0, 6, 900, GOLD_DEEP)),
+        D('ganesha', 1050, 120, 150, { colors: { main: '#EBC878', accent: '#FBE9BF', cloth: '#D9A23B', line: '#8F6420', gem: '#B3532E' } }),
+        T('The wedding of', 222, 42, 'Cormorant Garamond', '#6B5230', { bold: true, italic: true, width: 640 }), T('{{brideName}}\n& {{groomName}}', 280, 116, 'Great Vibes', '#9A6B1F', { width: 650, lineHeight: 1.02, maxLines: 2 }),
+        T('{{eventDate}}\n{{eventTime}}', 570, 48, 'Cormorant Garamond', '#6B5230', { bold: true, width: 640, lineHeight: 1.2 }), T('{{venue}}\n{{address}}', 706, 42, 'Cormorant Garamond', '#6B5230', { bold: true, width: 640, lineHeight: 1.2, maxLines: 3 }),
+        ...[[350, "Bride's family", '{{brideParents}}\ninvite you to bless the marriage of their daughter', '{{brideName}}'], [1750, "Groom's family", '{{groomParents}}\ninvite you to bless the marriage of their son', '{{groomName}}']].flatMap(([cx, head, body, who]) => [
+          caps(head, 230, 34, 'Cormorant Garamond', '#9A6B1F', { bold: true, cx, width: 580 }), T(body, 316, 40, 'Cormorant Garamond', '#6B5230', { bold: true, cx, width: 610, lineHeight: 1.25 }), T(who, 500, 104, 'Great Vibes', '#9A6B1F', { cx, width: 560, maxLines: 1, lineHeight: 1.2 }),
+        ]),
+        T('RSVP {{rsvp}}', 760, 38, 'Cormorant Garamond', '#6B5230', { bold: true, cx: 350, width: 580, maxLines: 1 }), T(OM_GANESHA, 752, 44, DEVA, '#9A6B1F', { cx: 1750, width: 580, maxLines: 1 }),
+      ],
+    },
+  };
+});
+
+template('wedding-009', 'Sindoor & Gold', 'wedding', 'indian', 'premium', {
+  ...BLESSED, featured: true, size: [2100, 1500], alsoIn: ['reception'], tags: ['indian', 'hindu', 'ganesha', 'ganpati', 'mantra', 'red', 'gold', 'mandala', 'landscape', 'white'],
+  description: 'A sindoor red panel with a sweeping gold Ganesha beside a calm white page.',
+  fields: { brideName: 'Tara', groomName: 'Rohan', hostName: 'The Verma and Kapoor families', eventDate: '2027-12-11', eventTime: '18:00', venue: 'Raj Bagh', address: 'Station Road, Jaipur', rsvp: '98765 00002' },
+}, () => ({
+  background: { fill: '#FFFCF5', pattern: { id: 'damask', color: '#EAD9B4', scale: 0.8, opacity: 0.2 } },
+  elements: [
+    D('mandala-lace', 2090, 1490, 720, { opacity: 0.7, colors: { main: '#D9B56A', accent: '#E8CF95' } }),
+    S('rect', 0, 0, 900, 1500, grad(80, '#B3202E', '#8E1424')), D('mandala-lace', 0, 0, 760), D('mandala-lace', 0, 1500, 760),
+    D('ganesha-strokes', 510, 730, 640, { colors: { main: GOLD, gem: '#F6D98F' } }), S('rect', 892, 0, 14, 1500, GOLD), T(OM_GANESHA, 1220, 60, DEVA, '#F6D98F', { cx: 520, width: 620, maxLines: 1 }),
+    T('ॐ', 120, 130, DEVA, '#B3202E', { cx: 1500, width: 300, lineHeight: 1.2 }), T('{{hostName}}\ninvite you to the wedding of', 318, 54, 'Cormorant Garamond', '#5D2A2A', { bold: true, cx: 1500, width: 1000, lineHeight: 1.25 }),
+    T('{{brideName}}', 490, 210, 'Great Vibes', '#A81C2B', { cx: 1500, width: 1060, maxLines: 1, lineHeight: 1.1 }), T('&', 728, 90, 'Cormorant Garamond', '#B8862F', { cx: 1500, width: 200, italic: true, lineHeight: 1 }), T('{{groomName}}', 810, 210, 'Great Vibes', '#A81C2B', { cx: 1500, width: 1060, maxLines: 1, lineHeight: 1.1 }),
+    D('divider', 1500, 1084, 520, { colors: { main: '#B8862F' } }),
+    T('{{eventDate}}\n{{eventTime}} onwards', 1128, 58, 'Cormorant Garamond', '#A81C2B', { bold: true, cx: 1500, width: 1000, lineHeight: 1.2 }), T('{{venue}}, {{address}}\nRSVP {{rsvp}}', 1284, 50, 'Cormorant Garamond', '#5D2A2A', { bold: true, cx: 1500, width: 1000, lineHeight: 1.25 }),
+  ],
+}));
+
+template('wedding-010', 'Lotus Darbar', 'wedding', 'indian', 'premium', {
+  ...BLESSED, featured: true, alsoIn: ['reception'], tags: ['indian', 'hindu', 'ganesha', 'ganpati', 'mantra', 'red', 'gold', 'lotus', 'elephant', 'mandala', 'two page', 'royal'],
+  description: 'Ganesha beneath a lobed palace arch, with golden lotuses above and elephants below. Two pages.',
+  fields: { brideName: 'Ishita', groomName: 'Arjun', brideParents: 'Mrs Rekha and Mr Mohan Desai', groomParents: 'Mrs Kavita and Mr Vinod Joshi', eventDate: '2027-11-28', eventTime: '18:30', venue: 'Kamal Mahal', address: 'Lake View Road, Udaipur', rsvp: 'Desai family, 98765 00003' },
+}, () => {
+  const background = { fill: glow('#A81C2B', '#7A1020') };
+  const YELLOW = { main: '#F2B632', dark: '#D98E1F', accent: '#FFE08A', leaf: '#5B8C5A' };
+  const frame = () => [
+    D('mandala-lace', 0, 1130, 900, { opacity: 0.75 }), D('mandala-lace', 1500, 1130, 900, { opacity: 0.75 }), D('lobed-arch', 750, 1070, 1260, { colors: { main: '#8E1424' } }),
+    D('lotus', 750, 118, 250, { colors: YELLOW }), D('lotus', 486, 186, 190, { colors: YELLOW, angle: -12 }), D('lotus', 1014, 186, 190, { colors: YELLOW, angle: 12 }),
+  ];
+  const GOLDEN = { main: '#E3B04B', dark: '#B07A22', accent: '#B3202E', gold: '#FBE3A0', light: '#FFF6DC' };
+  return {
+    background,
+    elements: [
+      ...frame(), D('ganesha', 750, 730, 640, { colors: { line: '#6B0F1C' } }), T(VAKRATUNDA, 1130, 52, DEVA, '#F6D98F', { width: 1040, lineHeight: 1.45 }),
+      T('Shubh Vivah', 1310, 84, 'Cormorant Garamond', '#FFFFFF', { italic: true, width: 900, maxLines: 1 }), T('{{brideName}} & {{groomName}}', 1420, 150, 'Great Vibes', GOLD, { width: 1020, maxLines: 1, lineHeight: 1.15 }),
+      D('elephant', 420, 1795, 440, { colors: GOLDEN }), D('elephant', 1080, 1795, 440, { flipX: true, colors: GOLDEN }), D('kalash', 750, 1815, 190),
+    ],
+    otherPage: {
+      background,
+      elements: [
+        ...frame(), T(OM_GANESHA, 420, 62, DEVA, '#F6D98F', { width: 900, maxLines: 1 }),
+        T('{{brideParents}}\nrequest the honour of your presence at the wedding of their daughter', 530, 52, 'Cormorant Garamond', '#FFF3DC', { bold: true, width: 980, lineHeight: 1.25 }),
+        T('{{brideName}}', 745, 180, 'Great Vibes', GOLD, { width: 1000, maxLines: 1, lineHeight: 1.1 }), T('with', 946, 60, 'Cormorant Garamond', '#F6D98F', { italic: true }), T('{{groomName}}', 1010, 180, 'Great Vibes', GOLD, { width: 1000, maxLines: 1, lineHeight: 1.1 }),
+        T('son of {{groomParents}}', 1220, 52, 'Cormorant Garamond', '#FFF3DC', { bold: true, width: 980, lineHeight: 1.2 }), D('divider', 750, 1366, 560, { colors: { main: '#E3B04B' } }),
+        T('{{eventDate}}\n{{eventTime}}', 1410, 62, 'Cormorant Garamond', '#F6D98F', { bold: true, width: 980, lineHeight: 1.2 }), T('{{venue}}\n{{address}}', 1580, 54, 'Cormorant Garamond', '#FFF3DC', { bold: true, width: 980, lineHeight: 1.2 }), T('RSVP {{rsvp}}', 1740, 48, 'Cormorant Garamond', '#F6D98F', { bold: true, width: 980, maxLines: 1 }),
+        D('lotus', 750, 1885, 200, { colors: YELLOW }),
+      ],
+    },
+  };
+});
+
+const FUNCTIONS = { eventOne: 'Haldi', eventTwo: 'Mehndi', eventThree: 'Sangeet', eventFour: 'Wedding' };
+template('wedding-011', 'Marigold Mangal', 'wedding', 'indian', 'free', {
+  ...BLESSED, featured: true, alsoIn: ['haldi', 'mehndi', 'sangeet'], tags: ['indian', 'hindu', 'ganesha', 'ganpati', 'mantra', 'marigold', 'orange', 'cream', 'programme', 'functions', 'two page', 'traditional'],
+  description: 'A colourful Ganesha under a marigold toran, with a second page for haldi, mehndi, sangeet and wedding.',
+  fields: { brideName: 'Riya', groomName: 'Dev', hostName: 'The Patel and Shah families', ...FUNCTIONS, whenOne: 'Friday 3 December, 9 AM, Patel residence', whenTwo: 'Friday 3 December, 5 PM, Garden Court', whenThree: 'Saturday 4 December, 7 PM, Garden Court', whenFour: 'Sunday 5 December, 10 AM, Shree Hall', eventDate: '2027-12-05', address: 'Shree Hall, Ring Road, Ahmedabad', rsvp: 'Patel family, 98765 00004' },
+}, () => {
+  const background = { fill: glow('#FFFBEF', '#FDE9C2'), pattern: { id: 'buti', color: '#E8A93A', scale: 0.9, opacity: 0.13 } };
+  const frame = () => [B('double', 60, '#C8772A', 5), D('toran', 750, 262, 1560)];
+  return {
+    background,
+    elements: [
+      ...frame(), D('ganesha', 750, 800, 760), T(VAKRATUNDA, 1290, 56, DEVA, '#9C2A1C', { width: 1220, lineHeight: 1.45 }),
+      T('{{brideName}} & {{groomName}}', 1490, 190, 'Great Vibes', '#B3202E', { width: 1260, maxLines: 1, lineHeight: 1.15 }), T('{{eventDate}}', 1730, 62, 'Playfair Display', '#7A3B12', { bold: true, maxLines: 1 }),
+      T('{{hostName}}\nwith the blessings of our elders', 1830, 48, 'Playfair Display', '#7A3B12', { italic: true, width: 860, lineHeight: 1.3 }), D('diya', 230, 1885, 190), D('diya', 1270, 1885, 190),
+    ],
+    otherPage: {
+      background,
+      elements: [
+        ...frame(), D('ganesha', 750, 590, 330), T('{{hostName}} invite you to celebrate the wedding of', 810, 50, 'Playfair Display', '#7A3B12', { italic: true, width: 1160, lineHeight: 1.25, maxLines: 2 }), T('{{brideName}} & {{groomName}}', 950, 140, 'Great Vibes', '#B3202E', { width: 1200, maxLines: 1, lineHeight: 1.15 }),
+        ...[['One', '#F2B632', 'haldi-bowl'], ['Two', '#6E9B4B', 'henna-hand'], ['Three', '#C2387A', 'dhol'], ['Four', '#B3202E', 'kalash']].flatMap(([k, c, icon], i) => {
+          const y = 1160 + i * 172;
+          return [S('rounded', 190, y, 1120, 152, '#FFFFFF', { radius: 30, stroke: c, strokeWidth: 4 }), D(icon, 280, y + 76, icon === 'henna-hand' ? 74 : icon === 'kalash' ? 88 : 116), T(`{{event${k}}}`, y + 14, 58, 'Playfair Display', '#8E1B2E', { bold: true, x: 390, width: 880, align: 'left', maxLines: 1 }), T(`{{when${k}}}`, y + 88, 44, 'Playfair Display', '#5D3A1A', { x: 390, width: 890, align: 'left', maxLines: 1 })];
+        }),
+        T('{{address}}\nRSVP {{rsvp}}', 1866, 46, 'Playfair Display', '#7A3B12', { bold: true, lineHeight: 1.3 }),
+      ],
+    },
+  };
+});
+
+template('wedding-012', 'Peacock Mandap', 'wedding', 'indian', 'premium', {
+  ...BLESSED, alsoIn: ['reception', 'sangeet'], tags: ['indian', 'hindu', 'ganesha', 'ganpati', 'mantra', 'teal', 'peacock', 'gold', 'bells', 'two page', 'modern'],
+  description: 'Gold brush-stroke Ganesha and temple bells on peacock teal, with the Mangalam mantra. Two pages.',
+  fields: { brideName: 'Kavya', groomName: 'Nikhil', brideParents: 'Mrs Sudha and Mr Hari Nair', groomParents: 'Mrs Asha and Mr Vijay Menon', eventDate: '2028-01-23', eventTime: '09:30', venue: 'Mayur Mandap', address: 'Marine Drive, Kochi', rsvp: 'Nair family, 98765 00005' },
+}, () => {
+  const background = { fill: glow('#0F6B6B', '#07383F'), pattern: { id: 'jaali', color: '#E3B04B', scale: 0.8, opacity: 0.09 } };
+  const frame = () => [B('palace', 60, '#D9A23B', 5), D('mandala-lace', 750, 2260, 1000, { opacity: 0.5 })];
+  return {
+    background,
+    elements: [
+      ...frame(), D('temple-bells', 250, 300, 250), D('temple-bells', 1250, 300, 250, { flipX: true }), D('ganesha-strokes', 750, 590, 640, { colors: { main: GOLD, gem: '#F2A93B' } }),
+      T(MANGALAM, 1080, 56, DEVA, '#F6D98F', { width: 1200, lineHeight: 1.45 }), T('{{brideName}}', 1275, 190, 'Great Vibes', '#FFFFFF', { maxLines: 1, lineHeight: 1.1 }), T('weds', 1482, 56, 'Cormorant Garamond', '#F6D98F', { italic: true, width: 300 }), T('{{groomName}}', 1540, 190, 'Great Vibes', '#FFFFFF', { maxLines: 1, lineHeight: 1.1 }),
+      D('peacock-feather', 210, 1690, 190, { angle: -18 }), D('peacock-feather', 1290, 1690, 190, { angle: 18, flipX: true }),
+    ],
+    otherPage: {
+      background,
+      elements: [
+        ...frame(), D('ganesha', 750, 400, 370, { colors: { ...lineArt('#0D5C5E', '#E9C06A') } }), T(OM_GAM, 640, 58, DEVA, '#F6D98F', { maxLines: 1 }),
+        T('{{brideParents}}\nand {{groomParents}}\ninvite you to the wedding of', 744, 54, 'Cormorant Garamond', '#FFFFFF', { bold: true, width: 1120, lineHeight: 1.25, maxLines: 3 }), T('{{brideName}} & {{groomName}}', 980, 160, 'Great Vibes', GOLD, { width: 1240, maxLines: 1, lineHeight: 1.15 }),
+        D('divider', 750, 1220, 600, { colors: { main: '#E3B04B' } }), T('{{eventDate}}\n{{eventTime}}', 1270, 68, 'Cormorant Garamond', '#F6D98F', { bold: true, lineHeight: 1.2 }), T('{{venue}}\n{{address}}', 1460, 58, 'Cormorant Garamond', '#FFFFFF', { bold: true, lineHeight: 1.2 }), T('RSVP {{rsvp}}', 1640, 52, 'Cormorant Garamond', '#F6D98F', { bold: true, maxLines: 1 }),
+      ],
+    },
+  };
+});
+
+template('wedding-013', 'Shubh Vivah Patrika', 'wedding', 'indian', 'free', {
+  ...BLESSED, featured: true, tags: ['indian', 'hindu', 'ganesha', 'ganpati', 'mantra', 'hindi', 'patrika', 'kankotri', 'lagna patrika', 'yellow', 'red', 'two page', 'traditional', 'शुभ विवाह', 'विवाह पत्रिका'],
+  description: 'A traditional wedding card written fully in Hindi, with Ganesha, mantras, muhurat and both families.',
+  fields: { brideName: 'सौ. कां. पूजा', groomName: 'चि. राहुल', brideParents: 'श्रीमती सुनीता एवं श्री महेश शर्मा', groomParents: 'श्रीमती रेखा एवं श्री अशोक वर्मा', dateWords: 'रविवार, 12 दिसंबर 2027', muhurat: 'सायं 7:15 बजे', venue: 'मंगलम् भवन', address: 'गांधी मार्ग, इंदौर', rsvp: 'शर्मा परिवार, 98765 00006' },
+}, () => {
+  const background = { fill: glow('#FFE9A8', '#F7C64B'), pattern: { id: 'jaali', color: '#C8372D', scale: 0.7, opacity: 0.08 } };
+  const RED = '#A81C1C';
+  const frame = () => [B('double', 56, RED, 6), D('marigold-string', 190, 350, 200), D('marigold-string', 1310, 350, 200, { flipX: true })];
+  return {
+    background,
+    elements: [
+      ...frame(), T(OM_GANESHA, 140, 66, DEVA, RED, { width: 800, maxLines: 1 }), D('ganesha', 750, 660, 700, { colors: { main: '#F0A73A', cloth: '#C8372D' } }), T(VAKRATUNDA, 1110, 56, DEVA, '#7A1414', { width: 1200, lineHeight: 1.45 }),
+      T('शुभ विवाह', 1290, 190, 'Rozha One', RED, { lineHeight: 1.15, maxLines: 1 }), T('{{brideName}}', 1540, 116, 'Yatra One', '#7A1414', { maxLines: 1, lineHeight: 1.15 }), T('संग', 1682, 58, DEVA, RED, { width: 300 }), T('{{groomName}}', 1758, 116, 'Yatra One', '#7A1414', { maxLines: 1, lineHeight: 1.15 }),
+      D('kalash', 240, 1850, 210), D('kalash', 1260, 1850, 210),
+    ],
+    otherPage: {
+      background,
+      elements: [
+        ...frame(), D('ganesha', 750, 330, 330, { colors: { main: '#F0A73A', cloth: '#C8372D' } }), T(MANGALAM, 550, 50, DEVA, RED, { width: 1160, lineHeight: 1.45 }),
+        T('{{brideParents}}\nकी सुपुत्री', 750, 56, DEVA, '#5D1A12', { width: 1180, lineHeight: 1.35 }), T('{{brideName}}', 905, 120, 'Yatra One', RED, { maxLines: 1, lineHeight: 1.15 }), T('का शुभ विवाह', 1056, 56, DEVA, '#5D1A12'), T('{{groomName}}', 1130, 112, 'Yatra One', RED, { maxLines: 1, lineHeight: 1.15 }),
+        T('सुपुत्र {{groomParents}}\nके साथ होना निश्चित हुआ है।', 1304, 56, DEVA, '#5D1A12', { width: 1180, lineHeight: 1.35 }), D('divider', 750, 1480, 560, { colors: { main: RED } }),
+        T('{{dateWords}}\nशुभ मुहूर्त: {{muhurat}}', 1520, 62, DEVA, RED, { lineHeight: 1.35 }), T('{{venue}}, {{address}}', 1706, 56, DEVA, '#5D1A12', { width: 1160, maxLines: 1 }), T('आप सपरिवार सादर आमंत्रित हैं।\n{{rsvp}}', 1800, 52, DEVA, '#5D1A12', { width: 1100, lineHeight: 1.4 }),
+      ],
+    },
+  };
+});
+
+/* Winter greetings -------------------------------------------------------------------- */
+template('christmas-005', 'Lantern Night', 'christmas', 'greeting', 'free', {
+  ...BLESSED, featured: true, size: [1500, 1875], alsoIn: ['new-year'], tags: ['christmas', 'xmas', 'holiday', 'happy holidays', 'greeting card', 'pine', 'lantern', 'navy', 'gold', 'snow', 'winter'],
+  description: 'Snowy pine, gold baubles and a glowing lantern above a sleeping village.',
+  fields: { eventName: 'Happy Holidays', message: 'May your home be warm, your table full and your days bright.', hostName: 'With love, the Bennett family' },
+}, () => ({
+  background: { fill: grad(90, '#101B3A', '#1D2F5C', '#2C4478') },
+  elements: [
+    D('snowfall', 750, 450, 1500, { opacity: 0.5 }), D('snowy-village', 750, 1500, 1540), S('ellipse', 210, 330, 1080, 1010, { type: 'radial', angle: 0, stops: [{ offset: 0, color: '#FFF8E6' }, { offset: 0.72, color: '#FFF3D6' }, { offset: 1, color: '#F6DFAB' }] }), S('ellipse', 236, 356, 1028, 958, 'rgba(255,255,255,0)', { stroke: '#C99A45', strokeWidth: 5 }),
+    D('string-lights', 750, 90, 1560), corner('winter-bough', 'tl', 760, 20), corner('winter-bough', 'tr', 640, 20), D('gold-bauble', 1235, 420, 190), D('gold-bauble', 1080, 260, 130, { colors: { main: '#B3202E', accent: '#F6D98F', dark: '#6B1220' } }),
+    T('{{eventName}}', 540, 206, 'Great Vibes', GOLD_DEEP, { width: 900, lineHeight: 0.98, maxLines: 2 }), D('divider', 750, 1024, 460, { colors: { main: '#B8862F' } }), T('{{message}}', 1056, 54, 'Cormorant Garamond', '#24365F', { bold: true, width: 760, lineHeight: 1.2, maxLines: 3 }),
+    D('candle-lantern', 1240, 1560, 330), T('{{hostName}}', 1760, 64, 'Cormorant Garamond', '#24365F', { bold: true, italic: true, x: 90, width: 940, maxLines: 1 }),
+  ],
+}));
+
+template('christmas-006', 'Velvet & Pine', 'christmas', 'greeting', 'premium', {
+  ...BLESSED, size: [2100, 1500], alsoIn: ['new-year'], tags: ['christmas', 'xmas', 'season greetings', 'greeting card', 'holiday', 'pine', 'burgundy', 'cream', 'gold', 'landscape', 'winter'],
+  description: 'Snow-dusted pine and a velvet bow on warm cream, with gold baubles on burgundy.',
+  fields: { eventName: "Season's Greetings", message: 'Wishing you peace, good company and a bright year ahead.', hostName: 'From all of us at the Moore house' },
+}, () => ({
+  background: { fill: grad(20, '#7A1428', '#560C1E'), pattern: { id: 'damask', color: '#A33A50', scale: 0.7, opacity: 0.3 } },
+  elements: [
+    S('rounded', 150, 150, 1800, 1200, '#FFFAEE', { radius: 22 }), B('double', 182, '#C99A45', 5), corner('winter-bough', 'tl', 880, 10), corner('winter-bough', 'br', 880, 10),
+    D('gold-bauble', 1700, 265, 220), D('gold-bauble', 1500, 180, 150, { colors: { main: '#8E1B2E', accent: '#F6D98F', dark: '#5B0F22' } }),
+    T('{{eventName}}', 520, 220, 'Great Vibes', '#8E1B2E', { width: 1400, maxLines: 1, lineHeight: 1.15 }), D('divider', 1050, 830, 520, { colors: { main: '#B8862F' } }), T('{{message}}', 880, 66, 'Cormorant Garamond', '#4A2328', { bold: true, width: 1000, lineHeight: 1.2, maxLines: 2 }), T('{{hostName}}', 1100, 58, 'Cormorant Garamond', '#9A6B1F', { bold: true, italic: true, width: 1000, maxLines: 1 }),
   ],
 }));

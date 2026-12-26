@@ -1,7 +1,7 @@
 import type { CardDocument, FieldDefinition } from '@/types';
 import { getImage, loadDocumentAssets } from '@/features/editor/assets';
 import { photoSource } from '@/features/editor/canvasPaint';
-import { DPI } from '@/features/editor/document';
+import { allElements, DPI, pagesOf } from '@/features/editor/document';
 import { setJpegDpi, setPngDpi } from '@/features/exports/imageMetadata';
 import { slugify } from '@/utils';
 
@@ -21,7 +21,7 @@ export interface ExportOptions {
 const BLEED = Math.round((3 / 25.4) * DPI);
 const SLUG = 75;
 
-/** Render a card to a file. Runs entirely in the browser. */
+/** Render a card to a file, in the browser. A PDF holds every page; other files hold the page on show. */
 export async function exportDocument(doc: CardDocument, options: ExportOptions): Promise<Blob> {
   await loadDocumentAssets(doc);
   switch (options.format) {
@@ -54,24 +54,28 @@ async function exportPdf(doc: CardDocument, bleed: boolean): Promise<Blob> {
     import('@/features/exports/svgRenderer'),
   ]);
   const margin = bleed ? BLEED + SLUG : 0;
-  const markup = await renderSvg(doc, bleed ? { bleed: BLEED, slug: SLUG } : {});
-  const svg = new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement;
   const width = ((doc.width + 2 * margin) / DPI) * 72;
   const height = ((doc.height + 2 * margin) / DPI) * 72;
+  const orientation = width > height ? 'landscape' : 'portrait';
   const pdf = new jsPDF({
     unit: 'pt',
     format: [width, height],
-    orientation: width > height ? 'landscape' : 'portrait',
+    orientation,
     compress: true,
     putOnlyUsedFonts: true, // text is outlined, so no fonts should be listed
   });
   pdf.setProperties({ title: 'Invitation', creator: 'Toran Cards' });
   const host = document.createElement('div');
   host.style.cssText = 'position:fixed;left:-99999px;top:0;visibility:hidden';
-  host.append(svg);
   document.body.append(host);
   try {
-    await svg2pdf(svg, pdf, { x: 0, y: 0, width, height });
+    for (const [i, page] of pagesOf(doc).entries()) {
+      const markup = await renderSvg(page, bleed ? { bleed: BLEED, slug: SLUG } : {});
+      const svg = new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement;
+      if (i) pdf.addPage([width, height], orientation);
+      host.replaceChildren(svg);
+      await svg2pdf(svg, pdf, { x: 0, y: 0, width, height });
+    }
   } finally {
     host.remove();
   }
@@ -80,7 +84,7 @@ async function exportPdf(doc: CardDocument, bleed: boolean): Promise<Blob> {
 
 /** Photos that will print below 150 DPI at their current size. */
 export function lowResolutionPhotos(doc: CardDocument): number {
-  return doc.elements.filter((el) => {
+  return allElements(doc).filter((el) => {
     if (el.type !== 'image' || !el.src) return false;
     const img = getImage(el.src);
     return img ? (photoSource(el, img).width / el.width) * DPI < 150 : false;
@@ -88,7 +92,7 @@ export function lowResolutionPhotos(doc: CardDocument): number {
 }
 
 export const emptyPhotoFrames = (doc: CardDocument) =>
-  doc.elements.filter((el) => el.type === 'image' && !el.src).length;
+  allElements(doc).filter((el) => el.type === 'image' && !el.src).length;
 
 const NAME_KEYS = ['personName', 'babyName', 'groomName', 'brideName', 'partnerOne', 'partnerTwo', 'family', 'company'];
 

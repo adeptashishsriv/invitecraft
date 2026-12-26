@@ -31,8 +31,8 @@ const colorsOf = (value, out = []) => {
   return out;
 };
 write('template-index.json', templates.map((t) => {
-  const { elements, background, fields: _, ...rest } = t;
+  const { elements, background, otherPage, fields: _, ...rest } = t;
   const palette = [...new Set([...colorsOf(background), ...colorsOf(elements)])].slice(0, 5);
-  return { ...rest, palette, hasPhoto: elements.some((e) => e.type === 'image') };
+  return { ...rest, palette, hasPhoto: [...elements, ...(otherPage?.elements ?? [])].some((e) => e.type === 'image'), ...(otherPage ? { pages: 2 } : {}) };
 }), true);
 console.log(`${templates.length} templates, ${decorations.length} decorations, ${patterns.length} patterns`);

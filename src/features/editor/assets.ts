@@ -5,6 +5,7 @@ import patternsJson from '@/data/patterns.json';
 import type {
   ArtLayer, CardDocument, Decoration, DecorationElement, Fill, FontDefinition, PaintLayer, PatternDefinition,
 } from '@/types';
+import { allElements } from '@/features/editor/document';
 import { assetUrl } from '@/utils';
 
 export type DecorationSummary = Omit<Decoration, 'layers'>;
@@ -74,12 +75,12 @@ export function loadFont(family: string, bold = false, italic = false): Promise<
 /** Everything a document needs before it can be drawn correctly. */
 export async function loadDocumentAssets(doc: CardDocument): Promise<void> {
   const jobs: Promise<unknown>[] = [];
-  for (const el of doc.elements) {
+  for (const el of allElements(doc)) {
     if (el.type === 'decoration') jobs.push(loadDecoration(el.asset));
     if (el.type === 'text') jobs.push(loadFont(el.fontFamily, el.bold, el.italic));
     if (el.type === 'image' && el.src) jobs.push(loadImage(el.src));
   }
-  if (doc.background.image) jobs.push(loadImage(doc.background.image));
+  for (const image of [doc.background.image, doc.otherPage?.background.image]) if (image) jobs.push(loadImage(image));
   await Promise.all(jobs);
 }
 

@@ -1431,5 +1431,148 @@
       "main": "#5EEAD4",
       "accent": "#A78BFA"
     }
+  },
+  {
+    "id": "ganesha",
+    "name": "Seated Ganesha",
+    "group": "Indian",
+    "tier": "free",
+    "width": 1000,
+    "height": 1180,
+    "colors": {
+      "main": "#E3B04B",
+      "line": "#6B1220",
+      "accent": "#F6D98F",
+      "light": "#FFF8E7",
+      "gem": "#B3202E",
+      "cloth": "#C8372D"
+    }
+  },
+  {
+    "id": "ganesha-strokes",
+    "name": "Ganesha in strokes",
+    "group": "Indian",
+    "tier": "free",
+    "width": 760,
+    "height": 960,
+    "colors": {
+      "main": "#B8862F",
+      "gem": "#B3202E"
+    }
+  },
+  {
+    "id": "medallion",
+    "name": "Damask medallion",
+    "group": "Frames",
+    "tier": "free",
+    "width": 1040,
+    "height": 1300,
+    "colors": {
+      "main": "#E3B04B",
+      "accent": "#F6D98F",
+      "fill": "#5B0F22"
+    }
+  },
+  {
+    "id": "scroll-band",
+    "name": "Scroll band",
+    "group": "Frames",
+    "tier": "free",
+    "width": 240,
+    "height": 1500,
+    "colors": {
+      "main": "#E3B04B",
+      "accent": "#F6D98F",
+      "fill": "#5B0F22"
+    }
+  },
+  {
+    "id": "mandala-lace",
+    "name": "Lace mandala",
+    "group": "Indian",
+    "tier": "free",
+    "width": 1000,
+    "height": 1000,
+    "colors": {
+      "main": "#E3B04B",
+      "accent": "#F6D98F"
+    }
+  },
+  {
+    "id": "lobed-arch",
+    "name": "Lobed palace arch",
+    "group": "Frames",
+    "tier": "free",
+    "width": 1300,
+    "height": 1920,
+    "colors": {
+      "main": "#8E1B2E",
+      "gold": "#E3B04B",
+      "edge": "#F6D98F"
+    }
+  },
+  {
+    "id": "temple-bells",
+    "name": "Temple bells",
+    "group": "Indian",
+    "tier": "free",
+    "width": 360,
+    "height": 900,
+    "colors": {
+      "main": "#D9A23B",
+      "dark": "#8F6420",
+      "accent": "#F6D98F",
+      "cloth": "#C8372D"
+    }
+  },
+  {
+    "id": "winter-bough",
+    "name": "Snowy pine bough",
+    "group": "Winter",
+    "tier": "free",
+    "width": 1000,
+    "height": 1000,
+    "colors": {
+      "leaf": "#2A5F4C",
+      "leaf2": "#4C8069",
+      "stem": "#3E2C23",
+      "snow": "#EAF3F8",
+      "main": "#D9A23B",
+      "accent": "#F9E3A6",
+      "dark": "#8F6420",
+      "berry": "#C2263E",
+      "cone": "#7A5138",
+      "cone2": "#5D3B28",
+      "ribbon": "#8E1B2E",
+      "ribbon2": "#6B1220"
+    }
+  },
+  {
+    "id": "gold-bauble",
+    "name": "Gold bauble",
+    "group": "Winter",
+    "tier": "free",
+    "width": 260,
+    "height": 640,
+    "colors": {
+      "main": "#D9A23B",
+      "accent": "#F9E3A6",
+      "dark": "#8F6420"
+    }
+  },
+  {
+    "id": "candle-lantern",
+    "name": "Candle lantern",
+    "group": "Winter",
+    "tier": "free",
+    "width": 460,
+    "height": 760,
+    "colors": {
+      "main": "#3B2A22",
+      "accent": "#C99A45",
+      "light": "#FFE3A1",
+      "flame": "#FF9F2E",
+      "snow": "#F5FAFD"
+    }
   }
 ]

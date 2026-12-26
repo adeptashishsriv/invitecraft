@@ -1,0 +1,592 @@
+{
+  "id": "wedding-010",
+  "name": "Lotus Darbar",
+  "category": "wedding",
+  "alsoIn": [
+    "reception"
+  ],
+  "subcategory": "indian",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Ganesha beneath a lobed palace arch, with golden lotuses above and elephants below. Two pages.",
+  "tags": [
+    "indian",
+    "hindu",
+    "ganesha",
+    "ganpati",
+    "mantra",
+    "red",
+    "gold",
+    "lotus",
+    "elephant",
+    "mandala",
+    "two page",
+    "royal"
+  ],
+  "featured": true,
+  "rank": 26,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "brideName",
+      "label": "Bride's name",
+      "type": "text",
+      "value": "Ishita"
+    },
+    {
+      "key": "groomName",
+      "label": "Groom's name",
+      "type": "text",
+      "value": "Arjun"
+    },
+    {
+      "key": "brideParents",
+      "label": "Bride's parents",
+      "type": "text",
+      "value": "Mrs Rekha and Mr Mohan Desai"
+    },
+    {
+      "key": "groomParents",
+      "label": "Groom's parents",
+      "type": "text",
+      "value": "Mrs Kavita and Mr Vinod Joshi"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-11-28"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "18:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Kamal Mahal"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "Lake View Road, Udaipur"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Desai family, 98765 00003"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#A81C2B"
+        },
+        {
+          "offset": 1,
+          "color": "#7A1020"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "mandala-lace-1",
+      "type": "decoration",
+      "asset": "mandala-lace",
+      "x": -450,
+      "y": 680,
+      "width": 900,
+      "height": 900,
+      "opacity": 0.75
+    },
+    {
+      "id": "mandala-lace-2",
+      "type": "decoration",
+      "asset": "mandala-lace",
+      "x": 1050,
+      "y": 680,
+      "width": 900,
+      "height": 900,
+      "opacity": 0.75
+    },
+    {
+      "id": "lobed-arch-3",
+      "type": "decoration",
+      "asset": "lobed-arch",
+      "x": 120,
+      "y": 140,
+      "width": 1260,
+      "height": 1861,
+      "colors": {
+        "main": "#8E1424"
+      }
+    },
+    {
+      "id": "lotus-4",
+      "type": "decoration",
+      "asset": "lotus",
+      "x": 625,
+      "y": 40,
+      "width": 250,
+      "height": 156,
+      "colors": {
+        "main": "#F2B632",
+        "dark": "#D98E1F",
+        "accent": "#FFE08A",
+        "leaf": "#5B8C5A"
+      }
+    },
+    {
+      "id": "lotus-5",
+      "type": "decoration",
+      "asset": "lotus",
+      "x": 391,
+      "y": 127,
+      "width": 190,
+      "height": 119,
+      "colors": {
+        "main": "#F2B632",
+        "dark": "#D98E1F",
+        "accent": "#FFE08A",
+        "leaf": "#5B8C5A"
+      },
+      "angle": -12
+    },
+    {
+      "id": "lotus-6",
+      "type": "decoration",
+      "asset": "lotus",
+      "x": 919,
+      "y": 127,
+      "width": 190,
+      "height": 119,
+      "colors": {
+        "main": "#F2B632",
+        "dark": "#D98E1F",
+        "accent": "#FFE08A",
+        "leaf": "#5B8C5A"
+      },
+      "angle": 12
+    },
+    {
+      "id": "ganesha-7",
+      "type": "decoration",
+      "asset": "ganesha",
+      "x": 430,
+      "y": 353,
+      "width": 640,
+      "height": 755,
+      "colors": {
+        "line": "#6B0F1C"
+      }
+    },
+    {
+      "width": 1040,
+      "lineHeight": 1.45,
+      "id": "text-8",
+      "type": "text",
+      "text": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+      "x": 230,
+      "y": 1130,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 52,
+      "fill": "#F6D98F"
+    },
+    {
+      "italic": true,
+      "width": 900,
+      "maxLines": 1,
+      "id": "text-9",
+      "type": "text",
+      "text": "Shubh Vivah",
+      "x": 300,
+      "y": 1310,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 84,
+      "fill": "#FFFFFF"
+    },
+    {
+      "width": 1020,
+      "maxLines": 1,
+      "lineHeight": 1.15,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{brideName}} & {{groomName}}",
+      "x": 240,
+      "y": 1420,
+      "fontFamily": "Great Vibes",
+      "fontSize": 150,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "elephant-11",
+      "type": "decoration",
+      "asset": "elephant",
+      "x": 200,
+      "y": 1622,
+      "width": 440,
+      "height": 347,
+      "colors": {
+        "main": "#E3B04B",
+        "dark": "#B07A22",
+        "accent": "#B3202E",
+        "gold": "#FBE3A0",
+        "light": "#FFF6DC"
+      }
+    },
+    {
+      "id": "elephant-12",
+      "type": "decoration",
+      "asset": "elephant",
+      "x": 860,
+      "y": 1622,
+      "width": 440,
+      "height": 347,
+      "flipX": true,
+      "colors": {
+        "main": "#E3B04B",
+        "dark": "#B07A22",
+        "accent": "#B3202E",
+        "gold": "#FBE3A0",
+        "light": "#FFF6DC"
+      }
+    },
+    {
+      "id": "kalash-13",
+      "type": "decoration",
+      "asset": "kalash",
+      "x": 655,
+      "y": 1687,
+      "width": 190,
+      "height": 256
+    }
+  ],
+  "otherPage": {
+    "background": {
+      "fill": {
+        "type": "radial",
+        "angle": 0,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#A81C2B"
+          },
+          {
+            "offset": 1,
+            "color": "#7A1020"
+          }
+        ]
+      }
+    },
+    "elements": [
+      {
+        "id": "mandala-lace-14",
+        "type": "decoration",
+        "asset": "mandala-lace",
+        "x": -450,
+        "y": 680,
+        "width": 900,
+        "height": 900,
+        "opacity": 0.75
+      },
+      {
+        "id": "mandala-lace-15",
+        "type": "decoration",
+        "asset": "mandala-lace",
+        "x": 1050,
+        "y": 680,
+        "width": 900,
+        "height": 900,
+        "opacity": 0.75
+      },
+      {
+        "id": "lobed-arch-16",
+        "type": "decoration",
+        "asset": "lobed-arch",
+        "x": 120,
+        "y": 140,
+        "width": 1260,
+        "height": 1861,
+        "colors": {
+          "main": "#8E1424"
+        }
+      },
+      {
+        "id": "lotus-17",
+        "type": "decoration",
+        "asset": "lotus",
+        "x": 625,
+        "y": 40,
+        "width": 250,
+        "height": 156,
+        "colors": {
+          "main": "#F2B632",
+          "dark": "#D98E1F",
+          "accent": "#FFE08A",
+          "leaf": "#5B8C5A"
+        }
+      },
+      {
+        "id": "lotus-18",
+        "type": "decoration",
+        "asset": "lotus",
+        "x": 391,
+        "y": 127,
+        "width": 190,
+        "height": 119,
+        "colors": {
+          "main": "#F2B632",
+          "dark": "#D98E1F",
+          "accent": "#FFE08A",
+          "leaf": "#5B8C5A"
+        },
+        "angle": -12
+      },
+      {
+        "id": "lotus-19",
+        "type": "decoration",
+        "asset": "lotus",
+        "x": 919,
+        "y": 127,
+        "width": 190,
+        "height": 119,
+        "colors": {
+          "main": "#F2B632",
+          "dark": "#D98E1F",
+          "accent": "#FFE08A",
+          "leaf": "#5B8C5A"
+        },
+        "angle": 12
+      },
+      {
+        "width": 900,
+        "maxLines": 1,
+        "id": "text-20",
+        "type": "text",
+        "text": "॥ श्री गणेशाय नमः ॥",
+        "x": 300,
+        "y": 420,
+        "fontFamily": "Tiro Devanagari Hindi",
+        "fontSize": 62,
+        "fill": "#F6D98F"
+      },
+      {
+        "bold": true,
+        "width": 980,
+        "lineHeight": 1.25,
+        "id": "text-21",
+        "type": "text",
+        "text": "{{brideParents}}\nrequest the honour of your presence at the wedding of their daughter",
+        "x": 260,
+        "y": 530,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 52,
+        "fill": "#FFF3DC"
+      },
+      {
+        "width": 1000,
+        "maxLines": 1,
+        "lineHeight": 1.1,
+        "id": "text-22",
+        "type": "text",
+        "text": "{{brideName}}",
+        "x": 250,
+        "y": 745,
+        "fontFamily": "Great Vibes",
+        "fontSize": 180,
+        "fill": {
+          "type": "linear",
+          "angle": 18,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#B8893B"
+            },
+            {
+              "offset": 0.25,
+              "color": "#F3DC9B"
+            },
+            {
+              "offset": 0.5,
+              "color": "#C99A45"
+            },
+            {
+              "offset": 0.75,
+              "color": "#F6E3AC"
+            },
+            {
+              "offset": 1,
+              "color": "#B8893B"
+            }
+          ]
+        }
+      },
+      {
+        "italic": true,
+        "id": "text-23",
+        "type": "text",
+        "text": "with",
+        "x": 150,
+        "y": 946,
+        "width": 1200,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 60,
+        "fill": "#F6D98F"
+      },
+      {
+        "width": 1000,
+        "maxLines": 1,
+        "lineHeight": 1.1,
+        "id": "text-24",
+        "type": "text",
+        "text": "{{groomName}}",
+        "x": 250,
+        "y": 1010,
+        "fontFamily": "Great Vibes",
+        "fontSize": 180,
+        "fill": {
+          "type": "linear",
+          "angle": 18,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#B8893B"
+            },
+            {
+              "offset": 0.25,
+              "color": "#F3DC9B"
+            },
+            {
+              "offset": 0.5,
+              "color": "#C99A45"
+            },
+            {
+              "offset": 0.75,
+              "color": "#F6E3AC"
+            },
+            {
+              "offset": 1,
+              "color": "#B8893B"
+            }
+          ]
+        }
+      },
+      {
+        "bold": true,
+        "width": 980,
+        "lineHeight": 1.2,
+        "id": "text-25",
+        "type": "text",
+        "text": "son of {{groomParents}}",
+        "x": 260,
+        "y": 1220,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 52,
+        "fill": "#FFF3DC"
+      },
+      {
+        "id": "divider-26",
+        "type": "decoration",
+        "asset": "divider",
+        "x": 470,
+        "y": 1329,
+        "width": 560,
+        "height": 75,
+        "colors": {
+          "main": "#E3B04B"
+        }
+      },
+      {
+        "bold": true,
+        "width": 980,
+        "lineHeight": 1.2,
+        "id": "text-27",
+        "type": "text",
+        "text": "{{eventDate}}\n{{eventTime}}",
+        "x": 260,
+        "y": 1410,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 62,
+        "fill": "#F6D98F"
+      },
+      {
+        "bold": true,
+        "width": 980,
+        "lineHeight": 1.2,
+        "id": "text-28",
+        "type": "text",
+        "text": "{{venue}}\n{{address}}",
+        "x": 260,
+        "y": 1580,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 54,
+        "fill": "#FFF3DC"
+      },
+      {
+        "bold": true,
+        "width": 980,
+        "maxLines": 1,
+        "id": "text-29",
+        "type": "text",
+        "text": "RSVP {{rsvp}}",
+        "x": 260,
+        "y": 1740,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 48,
+        "fill": "#F6D98F"
+      },
+      {
+        "id": "lotus-30",
+        "type": "decoration",
+        "asset": "lotus",
+        "x": 650,
+        "y": 1823,
+        "width": 200,
+        "height": 125,
+        "colors": {
+          "main": "#F2B632",
+          "dark": "#D98E1F",
+          "accent": "#FFE08A",
+          "leaf": "#5B8C5A"
+        }
+      }
+    ]
+  }
+}

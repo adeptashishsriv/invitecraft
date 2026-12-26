@@ -1,7 +1,7 @@
 /* Designs live in IndexedDB in this browser. For someone who is signed in, those
    that belong to the account are also copied there by features/account/sync.ts. */
 import type { CardDocument, SavedDesign, UploadedImage } from '@/types';
-import { parseDocument } from '@/features/editor/document';
+import { fromPageOne, parseDocument } from '@/features/editor/document';
 import { currentUserId } from '@/features/account/session';
 import { database } from '@/features/storage/database';
 import { createId } from '@/utils';
@@ -35,7 +35,7 @@ export async function saveDesign({ id, name, templateId, thumbnail, document }: 
     const existing = await tx.store.get(id);
     const now = Date.now();
     const design: SavedDesign = {
-      id, name, templateId, thumbnail, document,
+      id, name, templateId, thumbnail, document: fromPageOne(document),
       createdAt: existing?.createdAt ?? now,
       // Always later than before, because this is how a change is recognised.
       updatedAt: Math.max(now, (existing?.updatedAt ?? 0) + 1),
@@ -132,7 +132,7 @@ export async function forgetAccount(ownerId: string): Promise<void> {
 /* Design files --------------------------------------------------------------- */
 
 export function serializeDesign(name: string, templateId: string | null, document: CardDocument): string {
-  return JSON.stringify({ format: FILE_FORMAT, version: 1, name, templateId, document }, null, 2);
+  return JSON.stringify({ format: FILE_FORMAT, version: 1, name, templateId, document: fromPageOne(document) }, null, 2);
 }
 
 /** Read an exported design. Throws an explanation the person can act on. */

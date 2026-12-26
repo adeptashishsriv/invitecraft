@@ -1,0 +1,654 @@
+{
+  "id": "wedding-008",
+  "name": "Ivory Blessing",
+  "category": "wedding",
+  "alsoIn": [
+    "engagement",
+    "reception"
+  ],
+  "subcategory": "indian",
+  "type": "free",
+  "width": 2100,
+  "height": 900,
+  "orientation": "landscape",
+  "description": "A soft ivory card with a gold Ganesha on the front and room for both families inside.",
+  "tags": [
+    "indian",
+    "hindu",
+    "ganesha",
+    "ganpati",
+    "mantra",
+    "ivory",
+    "cream",
+    "gold",
+    "two page",
+    "landscape",
+    "elegant"
+  ],
+  "featured": false,
+  "rank": 28,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "brideName",
+      "label": "Bride's name",
+      "type": "text",
+      "value": "Nandini"
+    },
+    {
+      "key": "groomName",
+      "label": "Groom's name",
+      "type": "text",
+      "value": "Aditya"
+    },
+    {
+      "key": "brideParents",
+      "label": "Bride's parents",
+      "type": "text",
+      "value": "Mrs Uma and Mr Ramesh Rao"
+    },
+    {
+      "key": "groomParents",
+      "label": "Groom's parents",
+      "type": "text",
+      "value": "Mrs Geeta and Mr Anil Kulkarni"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2028-02-06"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "10:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Chandan Hall"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "Temple Street, Bengaluru"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Rao family, 98765 00001"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FFFBF2"
+        },
+        {
+          "offset": 1,
+          "color": "#F5E9D0"
+        }
+      ]
+    },
+    "pattern": {
+      "id": "damask",
+      "color": "#E3CFA3",
+      "scale": 0.7,
+      "opacity": 0.3
+    }
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "rect",
+      "x": 690,
+      "y": 0,
+      "width": 720,
+      "height": 900,
+      "fill": {
+        "type": "linear",
+        "angle": 90,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FFF9EA"
+          },
+          {
+            "offset": 0.5,
+            "color": "#F4E2B8"
+          },
+          {
+            "offset": 1,
+            "color": "#FFF9EA"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shape-2",
+      "type": "shape",
+      "shape": "rect",
+      "x": 686,
+      "y": 0,
+      "width": 8,
+      "height": 900,
+      "fill": {
+        "type": "linear",
+        "angle": 12,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#8F6420"
+          },
+          {
+            "offset": 0.25,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.5,
+            "color": "#A87A2C"
+          },
+          {
+            "offset": 0.75,
+            "color": "#D4AC5A"
+          },
+          {
+            "offset": 1,
+            "color": "#8F6420"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "rect",
+      "x": 705,
+      "y": 0,
+      "width": 3,
+      "height": 900,
+      "fill": {
+        "type": "linear",
+        "angle": 12,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#8F6420"
+          },
+          {
+            "offset": 0.25,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.5,
+            "color": "#A87A2C"
+          },
+          {
+            "offset": 0.75,
+            "color": "#D4AC5A"
+          },
+          {
+            "offset": 1,
+            "color": "#8F6420"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shape-4",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1393,
+      "y": 0,
+      "width": 3,
+      "height": 900,
+      "fill": {
+        "type": "linear",
+        "angle": 12,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#8F6420"
+          },
+          {
+            "offset": 0.25,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.5,
+            "color": "#A87A2C"
+          },
+          {
+            "offset": 0.75,
+            "color": "#D4AC5A"
+          },
+          {
+            "offset": 1,
+            "color": "#8F6420"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shape-5",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1406,
+      "y": 0,
+      "width": 8,
+      "height": 900,
+      "fill": {
+        "type": "linear",
+        "angle": 12,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#8F6420"
+          },
+          {
+            "offset": 0.25,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.5,
+            "color": "#A87A2C"
+          },
+          {
+            "offset": 0.75,
+            "color": "#D4AC5A"
+          },
+          {
+            "offset": 1,
+            "color": "#8F6420"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ganesha-6",
+      "type": "decoration",
+      "asset": "ganesha",
+      "x": 780,
+      "y": 77,
+      "width": 540,
+      "height": 637,
+      "colors": {
+        "main": "#EBC878",
+        "accent": "#FBE9BF",
+        "light": "#FFFDF6",
+        "cloth": "#D9A23B",
+        "line": "#8F6420",
+        "gem": "#B3532E"
+      }
+    },
+    {
+      "width": 660,
+      "maxLines": 1,
+      "id": "text-7",
+      "type": "text",
+      "text": "ॐ गं गणपतये नमः",
+      "x": 720,
+      "y": 756,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 58,
+      "fill": "#8F6420"
+    },
+    {
+      "width": 600,
+      "maxLines": 1,
+      "lineHeight": 1.2,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{brideName}}",
+      "x": 50,
+      "y": 350,
+      "fontFamily": "Great Vibes",
+      "fontSize": 130,
+      "fill": "#9A6B1F"
+    },
+    {
+      "width": 600,
+      "maxLines": 1,
+      "lineHeight": 1.2,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{groomName}}",
+      "x": 1450,
+      "y": 350,
+      "fontFamily": "Great Vibes",
+      "fontSize": 130,
+      "fill": "#9A6B1F"
+    },
+    {
+      "id": "divider-10",
+      "type": "decoration",
+      "asset": "divider",
+      "x": 160,
+      "y": 535,
+      "width": 380,
+      "height": 51,
+      "colors": {
+        "main": "#B8862F"
+      }
+    },
+    {
+      "id": "divider-11",
+      "type": "decoration",
+      "asset": "divider",
+      "x": 1560,
+      "y": 535,
+      "width": 380,
+      "height": 51,
+      "colors": {
+        "main": "#B8862F"
+      }
+    }
+  ],
+  "otherPage": {
+    "background": {
+      "fill": {
+        "type": "radial",
+        "angle": 0,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FFFBF2"
+          },
+          {
+            "offset": 1,
+            "color": "#F5E9D0"
+          }
+        ]
+      },
+      "pattern": {
+        "id": "damask",
+        "color": "#E3CFA3",
+        "scale": 0.7,
+        "opacity": 0.3
+      }
+    },
+    "elements": [
+      {
+        "id": "shape-12",
+        "type": "shape",
+        "shape": "rect",
+        "x": 700,
+        "y": 0,
+        "width": 700,
+        "height": 900,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFF9EA"
+            },
+            {
+              "offset": 0.5,
+              "color": "#F8EACB"
+            },
+            {
+              "offset": 1,
+              "color": "#FFF9EA"
+            }
+          ]
+        }
+      },
+      {
+        "id": "shape-13",
+        "type": "shape",
+        "shape": "rect",
+        "x": 697,
+        "y": 0,
+        "width": 6,
+        "height": 900,
+        "fill": {
+          "type": "linear",
+          "angle": 12,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#8F6420"
+            },
+            {
+              "offset": 0.25,
+              "color": "#C99A45"
+            },
+            {
+              "offset": 0.5,
+              "color": "#A87A2C"
+            },
+            {
+              "offset": 0.75,
+              "color": "#D4AC5A"
+            },
+            {
+              "offset": 1,
+              "color": "#8F6420"
+            }
+          ]
+        }
+      },
+      {
+        "id": "shape-14",
+        "type": "shape",
+        "shape": "rect",
+        "x": 1397,
+        "y": 0,
+        "width": 6,
+        "height": 900,
+        "fill": {
+          "type": "linear",
+          "angle": 12,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#8F6420"
+            },
+            {
+              "offset": 0.25,
+              "color": "#C99A45"
+            },
+            {
+              "offset": 0.5,
+              "color": "#A87A2C"
+            },
+            {
+              "offset": 0.75,
+              "color": "#D4AC5A"
+            },
+            {
+              "offset": 1,
+              "color": "#8F6420"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ganesha-15",
+        "type": "decoration",
+        "asset": "ganesha",
+        "x": 975,
+        "y": 32,
+        "width": 150,
+        "height": 177,
+        "colors": {
+          "main": "#EBC878",
+          "accent": "#FBE9BF",
+          "cloth": "#D9A23B",
+          "line": "#8F6420",
+          "gem": "#B3532E"
+        }
+      },
+      {
+        "bold": true,
+        "italic": true,
+        "width": 640,
+        "id": "text-16",
+        "type": "text",
+        "text": "The wedding of",
+        "x": 730,
+        "y": 222,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 42,
+        "fill": "#6B5230"
+      },
+      {
+        "width": 650,
+        "lineHeight": 1.02,
+        "maxLines": 2,
+        "id": "text-17",
+        "type": "text",
+        "text": "{{brideName}}\n& {{groomName}}",
+        "x": 725,
+        "y": 280,
+        "fontFamily": "Great Vibes",
+        "fontSize": 116,
+        "fill": "#9A6B1F"
+      },
+      {
+        "bold": true,
+        "width": 640,
+        "lineHeight": 1.2,
+        "id": "text-18",
+        "type": "text",
+        "text": "{{eventDate}}\n{{eventTime}}",
+        "x": 730,
+        "y": 570,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 48,
+        "fill": "#6B5230"
+      },
+      {
+        "bold": true,
+        "width": 640,
+        "lineHeight": 1.2,
+        "maxLines": 3,
+        "id": "text-19",
+        "type": "text",
+        "text": "{{venue}}\n{{address}}",
+        "x": 730,
+        "y": 706,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 42,
+        "fill": "#6B5230"
+      },
+      {
+        "uppercase": true,
+        "letterSpacing": 160,
+        "bold": true,
+        "width": 580,
+        "id": "text-20",
+        "type": "text",
+        "text": "Bride's family",
+        "x": 60,
+        "y": 230,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 34,
+        "fill": "#9A6B1F"
+      },
+      {
+        "bold": true,
+        "width": 610,
+        "lineHeight": 1.25,
+        "id": "text-21",
+        "type": "text",
+        "text": "{{brideParents}}\ninvite you to bless the marriage of their daughter",
+        "x": 45,
+        "y": 316,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 40,
+        "fill": "#6B5230"
+      },
+      {
+        "width": 560,
+        "maxLines": 1,
+        "lineHeight": 1.2,
+        "id": "text-22",
+        "type": "text",
+        "text": "{{brideName}}",
+        "x": 70,
+        "y": 500,
+        "fontFamily": "Great Vibes",
+        "fontSize": 104,
+        "fill": "#9A6B1F"
+      },
+      {
+        "uppercase": true,
+        "letterSpacing": 160,
+        "bold": true,
+        "width": 580,
+        "id": "text-23",
+        "type": "text",
+        "text": "Groom's family",
+        "x": 1460,
+        "y": 230,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 34,
+        "fill": "#9A6B1F"
+      },
+      {
+        "bold": true,
+        "width": 610,
+        "lineHeight": 1.25,
+        "id": "text-24",
+        "type": "text",
+        "text": "{{groomParents}}\ninvite you to bless the marriage of their son",
+        "x": 1445,
+        "y": 316,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 40,
+        "fill": "#6B5230"
+      },
+      {
+        "width": 560,
+        "maxLines": 1,
+        "lineHeight": 1.2,
+        "id": "text-25",
+        "type": "text",
+        "text": "{{groomName}}",
+        "x": 1470,
+        "y": 500,
+        "fontFamily": "Great Vibes",
+        "fontSize": 104,
+        "fill": "#9A6B1F"
+      },
+      {
+        "bold": true,
+        "width": 580,
+        "maxLines": 1,
+        "id": "text-26",
+        "type": "text",
+        "text": "RSVP {{rsvp}}",
+        "x": 60,
+        "y": 760,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 38,
+        "fill": "#6B5230"
+      },
+      {
+        "width": 580,
+        "maxLines": 1,
+        "id": "text-27",
+        "type": "text",
+        "text": "॥ श्री गणेशाय नमः ॥",
+        "x": 1460,
+        "y": 752,
+        "fontFamily": "Tiro Devanagari Hindi",
+        "fontSize": 44,
+        "fill": "#9A6B1F"
+      }
+    ]
+  }
+}

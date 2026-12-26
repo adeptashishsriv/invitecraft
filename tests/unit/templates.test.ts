@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { decorationList, fonts, patterns } from '@/features/editor/assets';
-import { parseDocument } from '@/features/editor/document';
+import { allElements, parseDocument } from '@/features/editor/document';
 import { BORDERS, SHAPES } from '@/features/editor/paths';
 import { placeholderKeys } from '@/features/templates/placeholders';
 import { categories, loadTemplateDocument, queryTemplates, templates, templatesIn } from '@/services/templateService';
@@ -28,7 +28,7 @@ describe('template library', () => {
     const doc = await loadTemplateDocument(id);
     const keys = new Set(doc.fields.map((f) => f.key));
     expect(doc.elements.filter((e) => e.type === 'text').length).toBeGreaterThan(2);
-    for (const el of doc.elements) {
+    for (const el of allElements(doc)) {
       if (el.type === 'text') {
         expect(fonts.some((f) => f.family === el.fontFamily), el.fontFamily).toBe(true);
         for (const key of placeholderKeys(el.text)) expect(keys.has(key), key).toBe(true);
@@ -40,7 +40,18 @@ describe('template library', () => {
       if (el.type === 'border') expect(BORDERS.some((b) => b.id === el.style), el.style).toBe(true);
     }
     if (doc.background.pattern) expect(patterns.some((p) => p.id === doc.background.pattern?.id)).toBe(true);
-    for (const size of ['', '-small']) expect(existsSync(`public/templates/${id}${size}.webp`)).toBe(true);
+    for (const size of ['', '-small', ...(doc.otherPage ? ['-2'] : [])]) expect(existsSync(`public/templates/${id}${size}.webp`)).toBe(true);
+  });
+
+  it('has two-page Indian wedding cards that open with Ganesha and a mantra', async () => {
+    const cards = templates.filter((t) => t.pages);
+    expect(cards.length).toBeGreaterThan(4);
+    for (const t of cards) {
+      const doc = await loadTemplateDocument(t.id);
+      expect(doc.shown).toBeUndefined();
+      expect(doc.elements.some((e) => e.type === 'decoration' && e.asset.startsWith('ganesha')), t.id).toBe(true);
+      expect(allElements(doc).some((e) => e.type === 'text' && /गणेशाय|गणपतये|वक्रतुण्ड|मङ्गलं/.test(e.text)), t.id).toBe(true);
+    }
   });
 
   it('ships every font face it lists, for screen and for export', () => {
@@ -98,6 +109,16 @@ describe('parseDocument', () => {
     expect(doc.elements[1]).toMatchObject({ src: '' });
     expect(new Set(doc.elements.map((e) => e.id)).size).toBe(4);
     expect(doc.fields.map((f) => f.key)).toContain('rsvp');
+  });
+  it('keeps a second page, makes ids unique across both, and opens at page 1', () => {
+    const page = (text: string) => ({ background: '#FFFFFF', elements: [{ type: 'text', id: 'same', text }, { type: 'image', src: 'https://tracker.example/x.png' }] });
+    const doc = parseDocument({ width: 700, height: 700, ...page('inside'), otherPage: page('front'), shown: 2 });
+    expect(doc.shown).toBeUndefined();
+    expect(doc.elements[0]).toMatchObject({ text: 'front' });
+    expect(doc.otherPage?.elements[0]).toMatchObject({ text: 'inside' });
+    expect(doc.otherPage?.elements[1]).toMatchObject({ src: '' });
+    expect(new Set(allElements(doc).map((e) => e.id)).size).toBe(4);
+    expect(parseDocument({ elements: [], otherPage: 'nonsense' }).otherPage).toBeUndefined();
   });
   it('refuses things that are not designs', () => {
     expect(() => parseDocument({ hello: 1 })).toThrow(/not a Toran Cards design/);

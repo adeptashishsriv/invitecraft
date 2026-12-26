@@ -1,0 +1,439 @@
+{
+  "id": "wedding-012",
+  "name": "Peacock Mandap",
+  "category": "wedding",
+  "alsoIn": [
+    "reception",
+    "sangeet"
+  ],
+  "subcategory": "indian",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Gold brush-stroke Ganesha and temple bells on peacock teal, with the Mangalam mantra. Two pages.",
+  "tags": [
+    "indian",
+    "hindu",
+    "ganesha",
+    "ganpati",
+    "mantra",
+    "teal",
+    "peacock",
+    "gold",
+    "bells",
+    "two page",
+    "modern"
+  ],
+  "featured": false,
+  "rank": 24,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "brideName",
+      "label": "Bride's name",
+      "type": "text",
+      "value": "Kavya"
+    },
+    {
+      "key": "groomName",
+      "label": "Groom's name",
+      "type": "text",
+      "value": "Nikhil"
+    },
+    {
+      "key": "brideParents",
+      "label": "Bride's parents",
+      "type": "text",
+      "value": "Mrs Sudha and Mr Hari Nair"
+    },
+    {
+      "key": "groomParents",
+      "label": "Groom's parents",
+      "type": "text",
+      "value": "Mrs Asha and Mr Vijay Menon"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2028-01-23"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "09:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Mayur Mandap"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "Marine Drive, Kochi"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Nair family, 98765 00005"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#0F6B6B"
+        },
+        {
+          "offset": 1,
+          "color": "#07383F"
+        }
+      ]
+    },
+    "pattern": {
+      "id": "jaali",
+      "color": "#E3B04B",
+      "scale": 0.8,
+      "opacity": 0.09
+    }
+  },
+  "elements": [
+    {
+      "id": "border-1",
+      "type": "border",
+      "style": "palace",
+      "x": 60,
+      "y": 60,
+      "width": 1380,
+      "height": 1980,
+      "color": "#D9A23B",
+      "thickness": 5
+    },
+    {
+      "id": "mandala-lace-2",
+      "type": "decoration",
+      "asset": "mandala-lace",
+      "x": 250,
+      "y": 1760,
+      "width": 1000,
+      "height": 1000,
+      "opacity": 0.5
+    },
+    {
+      "id": "temple-bells-3",
+      "type": "decoration",
+      "asset": "temple-bells",
+      "x": 125,
+      "y": -12,
+      "width": 250,
+      "height": 625
+    },
+    {
+      "id": "temple-bells-4",
+      "type": "decoration",
+      "asset": "temple-bells",
+      "x": 1125,
+      "y": -12,
+      "width": 250,
+      "height": 625,
+      "flipX": true
+    },
+    {
+      "id": "ganesha-strokes-5",
+      "type": "decoration",
+      "asset": "ganesha-strokes",
+      "x": 430,
+      "y": 186,
+      "width": 640,
+      "height": 808,
+      "colors": {
+        "main": {
+          "type": "linear",
+          "angle": 18,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#B8893B"
+            },
+            {
+              "offset": 0.25,
+              "color": "#F3DC9B"
+            },
+            {
+              "offset": 0.5,
+              "color": "#C99A45"
+            },
+            {
+              "offset": 0.75,
+              "color": "#F6E3AC"
+            },
+            {
+              "offset": 1,
+              "color": "#B8893B"
+            }
+          ]
+        },
+        "gem": "#F2A93B"
+      }
+    },
+    {
+      "width": 1200,
+      "lineHeight": 1.45,
+      "id": "text-6",
+      "type": "text",
+      "text": "मङ्गलं भगवान् विष्णुः मङ्गलं गरुडध्वजः ।\nमङ्गलं पुण्डरीकाक्षः मङ्गलायतनो हरिः ॥",
+      "x": 150,
+      "y": 1080,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 56,
+      "fill": "#F6D98F"
+    },
+    {
+      "maxLines": 1,
+      "lineHeight": 1.1,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{brideName}}",
+      "x": 150,
+      "y": 1275,
+      "width": 1200,
+      "fontFamily": "Great Vibes",
+      "fontSize": 190,
+      "fill": "#FFFFFF"
+    },
+    {
+      "italic": true,
+      "width": 300,
+      "id": "text-8",
+      "type": "text",
+      "text": "weds",
+      "x": 600,
+      "y": 1482,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 56,
+      "fill": "#F6D98F"
+    },
+    {
+      "maxLines": 1,
+      "lineHeight": 1.1,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{groomName}}",
+      "x": 150,
+      "y": 1540,
+      "width": 1200,
+      "fontFamily": "Great Vibes",
+      "fontSize": 190,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "peacock-feather-10",
+      "type": "decoration",
+      "asset": "peacock-feather",
+      "x": 115,
+      "y": 1431,
+      "width": 190,
+      "height": 519,
+      "angle": -18
+    },
+    {
+      "id": "peacock-feather-11",
+      "type": "decoration",
+      "asset": "peacock-feather",
+      "x": 1195,
+      "y": 1431,
+      "width": 190,
+      "height": 519,
+      "angle": 18,
+      "flipX": true
+    }
+  ],
+  "otherPage": {
+    "background": {
+      "fill": {
+        "type": "radial",
+        "angle": 0,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#0F6B6B"
+          },
+          {
+            "offset": 1,
+            "color": "#07383F"
+          }
+        ]
+      },
+      "pattern": {
+        "id": "jaali",
+        "color": "#E3B04B",
+        "scale": 0.8,
+        "opacity": 0.09
+      }
+    },
+    "elements": [
+      {
+        "id": "border-12",
+        "type": "border",
+        "style": "palace",
+        "x": 60,
+        "y": 60,
+        "width": 1380,
+        "height": 1980,
+        "color": "#D9A23B",
+        "thickness": 5
+      },
+      {
+        "id": "mandala-lace-13",
+        "type": "decoration",
+        "asset": "mandala-lace",
+        "x": 250,
+        "y": 1760,
+        "width": 1000,
+        "height": 1000,
+        "opacity": 0.5
+      },
+      {
+        "id": "ganesha-14",
+        "type": "decoration",
+        "asset": "ganesha",
+        "x": 565,
+        "y": 182,
+        "width": 370,
+        "height": 437,
+        "colors": {
+          "main": "#0D5C5E",
+          "accent": "#0D5C5E",
+          "light": "#0D5C5E",
+          "cloth": "#0D5C5E",
+          "line": "#E9C06A",
+          "gem": "#E9C06A"
+        }
+      },
+      {
+        "maxLines": 1,
+        "id": "text-15",
+        "type": "text",
+        "text": "ॐ गं गणपतये नमः",
+        "x": 150,
+        "y": 640,
+        "width": 1200,
+        "fontFamily": "Tiro Devanagari Hindi",
+        "fontSize": 58,
+        "fill": "#F6D98F"
+      },
+      {
+        "bold": true,
+        "width": 1120,
+        "lineHeight": 1.25,
+        "maxLines": 3,
+        "id": "text-16",
+        "type": "text",
+        "text": "{{brideParents}}\nand {{groomParents}}\ninvite you to the wedding of",
+        "x": 190,
+        "y": 744,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 54,
+        "fill": "#FFFFFF"
+      },
+      {
+        "width": 1240,
+        "maxLines": 1,
+        "lineHeight": 1.15,
+        "id": "text-17",
+        "type": "text",
+        "text": "{{brideName}} & {{groomName}}",
+        "x": 130,
+        "y": 980,
+        "fontFamily": "Great Vibes",
+        "fontSize": 160,
+        "fill": {
+          "type": "linear",
+          "angle": 18,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#B8893B"
+            },
+            {
+              "offset": 0.25,
+              "color": "#F3DC9B"
+            },
+            {
+              "offset": 0.5,
+              "color": "#C99A45"
+            },
+            {
+              "offset": 0.75,
+              "color": "#F6E3AC"
+            },
+            {
+              "offset": 1,
+              "color": "#B8893B"
+            }
+          ]
+        }
+      },
+      {
+        "id": "divider-18",
+        "type": "decoration",
+        "asset": "divider",
+        "x": 450,
+        "y": 1180,
+        "width": 600,
+        "height": 80,
+        "colors": {
+          "main": "#E3B04B"
+        }
+      },
+      {
+        "bold": true,
+        "lineHeight": 1.2,
+        "id": "text-19",
+        "type": "text",
+        "text": "{{eventDate}}\n{{eventTime}}",
+        "x": 150,
+        "y": 1270,
+        "width": 1200,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 68,
+        "fill": "#F6D98F"
+      },
+      {
+        "bold": true,
+        "lineHeight": 1.2,
+        "id": "text-20",
+        "type": "text",
+        "text": "{{venue}}\n{{address}}",
+        "x": 150,
+        "y": 1460,
+        "width": 1200,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 58,
+        "fill": "#FFFFFF"
+      },
+      {
+        "bold": true,
+        "maxLines": 1,
+        "id": "text-21",
+        "type": "text",
+        "text": "RSVP {{rsvp}}",
+        "x": 150,
+        "y": 1640,
+        "width": 1200,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 52,
+        "fill": "#F6D98F"
+      }
+    ]
+  }
+}

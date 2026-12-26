@@ -1,0 +1,332 @@
+{
+  "id": "wedding-009",
+  "name": "Sindoor & Gold",
+  "category": "wedding",
+  "alsoIn": [
+    "reception"
+  ],
+  "subcategory": "indian",
+  "type": "premium",
+  "width": 2100,
+  "height": 1500,
+  "orientation": "landscape",
+  "description": "A sindoor red panel with a sweeping gold Ganesha beside a calm white page.",
+  "tags": [
+    "indian",
+    "hindu",
+    "ganesha",
+    "ganpati",
+    "mantra",
+    "red",
+    "gold",
+    "mandala",
+    "landscape",
+    "white"
+  ],
+  "featured": true,
+  "rank": 27,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "brideName",
+      "label": "Bride's name",
+      "type": "text",
+      "value": "Tara"
+    },
+    {
+      "key": "groomName",
+      "label": "Groom's name",
+      "type": "text",
+      "value": "Rohan"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "The Verma and Kapoor families"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-11"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "18:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Raj Bagh"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "Station Road, Jaipur"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "98765 00002"
+    }
+  ],
+  "background": {
+    "fill": "#FFFCF5",
+    "pattern": {
+      "id": "damask",
+      "color": "#EAD9B4",
+      "scale": 0.8,
+      "opacity": 0.2
+    }
+  },
+  "elements": [
+    {
+      "id": "mandala-lace-1",
+      "type": "decoration",
+      "asset": "mandala-lace",
+      "x": 1730,
+      "y": 1130,
+      "width": 720,
+      "height": 720,
+      "opacity": 0.7,
+      "colors": {
+        "main": "#D9B56A",
+        "accent": "#E8CF95"
+      }
+    },
+    {
+      "id": "shape-2",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 0,
+      "width": 900,
+      "height": 1500,
+      "fill": {
+        "type": "linear",
+        "angle": 80,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B3202E"
+          },
+          {
+            "offset": 1,
+            "color": "#8E1424"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mandala-lace-3",
+      "type": "decoration",
+      "asset": "mandala-lace",
+      "x": -380,
+      "y": -380,
+      "width": 760,
+      "height": 760
+    },
+    {
+      "id": "mandala-lace-4",
+      "type": "decoration",
+      "asset": "mandala-lace",
+      "x": -380,
+      "y": 1120,
+      "width": 760,
+      "height": 760
+    },
+    {
+      "id": "ganesha-strokes-5",
+      "type": "decoration",
+      "asset": "ganesha-strokes",
+      "x": 190,
+      "y": 326,
+      "width": 640,
+      "height": 808,
+      "colors": {
+        "main": {
+          "type": "linear",
+          "angle": 18,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#B8893B"
+            },
+            {
+              "offset": 0.25,
+              "color": "#F3DC9B"
+            },
+            {
+              "offset": 0.5,
+              "color": "#C99A45"
+            },
+            {
+              "offset": 0.75,
+              "color": "#F6E3AC"
+            },
+            {
+              "offset": 1,
+              "color": "#B8893B"
+            }
+          ]
+        },
+        "gem": "#F6D98F"
+      }
+    },
+    {
+      "id": "shape-6",
+      "type": "shape",
+      "shape": "rect",
+      "x": 892,
+      "y": 0,
+      "width": 14,
+      "height": 1500,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "width": 620,
+      "maxLines": 1,
+      "id": "text-7",
+      "type": "text",
+      "text": "॥ श्री गणेशाय नमः ॥",
+      "x": 210,
+      "y": 1220,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 60,
+      "fill": "#F6D98F"
+    },
+    {
+      "width": 300,
+      "lineHeight": 1.2,
+      "id": "text-8",
+      "type": "text",
+      "text": "ॐ",
+      "x": 1350,
+      "y": 120,
+      "fontFamily": "Tiro Devanagari Hindi",
+      "fontSize": 130,
+      "fill": "#B3202E"
+    },
+    {
+      "bold": true,
+      "width": 1000,
+      "lineHeight": 1.25,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{hostName}}\ninvite you to the wedding of",
+      "x": 1000,
+      "y": 318,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 54,
+      "fill": "#5D2A2A"
+    },
+    {
+      "width": 1060,
+      "maxLines": 1,
+      "lineHeight": 1.1,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{brideName}}",
+      "x": 970,
+      "y": 490,
+      "fontFamily": "Great Vibes",
+      "fontSize": 210,
+      "fill": "#A81C2B"
+    },
+    {
+      "width": 200,
+      "italic": true,
+      "lineHeight": 1,
+      "id": "text-11",
+      "type": "text",
+      "text": "&",
+      "x": 1400,
+      "y": 728,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 90,
+      "fill": "#B8862F"
+    },
+    {
+      "width": 1060,
+      "maxLines": 1,
+      "lineHeight": 1.1,
+      "id": "text-12",
+      "type": "text",
+      "text": "{{groomName}}",
+      "x": 970,
+      "y": 810,
+      "fontFamily": "Great Vibes",
+      "fontSize": 210,
+      "fill": "#A81C2B"
+    },
+    {
+      "id": "divider-13",
+      "type": "decoration",
+      "asset": "divider",
+      "x": 1240,
+      "y": 1050,
+      "width": 520,
+      "height": 69,
+      "colors": {
+        "main": "#B8862F"
+      }
+    },
+    {
+      "bold": true,
+      "width": 1000,
+      "lineHeight": 1.2,
+      "id": "text-14",
+      "type": "text",
+      "text": "{{eventDate}}\n{{eventTime}} onwards",
+      "x": 1000,
+      "y": 1128,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 58,
+      "fill": "#A81C2B"
+    },
+    {
+      "bold": true,
+      "width": 1000,
+      "lineHeight": 1.25,
+      "id": "text-15",
+      "type": "text",
+      "text": "{{venue}}, {{address}}\nRSVP {{rsvp}}",
+      "x": 1000,
+      "y": 1284,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 50,
+      "fill": "#5D2A2A"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { Tooltip } from '@/components/ui/tooltip';
 import { addDraggable, addPhoto, DRAG_TYPE, importImages, type Draggable } from '@/features/editor/actions';
 import { CANVAS_PADDING, CanvasController } from '@/features/editor/CanvasController';
 import { useEditorStore } from '@/store/editorStore';
+import { cn } from '@/utils';
 
 export interface StageHandle { zoomBy(factor: number): void; isEditingText(): boolean }
 
@@ -18,6 +19,7 @@ export function CanvasStage({ ref, onOpenImage }: { ref: Ref<StageHandle>; onOpe
   const [zoom, setZoom] = useState(0.3);
   const width = useEditorStore((s) => s.document.width);
   const height = useEditorStore((s) => s.document.height);
+  const pageShown = useEditorStore((s) => (s.document.otherPage ? (s.document.shown ?? 1) : null));
 
   const fit = useCallback(() => {
     const box = scroller.current;
@@ -114,6 +116,13 @@ export function CanvasStage({ ref, onOpenImage }: { ref: Ref<StageHandle>; onOpe
           </div>
         </div>
       </div>
+      {pageShown && (
+        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 rounded-full bg-white p-1 shadow-soft max-sm:bottom-2 max-sm:left-2 max-sm:translate-x-0" role="group" aria-label="Pages">
+          {([1, 2] as const).map((n) => (
+            <button key={n} type="button" aria-pressed={pageShown === n} onClick={() => useEditorStore.getState().showPage(n)} className={cn('h-10 rounded-full px-4 text-sm font-semibold', pageShown === n ? 'bg-blush text-rani-dark' : 'text-ink-soft hover:bg-mist')}>Page {n}</button>
+          ))}
+        </div>
+      )}
       <div className="absolute right-4 bottom-4 flex items-center rounded-full max-sm:right-2 max-sm:bottom-2 max-sm:flex-col bg-white p-1 shadow-soft" role="group" aria-label="Zoom">
         <ZoomButton label="Zoom out" onClick={() => zoomBy(1 / 1.2)}><Minus className="size-4.5" /></ZoomButton>
         <output className="w-12 text-center text-sm tabular-nums max-sm:hidden" aria-live="off">{Math.round(zoom * 100)}%</output>

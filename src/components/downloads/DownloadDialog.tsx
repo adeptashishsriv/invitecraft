@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Input, Label } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { resizeDocument } from '@/features/editor/document';
+import { pagesOf, resizeDocument } from '@/features/editor/document';
 import { CARD_SIZES, describeSize, sizeFor, toPixels } from '@/features/exports/sizes';
 import { emptyPhotoFrames, exportDocument, exportFileName, lowResolutionPhotos, RASTER_DPI, type ExportFormat, type RasterQuality } from '@/services/exportService';
 import { getPreferences, setPreferences } from '@/services/storageService';
@@ -35,6 +35,7 @@ export function DownloadDialog({ target, onClose }: { target: DownloadTarget | n
 function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
   const [choice, setChoice] = useState<Choice>(() => CHOICES.find((c) => c.id === getPreferences().lastFormat)?.id ?? 'print');
   const [picture, setPicture] = useState<'png' | 'jpg'>('png');
+  const [which, setWhich] = useState<'both' | '1' | '2'>('both');
   const [size, setSize] = useState('original');
   const [orientation, setOrientation] = useState<'portrait' | 'landscape'>(doc.width > doc.height ? 'landscape' : 'portrait');
   const [custom, setCustom] = useState({ width: '6', height: '8', unit: 'in' as 'in' | 'mm' });
@@ -50,6 +51,7 @@ function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
     return resizeDocument(doc, s.width, s.height);
   }, [doc, size, orientation, customValid, customPixels.width, customPixels.height]);
 
+  const pages = useMemo(() => pagesOf(card), [card]);
   const raster = choice === 'high' || choice === 'standard';
   const quality: RasterQuality = choice === 'standard' ? 'standard' : 'high';
   const format: ExportFormat = choice === 'print' ? 'pdf' : choice === 'svg' ? 'svg' : picture;
@@ -57,6 +59,10 @@ function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
   const category = template && getCategory(template.category)?.name;
   const renamed = template && template.name !== name;
   const filename = exportFileName(category, renamed ? [] : doc.fields, name, format);
+  // A PDF holds both pages. Pictures hold one each.
+  const files = format === 'pdf' || pages.length === 1
+    ? [{ card, filename }]
+    : pages.map((page, i) => ({ card: page, filename: filename.replace(/(\.\w+)$/, `-page-${i + 1}$1`) })).filter((_, i) => which === 'both' || which === String(i + 1));
   const pixels = `${Math.round((card.width * RASTER_DPI[quality]) / 300)} × ${Math.round((card.height * RASTER_DPI[quality]) / 300)} pixels`;
   const missing = emptyPhotoFrames(card);
   const blurry = lowResolutionPhotos(card);
@@ -68,14 +74,17 @@ function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
       if (kind === 'print') {
         printPdf(await exportDocument(card, { format: 'pdf' }));
       } else {
-        const blob = await exportDocument(card, { format, quality, bleed: bleed && format === 'pdf' });
+        const made: File[] = [];
+        for (const f of files) {
+          const blob = await exportDocument(f.card, { format, quality, bleed: bleed && format === 'pdf' });
+          made.push(new File([blob], f.filename, { type: blob.type }));
+        }
         setPreferences({ lastFormat: choice });
-        const file = new File([blob], filename, { type: blob.type });
-        if (kind === 'share' && navigator.canShare?.({ files: [file] })) {
-          await navigator.share({ files: [file], title: name });
+        if (kind === 'share' && navigator.canShare?.({ files: made })) {
+          await navigator.share({ files: made, title: name });
         } else {
-          downloadBlob(blob, filename);
-          toast.success(kind === 'share' ? 'This browser cannot share that file type, so it was downloaded instead.' : `Saved as ${filename}`);
+          for (const file of made) downloadBlob(file, file.name);
+          toast.success(kind === 'share' ? 'This browser cannot share that file type, so it was downloaded instead.' : `Saved as ${made.map((f) => f.name).join(' and ')}`);
         }
       }
     } catch (error) {
@@ -90,8 +99,8 @@ function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
   return (
     <div className="grid gap-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
       <div className="grid content-center justify-items-center gap-3 rounded-2xl bg-mist p-5 max-md:hidden">
-        <CardPreview document={card} width={640} label={`Preview, ${describeSize(card)}`} className="max-h-[24rem] w-auto max-w-full rounded shadow-lift" />
-        <p className="text-sm text-ink-soft">{describeSize(card)}</p>
+        {pages.map((page, i) => <CardPreview key={i} document={page} width={640} label={pages.length > 1 ? `Page ${i + 1} preview, ${describeSize(card)}` : `Preview, ${describeSize(card)}`} className={cn('w-auto max-w-full rounded shadow-lift', pages.length > 1 ? 'max-h-[14rem]' : 'max-h-[24rem]')} />)}
+        <p className="text-sm text-ink-soft">{describeSize(card)}{pages.length > 1 && ', 2 pages'}</p>
       </div>
       <div>
         <DialogTitle>Download your invitation</DialogTitle>
@@ -109,6 +118,7 @@ function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
             <Select aria-label="Size" value={size} onValueChange={setSize} options={[{ value: 'original', label: 'As designed' }, ...CARD_SIZES.map((s) => ({ value: s.id, label: `${s.name}, ${s.detail}` })), { value: 'custom', label: 'Custom size' }]} />
           </div>
           {raster && <div><Label>Picture type</Label><Select aria-label="Picture type" value={picture} onValueChange={(v) => setPicture(v as 'png' | 'jpg')} options={[{ value: 'png', label: 'PNG, best quality' }, { value: 'jpg', label: 'JPG, smaller file' }]} /></div>}
+          {pages.length > 1 && format !== 'pdf' && <div className="sm:col-span-2"><Label>Pages</Label><Select aria-label="Pages" value={which} onValueChange={(v) => setWhich(v as typeof which)} options={[{ value: 'both', label: 'Both pages, as two files' }, { value: '1', label: 'Page 1 only' }, { value: '2', label: 'Page 2 only' }]} /></div>}
           {size !== 'original' && size !== 'custom' && size !== 'square' && <div><Label>Orientation</Label><Select aria-label="Orientation" value={orientation} onValueChange={(v) => setOrientation(v as 'portrait' | 'landscape')} options={[{ value: 'portrait', label: 'Portrait' }, { value: 'landscape', label: 'Landscape' }]} /></div>}
           {size === 'custom' && (
             <div className="grid grid-cols-3 gap-2.5 sm:col-span-2">
@@ -135,7 +145,7 @@ function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
           <Button size="lg" variant="secondary" disabled={busy !== null} onClick={() => void run('print')}><Printer /> Print</Button>
           {canShare && <Button size="lg" variant="secondary" disabled={busy !== null} onClick={() => void run('share')}><Share2 /> Share</Button>}
         </div>
-        <p className="mt-3 truncate text-sm text-ink-soft" title={filename}>{filename}</p>
+        <p className="mt-3 truncate text-sm text-ink-soft" title={files.map((f) => f.filename).join(', ')}>{files.map((f) => f.filename).join(', ')}</p>
       </div>
     </div>
   );

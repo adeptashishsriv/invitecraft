@@ -2,7 +2,7 @@ import {
   CalendarHeart, ChevronDown, Download, Ellipsis, Eye, FileDown, Flower2, FolderHeart, Image as ImageIcon, LayoutTemplate, Paintbrush,
   Redo2, RotateCcw, Save, Shapes, SlidersHorizontal, Type, Undo2, Upload,
 } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { AccountButton } from '@/components/account/AccountButton';
@@ -21,6 +21,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Tooltip } from '@/components/ui/tooltip';
 import { accountsEnabled } from '@/data/site';
+import { pagesOf } from '@/features/editor/document';
 import { useDesignSession } from '@/hooks/useDesignSession';
 import { useEditorShortcuts } from '@/hooks/useEditorShortcuts';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -88,6 +89,7 @@ function Editor({ save }: { save(): Promise<boolean> }) {
   const [download, setDownload] = useState<DownloadTarget | null>(null);
   const stage = useRef<StageHandle>(null);
   const document = useEditorStore((s) => s.document);
+  const pages = useMemo(() => pagesOf(document), [document]);
   const name = useEditorStore((s) => s.name);
   const templateId = useEditorStore((s) => s.templateId);
   const saveState = useEditorStore((s) => s.saveState);
@@ -191,7 +193,7 @@ function Editor({ save }: { save(): Promise<boolean> }) {
         <DialogContent className="sm:max-w-3xl">
           <DialogTitle>Preview</DialogTitle>
           <DialogDescription className="mt-1">This is how your card will look when it is downloaded.</DialogDescription>
-          <div className="mt-5 grid place-items-center rounded-2xl bg-mist p-4 sm:p-8"><CardPreview document={document} width={1100} label="Your finished invitation" className="max-h-[66dvh] w-auto max-w-full rounded shadow-lift" /></div>
+          <div className="mt-5 grid place-items-center gap-5 rounded-2xl bg-mist p-4 sm:p-8">{pages.map((page, i) => <CardPreview key={i} document={page} width={1100} label={i ? 'Your finished invitation, page 2' : 'Your finished invitation'} className="max-h-[66dvh] w-auto max-w-full rounded shadow-lift" />)}</div>
           <div className="mt-5 flex justify-end"><Button onClick={() => { setPreview(false); setDownload({ document, name, templateId }); }}><Download /> Download</Button></div>
         </DialogContent>
       </Dialog>

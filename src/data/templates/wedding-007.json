@@ -1,0 +1,449 @@
+{
+  "id": "wedding-007",
+  "name": "Maroon Medallion",
+  "category": "wedding",
+  "alsoIn": [
+    "reception",
+    "engagement"
+  ],
+  "subcategory": "indian",
+  "type": "premium",
+  "width": 2100,
+  "height": 900,
+  "orientation": "landscape",
+  "description": "Ganesha in a gold medallion on maroon damask, with a cream page inside for the invitation.",
+  "tags": [
+    "indian",
+    "hindu",
+    "ganesha",
+    "ganpati",
+    "mantra",
+    "maroon",
+    "gold",
+    "damask",
+    "two page",
+    "landscape",
+    "hindi"
+  ],
+  "featured": true,
+  "rank": 29,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "brideName",
+      "label": "Bride's name",
+      "type": "text",
+      "value": "Meera"
+    },
+    {
+      "key": "groomName",
+      "label": "Groom's name",
+      "type": "text",
+      "value": "Karan"
+    },
+    {
+      "key": "brideParents",
+      "label": "Bride's parents",
+      "type": "text",
+      "value": "Mrs Lata and Mr Suresh Iyer"
+    },
+    {
+      "key": "groomParents",
+      "label": "Groom's parents",
+      "type": "text",
+      "value": "Mrs Neeta and Mr Prakash Mehta"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-11-21"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "19:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Lotus Court"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "MG Road, Pune"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Iyer family, 98765 00000"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#7F1830"
+        },
+        {
+          "offset": 1,
+          "color": "#560C1E"
+        }
+      ]
+    },
+    "pattern": {
+      "id": "damask",
+      "color": "#A33A50",
+      "scale": 0.62,
+      "opacity": 0.42
+    }
+  },
+  "elements": [
+    {
+      "id": "scroll-band-1",
+      "type": "decoration",
+      "asset": "scroll-band",
+      "x": 85,
+      "y": -19,
+      "width": 150,
+      "height": 938
+    },
+    {
+      "id": "scroll-band-2",
+      "type": "decoration",
+      "asset": "scroll-band",
+      "x": 1865,
+      "y": -19,
+      "width": 150,
+      "height": 938
+    },
+    {
+      "id": "medallion-3",
+      "type": "decoration",
+      "asset": "medallion",
+      "x": 700,
+      "y": 13,
+      "width": 700,
+      "height": 875
+    },
+    {
+      "id": "ganesha-4",
+      "type": "decoration",
+      "asset": "ganesha",
+      "x": 840,
+      "y": 200,
+      "width": 420,
+      "height": 496,
+      "colors": {
+        "main": "#5B0F22",
+        "accent": "#5B0F22",
+        "light": "#5B0F22",
+        "cloth": "#5B0F22",
+        "line": "#EFC568",
+        "gem": "#EFC568"
+      }
+    },
+    {
+      "width": 440,
+      "lineHeight": 1.1,
+      "maxLines": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "शुभ",
+      "x": 260,
+      "y": 300,
+      "fontFamily": "Rozha One",
+      "fontSize": 190,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "width": 420,
+      "italic": true,
+      "maxLines": 1,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{brideName}}",
+      "x": 270,
+      "y": 545,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 66,
+      "fill": "#F6D98F"
+    },
+    {
+      "width": 460,
+      "lineHeight": 1.1,
+      "maxLines": 1,
+      "id": "text-7",
+      "type": "text",
+      "text": "विवाह",
+      "x": 1390,
+      "y": 300,
+      "fontFamily": "Rozha One",
+      "fontSize": 190,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "width": 420,
+      "italic": true,
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{groomName}}",
+      "x": 1410,
+      "y": 545,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 66,
+      "fill": "#F6D98F"
+    }
+  ],
+  "otherPage": {
+    "background": {
+      "fill": {
+        "type": "radial",
+        "angle": 0,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#7F1830"
+          },
+          {
+            "offset": 1,
+            "color": "#560C1E"
+          }
+        ]
+      },
+      "pattern": {
+        "id": "damask",
+        "color": "#A33A50",
+        "scale": 0.62,
+        "opacity": 0.42
+      }
+    },
+    "elements": [
+      {
+        "id": "scroll-band-9",
+        "type": "decoration",
+        "asset": "scroll-band",
+        "x": 85,
+        "y": -19,
+        "width": 150,
+        "height": 938
+      },
+      {
+        "id": "scroll-band-10",
+        "type": "decoration",
+        "asset": "scroll-band",
+        "x": 1865,
+        "y": -19,
+        "width": 150,
+        "height": 938
+      },
+      {
+        "id": "shape-11",
+        "type": "shape",
+        "shape": "rounded",
+        "x": 290,
+        "y": 50,
+        "width": 1520,
+        "height": 800,
+        "fill": "#FFF8E9",
+        "radius": 26
+      },
+      {
+        "id": "border-12",
+        "type": "border",
+        "style": "double",
+        "x": 312,
+        "y": 72,
+        "width": 1476,
+        "height": 756,
+        "color": "#B8862F",
+        "thickness": 4
+      },
+      {
+        "id": "ganesha-13",
+        "type": "decoration",
+        "asset": "ganesha",
+        "x": 988,
+        "y": 103,
+        "width": 124,
+        "height": 146,
+        "colors": {
+          "main": "#D9A23B",
+          "line": "#6B1220"
+        }
+      },
+      {
+        "width": 1100,
+        "id": "text-14",
+        "type": "text",
+        "text": "॥ श्री गणेशाय नमः ॥",
+        "x": 500,
+        "y": 250,
+        "fontFamily": "Tiro Devanagari Hindi",
+        "fontSize": 42,
+        "fill": "#8E1B2E"
+      },
+      {
+        "bold": true,
+        "width": 1300,
+        "lineHeight": 1.2,
+        "id": "text-15",
+        "type": "text",
+        "text": "{{brideParents}}\nrequest the honour of your presence at the wedding of their daughter",
+        "x": 400,
+        "y": 314,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 36,
+        "fill": "#4A2328"
+      },
+      {
+        "width": 600,
+        "maxLines": 1,
+        "lineHeight": 1.1,
+        "id": "text-16",
+        "type": "text",
+        "text": "{{brideName}}",
+        "x": 420,
+        "y": 412,
+        "fontFamily": "Great Vibes",
+        "fontSize": 104,
+        "fill": "#8E1B2E"
+      },
+      {
+        "italic": true,
+        "width": 160,
+        "id": "text-17",
+        "type": "text",
+        "text": "with",
+        "x": 970,
+        "y": 446,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 44,
+        "fill": "#B8862F"
+      },
+      {
+        "width": 600,
+        "maxLines": 1,
+        "lineHeight": 1.1,
+        "id": "text-18",
+        "type": "text",
+        "text": "{{groomName}}",
+        "x": 1080,
+        "y": 412,
+        "fontFamily": "Great Vibes",
+        "fontSize": 104,
+        "fill": "#8E1B2E"
+      },
+      {
+        "bold": true,
+        "width": 1300,
+        "maxLines": 1,
+        "id": "text-19",
+        "type": "text",
+        "text": "son of {{groomParents}}",
+        "x": 400,
+        "y": 528,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 36,
+        "fill": "#4A2328"
+      },
+      {
+        "id": "divider-20",
+        "type": "decoration",
+        "asset": "divider",
+        "x": 870,
+        "y": 578,
+        "width": 360,
+        "height": 48,
+        "colors": {
+          "main": "#B8862F"
+        }
+      },
+      {
+        "bold": true,
+        "width": 1300,
+        "maxLines": 1,
+        "id": "text-21",
+        "type": "text",
+        "text": "{{eventDate}}, {{eventTime}}",
+        "x": 400,
+        "y": 632,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 44,
+        "fill": "#8E1B2E"
+      },
+      {
+        "bold": true,
+        "width": 1300,
+        "lineHeight": 1.2,
+        "id": "text-22",
+        "type": "text",
+        "text": "{{venue}}, {{address}}\nRSVP {{rsvp}}",
+        "x": 400,
+        "y": 690,
+        "fontFamily": "Cormorant Garamond",
+        "fontSize": 36,
+        "fill": "#4A2328"
+      }
+    ]
+  }
+}

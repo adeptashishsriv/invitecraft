@@ -126,13 +126,22 @@ export interface FieldDefinition {
   hint?: string;
 }
 
-/** An editable card. Both templates and user designs carry one. */
-export interface CardDocument {
-  width: number;
-  height: number;
+/** One side of a card. */
+export interface CardPage {
   background: Background;
   elements: DesignElement[];
+}
+
+/** An editable card. Both templates and user designs carry one. */
+export interface CardDocument extends CardPage {
+  width: number;
+  height: number;
+  /** Shared by both pages, so a name only has to be typed once. */
   fields: FieldDefinition[];
+  /** Two-page cards only: the page that is not in `background` and `elements`. */
+  otherPage?: CardPage;
+  /** 2 while the editor shows the second page. Stored and exported cards start at page 1. */
+  shown?: 2;
 }
 
 export type Orientation = 'portrait' | 'landscape' | 'square';
@@ -159,10 +168,12 @@ export interface TemplateSummary {
   /** ISO date. */
   added: string;
   hasPhoto: boolean;
+  /** Present, and 2, for cards with a second page. */
+  pages?: 2;
 }
 
 export interface Template
-  extends Omit<TemplateSummary, 'palette' | 'hasPhoto'>,
+  extends Omit<TemplateSummary, 'palette' | 'hasPhoto' | 'pages'>,
     Omit<CardDocument, 'background'> {
   background: Background | string;
 }

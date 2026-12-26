@@ -1,6 +1,6 @@
 /* Development-only page that draws previews with the app's own renderer.
    Driven by scripts/render-previews.mjs. */
-import { parseDocument } from '@/features/editor/document';
+import { pagesOf, parseDocument } from '@/features/editor/document';
 import { decorationLayers, decorationList, loadDecoration, loadDocumentAssets, loadFont } from '@/features/editor/assets';
 import { paintLayers } from '@/features/editor/canvasPaint';
 import { clearFontCache, renderToCanvas } from '@/features/editor/fabricObjects';
@@ -11,9 +11,10 @@ const templates = import.meta.glob<{ default: unknown }>('/src/data/templates/*.
 
 Object.assign(window, {
   templateIds: templateIndex.map((t) => t.id),
+  twoPageIds: templateIndex.filter((t) => 'pages' in t).map((t) => t.id),
   decorationIds: decorationList.map((d) => d.id),
-  async renderTemplate(id: string, longSide: number) {
-    const doc = parseDocument((await templates[`/src/data/templates/${id}.json`]()).default);
+  async renderTemplate(id: string, longSide: number, page = 1) {
+    const doc = pagesOf(parseDocument((await templates[`/src/data/templates/${id}.json`]()).default))[page - 1];
     await loadDocumentAssets(doc);
     await loadFont('Jost');
     clearFontCache();

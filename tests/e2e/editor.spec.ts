@@ -209,3 +209,35 @@ test('My Designs: rename, duplicate, export, delete and import', async ({ page }
   await page.getByRole('link', { name: 'Edit Sunday supper' }).click();
   await expect(page.getByLabel('Design name')).toHaveValue('Sunday supper');
 });
+
+test('a two-page card is edited page by page and downloads both pages', async ({ page }) => {
+  const errors = watchErrors(page);
+  await openEditor(page, 'wedding-010');
+  await page.getByLabel("Bride's name").fill('Meenakshi');
+  await page.getByRole('button', { name: 'Page 2' }).click();
+  await expect(page.getByRole('button', { name: 'Page 2' })).toHaveAttribute('aria-pressed', 'true');
+  await clickCard(page, 0.5, 0.215);
+  await expect(page.getByRole('textbox', { name: 'Text', exact: true })).toHaveValue(/गणेशाय/);
+  await page.getByRole('textbox', { name: 'Text', exact: true }).fill('ॐ');
+  await waitForSave(page);
+  const [saved] = await savedDesigns(page) as unknown as { document: { shown?: number; elements: { asset?: string }[]; otherPage: { elements: { text?: string }[] } } }[];
+  expect(saved.document.shown).toBeUndefined();
+  expect(saved.document.elements.some((e) => e.asset === 'ganesha')).toBe(true);
+  expect(saved.document.otherPage.elements.some((e) => e.text === 'ॐ')).toBe(true);
+
+  const pdf = pdfInfo(await bytesOf(await exportAs(page, 'Print-ready PDF')));
+  expect(pdf).toMatchObject({ pages: 2, widthIn: 5, heightIn: 7 });
+
+  await page.getByRole('button', { name: 'Download', exact: true }).first().click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('radio', { name: /Standard download/ }).click();
+  const files: import('@playwright/test').Download[] = [];
+  page.on('download', (d) => files.push(d));
+  await dialog.getByRole('button', { name: 'Download' }).click();
+  await expect.poll(() => files.length, { timeout: 30_000 }).toBe(2);
+  expect(files.map((f) => f.suggestedFilename().slice(-10))).toEqual(['page-1.png', 'page-2.png']);
+  const [one, two] = await Promise.all(files.map(bytesOf));
+  expect(pngInfo(one)).toMatchObject({ width: 750, height: 1050 });
+  expect(one.equals(two)).toBe(false);
+  expect(errors).toEqual([]);
+});

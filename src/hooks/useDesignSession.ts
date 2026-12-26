@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import { createBlankDocument } from '@/features/editor/document';
+import { createBlankDocument, fromPageOne } from '@/features/editor/document';
 import { loadDocumentAssets } from '@/features/editor/assets';
 import { renderToCanvas } from '@/features/editor/fabricObjects';
 import { editLock } from '@/features/account/sync';
@@ -17,7 +17,8 @@ import { createId } from '@/utils';
 const AUTOSAVE_DELAY = 1200;
 const ACCOUNT_WAIT = 4000;
 
-export async function makeThumbnail(doc: CardDocument): Promise<string> {
+export async function makeThumbnail(source: CardDocument): Promise<string> {
+  const doc = fromPageOne(source);
   await loadDocumentAssets(doc).catch(() => undefined);
   return renderToCanvas(doc, 420 / Math.max(doc.width, doc.height), { placeholders: true }).toDataURL('image/jpeg', 0.82);
 }

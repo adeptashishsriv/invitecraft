@@ -1,6 +1,6 @@
 /* Creating, validating and transforming card documents. No DOM, no Fabric. */
 import type {
-  Background, BorderElement, CardDocument, DecorationElement, DesignElement, FieldDefinition,
+  Background, BorderElement, CardDocument, CardPage, DecorationElement, DesignElement, FieldDefinition,
   FieldType, Fill, ImageElement, ShapeElement, TextElement,
 } from '@/types';
 import { clamp, createId, round } from '@/utils';
@@ -59,6 +59,29 @@ export const createBlankDocument = (width = 1500, height = 2100): CardDocument =
   elements: [],
   fields: STANDARD_FIELDS.map((f) => ({ ...f })),
 });
+
+/* Pages ------------------------------------------------------------------- */
+
+/** Show the other side of a two-page card. Cards with one page stay as they are. */
+export function turnPage(doc: CardDocument): CardDocument {
+  if (!doc.otherPage) return doc;
+  const { shown, otherPage, background, elements, ...rest } = doc;
+  return { ...rest, ...otherPage, otherPage: { background, elements }, ...(shown ? {} : { shown: 2 as const }) };
+}
+
+/** The card opened at its first page, as it is stored and exported. */
+export const fromPageOne = (doc: CardDocument): CardDocument => (doc.shown ? turnPage(doc) : doc);
+
+/** Each page as a card of its own, in reading order. */
+export function pagesOf(doc: CardDocument): CardDocument[] {
+  const first = fromPageOne(doc);
+  const alone = ({ otherPage: _other, shown: _shown, ...page }: CardDocument): CardDocument => page;
+  return first.otherPage ? [alone(first), alone(turnPage(first))] : [first];
+}
+
+/** Every element on every page. */
+export const allElements = (doc: CardDocument): DesignElement[] =>
+  doc.otherPage ? [...doc.elements, ...doc.otherPage.elements] : doc.elements;
 
 /* Validation ------------------------------------------------------------ */
 
@@ -216,22 +239,28 @@ function parseFields(raw: unknown): FieldDefinition[] {
 /** Turn untrusted or abbreviated JSON into a complete, safe document. */
 export function parseDocument(raw: unknown): CardDocument {
   if (!isObject(raw) || !Array.isArray(raw.elements)) throw new Error('This file is not a Toran Cards design.');
+  // Ids are unique across both pages, because the canvas tells elements apart by them.
   const seen = new Set<string>();
-  const elements: DesignElement[] = [];
-  for (const item of raw.elements.slice(0, 500)) {
-    const el = parseElement(item);
-    if (!el) continue;
-    if (seen.has(el.id)) el.id = createId();
-    seen.add(el.id);
-    elements.push(el);
-  }
-  return {
+  const parsePage = (page: Raw, items: unknown[]): CardPage => {
+    const elements: DesignElement[] = [];
+    for (const item of items.slice(0, 500)) {
+      const el = parseElement(item);
+      if (!el) continue;
+      if (seen.has(el.id)) el.id = createId();
+      seen.add(el.id);
+      elements.push(el);
+    }
+    return { background: parseBackground(page.background), elements };
+  };
+  const page = parsePage(raw, raw.elements);
+  const other = isObject(raw.otherPage) && Array.isArray(raw.otherPage.elements) ? parsePage(raw.otherPage, raw.otherPage.elements) : undefined;
+  return fromPageOne({
     width: Math.round(num(raw.width, 1500, MIN_SIDE, MAX_SIDE)),
     height: Math.round(num(raw.height, 2100, MIN_SIDE, MAX_SIDE)),
-    background: parseBackground(raw.background),
-    elements,
+    ...page,
     fields: parseFields(raw.fields),
-  };
+    ...(other ? { otherPage: other, ...(raw.shown === 2 ? { shown: 2 as const } : {}) } : {}),
+  });
 }
 
 /* Resizing --------------------------------------------------------------- */
@@ -268,7 +297,7 @@ export function resizeDocument(doc: CardDocument, width: number, height: number)
   const h = Math.round(clamp(height, MIN_SIDE, MAX_SIDE));
   if (w === doc.width && h === doc.height) return doc;
   const s = Math.min(w / doc.width, h / doc.height);
-  const elements = doc.elements.map((el) => {
+  const fit = (el: DesignElement) => {
     const next = scaleElement(el, s);
     const artwork = el.type !== 'text' && el.angle % 90 === 0;
     const fx = follow(el.x, el.width, doc.width, w, s, artwork);
@@ -298,8 +327,11 @@ export function resizeDocument(doc: CardDocument, width: number, height: number)
     [next.x, next.width] = axis(fx, el.x, el.width, doc.width, w);
     [next.y, next.height] = axis(fy, el.y, el.height, doc.height, h);
     return next;
-  });
-  return { ...doc, width: w, height: h, elements };
+  };
+  return {
+    ...doc, width: w, height: h, elements: doc.elements.map(fit),
+    ...(doc.otherPage ? { otherPage: { ...doc.otherPage, elements: doc.otherPage.elements.map(fit) } } : {}),
+  };
 }
 
 export const orientationOf = (d: { width: number; height: number }) =>

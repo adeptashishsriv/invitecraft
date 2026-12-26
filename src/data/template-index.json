@@ -2290,5 +2290,361 @@
       "#8A6420"
     ],
     "hasPhoto": true
+  },
+  {
+    "id": "wedding-007",
+    "name": "Maroon Medallion",
+    "category": "wedding",
+    "alsoIn": [
+      "reception",
+      "engagement"
+    ],
+    "subcategory": "indian",
+    "type": "premium",
+    "width": 2100,
+    "height": 900,
+    "orientation": "landscape",
+    "description": "Ganesha in a gold medallion on maroon damask, with a cream page inside for the invitation.",
+    "tags": [
+      "indian",
+      "hindu",
+      "ganesha",
+      "ganpati",
+      "mantra",
+      "maroon",
+      "gold",
+      "damask",
+      "two page",
+      "landscape",
+      "hindi"
+    ],
+    "featured": true,
+    "rank": 29,
+    "added": "2026-12-26",
+    "palette": [
+      "#7F1830",
+      "#560C1E",
+      "#A33A50",
+      "#5B0F22",
+      "#EFC568"
+    ],
+    "hasPhoto": false,
+    "pages": 2
+  },
+  {
+    "id": "wedding-008",
+    "name": "Ivory Blessing",
+    "category": "wedding",
+    "alsoIn": [
+      "engagement",
+      "reception"
+    ],
+    "subcategory": "indian",
+    "type": "free",
+    "width": 2100,
+    "height": 900,
+    "orientation": "landscape",
+    "description": "A soft ivory card with a gold Ganesha on the front and room for both families inside.",
+    "tags": [
+      "indian",
+      "hindu",
+      "ganesha",
+      "ganpati",
+      "mantra",
+      "ivory",
+      "cream",
+      "gold",
+      "two page",
+      "landscape",
+      "elegant"
+    ],
+    "featured": false,
+    "rank": 28,
+    "added": "2026-12-26",
+    "palette": [
+      "#FFFBF2",
+      "#F5E9D0",
+      "#E3CFA3",
+      "#FFF9EA",
+      "#F4E2B8"
+    ],
+    "hasPhoto": false,
+    "pages": 2
+  },
+  {
+    "id": "wedding-009",
+    "name": "Sindoor & Gold",
+    "category": "wedding",
+    "alsoIn": [
+      "reception"
+    ],
+    "subcategory": "indian",
+    "type": "premium",
+    "width": 2100,
+    "height": 1500,
+    "orientation": "landscape",
+    "description": "A sindoor red panel with a sweeping gold Ganesha beside a calm white page.",
+    "tags": [
+      "indian",
+      "hindu",
+      "ganesha",
+      "ganpati",
+      "mantra",
+      "red",
+      "gold",
+      "mandala",
+      "landscape",
+      "white"
+    ],
+    "featured": true,
+    "rank": 27,
+    "added": "2026-12-26",
+    "palette": [
+      "#FFFCF5",
+      "#EAD9B4",
+      "#D9B56A",
+      "#E8CF95",
+      "#B3202E"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "wedding-010",
+    "name": "Lotus Darbar",
+    "category": "wedding",
+    "alsoIn": [
+      "reception"
+    ],
+    "subcategory": "indian",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Ganesha beneath a lobed palace arch, with golden lotuses above and elephants below. Two pages.",
+    "tags": [
+      "indian",
+      "hindu",
+      "ganesha",
+      "ganpati",
+      "mantra",
+      "red",
+      "gold",
+      "lotus",
+      "elephant",
+      "mandala",
+      "two page",
+      "royal"
+    ],
+    "featured": true,
+    "rank": 26,
+    "added": "2026-12-26",
+    "palette": [
+      "#A81C2B",
+      "#7A1020",
+      "#8E1424",
+      "#F2B632",
+      "#D98E1F"
+    ],
+    "hasPhoto": false,
+    "pages": 2
+  },
+  {
+    "id": "wedding-011",
+    "name": "Marigold Mangal",
+    "category": "wedding",
+    "alsoIn": [
+      "haldi",
+      "mehndi",
+      "sangeet"
+    ],
+    "subcategory": "indian",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A colourful Ganesha under a marigold toran, with a second page for haldi, mehndi, sangeet and wedding.",
+    "tags": [
+      "indian",
+      "hindu",
+      "ganesha",
+      "ganpati",
+      "mantra",
+      "marigold",
+      "orange",
+      "cream",
+      "programme",
+      "functions",
+      "two page",
+      "traditional"
+    ],
+    "featured": true,
+    "rank": 25,
+    "added": "2026-12-26",
+    "palette": [
+      "#FFFBEF",
+      "#FDE9C2",
+      "#E8A93A",
+      "#C8772A",
+      "#9C2A1C"
+    ],
+    "hasPhoto": false,
+    "pages": 2
+  },
+  {
+    "id": "wedding-012",
+    "name": "Peacock Mandap",
+    "category": "wedding",
+    "alsoIn": [
+      "reception",
+      "sangeet"
+    ],
+    "subcategory": "indian",
+    "type": "premium",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "Gold brush-stroke Ganesha and temple bells on peacock teal, with the Mangalam mantra. Two pages.",
+    "tags": [
+      "indian",
+      "hindu",
+      "ganesha",
+      "ganpati",
+      "mantra",
+      "teal",
+      "peacock",
+      "gold",
+      "bells",
+      "two page",
+      "modern"
+    ],
+    "featured": false,
+    "rank": 24,
+    "added": "2026-12-26",
+    "palette": [
+      "#0F6B6B",
+      "#07383F",
+      "#E3B04B",
+      "#D9A23B",
+      "#B8893B"
+    ],
+    "hasPhoto": false,
+    "pages": 2
+  },
+  {
+    "id": "wedding-013",
+    "name": "Shubh Vivah Patrika",
+    "category": "wedding",
+    "alsoIn": [],
+    "subcategory": "indian",
+    "type": "free",
+    "width": 1500,
+    "height": 2100,
+    "orientation": "portrait",
+    "description": "A traditional wedding card written fully in Hindi, with Ganesha, mantras, muhurat and both families.",
+    "tags": [
+      "indian",
+      "hindu",
+      "ganesha",
+      "ganpati",
+      "mantra",
+      "hindi",
+      "patrika",
+      "kankotri",
+      "lagna patrika",
+      "yellow",
+      "red",
+      "two page",
+      "traditional",
+      "शुभ विवाह",
+      "विवाह पत्रिका"
+    ],
+    "featured": true,
+    "rank": 23,
+    "added": "2026-12-26",
+    "palette": [
+      "#FFE9A8",
+      "#F7C64B",
+      "#C8372D",
+      "#A81C1C",
+      "#F0A73A"
+    ],
+    "hasPhoto": false,
+    "pages": 2
+  },
+  {
+    "id": "christmas-005",
+    "name": "Lantern Night",
+    "category": "christmas",
+    "alsoIn": [
+      "new-year"
+    ],
+    "subcategory": "greeting",
+    "type": "free",
+    "width": 1500,
+    "height": 1875,
+    "orientation": "portrait",
+    "description": "Snowy pine, gold baubles and a glowing lantern above a sleeping village.",
+    "tags": [
+      "christmas",
+      "xmas",
+      "holiday",
+      "happy holidays",
+      "greeting card",
+      "pine",
+      "lantern",
+      "navy",
+      "gold",
+      "snow",
+      "winter"
+    ],
+    "featured": true,
+    "rank": 22,
+    "added": "2026-12-26",
+    "palette": [
+      "#101B3A",
+      "#1D2F5C",
+      "#2C4478",
+      "#FFF8E6",
+      "#FFF3D6"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "christmas-006",
+    "name": "Velvet & Pine",
+    "category": "christmas",
+    "alsoIn": [
+      "new-year"
+    ],
+    "subcategory": "greeting",
+    "type": "premium",
+    "width": 2100,
+    "height": 1500,
+    "orientation": "landscape",
+    "description": "Snow-dusted pine and a velvet bow on warm cream, with gold baubles on burgundy.",
+    "tags": [
+      "christmas",
+      "xmas",
+      "season greetings",
+      "greeting card",
+      "holiday",
+      "pine",
+      "burgundy",
+      "cream",
+      "gold",
+      "landscape",
+      "winter"
+    ],
+    "featured": false,
+    "rank": 21,
+    "added": "2026-12-26",
+    "palette": [
+      "#7A1428",
+      "#560C1E",
+      "#A33A50",
+      "#FFFAEE",
+      "#C99A45"
+    ],
+    "hasPhoto": false
   }
 ]

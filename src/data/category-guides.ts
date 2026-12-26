@@ -23,8 +23,8 @@ export const categoryGuides: Record<string, CategoryGuide> = {
   },
   wedding: {
     noun: 'Wedding', title: 'Free Wedding Invitation Templates to Print',
-    meta: 'Free wedding invitation templates: floral, art deco, photo and Indian designs. Edit names, date and colours online and download a print-ready PDF.',
-    intro: 'Choose between soft florals, art deco gold, palace arches and cards with room for your own photo. Fonts, colours and flowers can all be matched to your day.',
+    meta: 'Free wedding invitation templates: floral, photo and two-page Indian cards with Ganesha and mantras. Edit online and download a print-ready PDF.',
+    intro: 'Choose between soft florals, art deco gold, palace arches and cards with room for your own photo. The Indian designs include two-page cards with Ganesha and a Sanskrit mantra on the front and the invitation inside, one of them entirely in Hindi. Fonts, colours and flowers can all be matched to your day.',
     wording: ['Together with their families, Sofia and James request the pleasure of your company at their wedding on Saturday 12 June at four o’clock.', 'We are getting married! Join us for the ceremony, dinner and a very full dance floor.'],
     tips: ['Send invitations six to eight weeks ahead, and earlier for guests who have to travel.', 'Keep gift lists and hotel details off the card and share them separately.', 'Print one copy at home to check the size and spelling before ordering the full set.'],
   },
