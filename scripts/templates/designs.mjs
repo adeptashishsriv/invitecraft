@@ -89,7 +89,7 @@ const VENUE = { venue: 'The Garden Pavilion', address: '14 Orchard Lane, Vancouv
 template('birthday-001', 'Confetti Cake', 'birthday', 'kids', 'free', {
   featured: true, tags: ['cake', 'confetti', 'kids', 'pink', 'fun'],
   description: 'A two-tier cake, bunting and a shower of confetti for a cheerful birthday.',
-  fields: { eventName: 'Birthday Party', personName: 'Mia', age: '7', eventDate: '2027-03-13', eventTime: '15:00', ...VENUE, rsvp: 'Asha, 604 555 0142' },
+  fields: { eventName: 'Birthday Party', personName: 'Gudia', age: '7', eventDate: '2026-12-26', eventTime: '15:00', ...VENUE, rsvp: 'Asha, 604 555 0142' },
 }, () => ({
   background: { fill: grad(90, '#FFF1F3', '#FFE1E8') },
   elements: [
