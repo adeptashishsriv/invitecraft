@@ -85,7 +85,7 @@ describe('resizeDocument', () => {
     const text = pick(back, 'new');
     expect(text.x + text.width / 2).toBeCloseTo(750);
     expect(text.y).toBeCloseTo(980);
-    expect(text.fontSize).toBe(70);
+    expect(text).toMatchObject({ fontSize: 70 });
   });
   it('does not touch the original', () => {
     resizeDocument(doc, 2100, 1500);
