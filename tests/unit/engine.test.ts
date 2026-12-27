@@ -62,6 +62,31 @@ describe('resizeDocument', () => {
     expect(border.x + border.width).toBeCloseTo(2100 - 75 * s);
     expect(pick(out, 'p')).toMatchObject({ x: 0, width: 2100 });
   });
+  it('comes back exactly the same, however often the card is turned', () => {
+    let card = doc;
+    for (let i = 0; i < 10; i++) {
+      const wide = resizeDocument(card, 2100, 1500);
+      expect(pick(wide, 't')).toMatchObject({ fontSize: 71.4 });
+      card = resizeDocument(resizeDocument(wide, 1200, 1800), 1500, 2100);
+    }
+    expect(card).toEqual(doc);
+  });
+  it('keeps changes made on the turned card, at the right size', () => {
+    const wide = resizeDocument(doc, 2100, 1500);
+    const edited = { ...wide, elements: wide.elements.map((e) => (e.id === 't' ? { ...e, y: e.y + 71.4286, opacity: 0.5 } : e)) };
+    const back = pick(resizeDocument(edited, 1500, 2100), 't');
+    expect(back).toMatchObject({ opacity: 0.5, fontSize: 100 });
+    expect(back.y).toBeCloseTo(1100, 1);
+    expect(back.width).toBeCloseTo(1200);
+  });
+  it('gives something added to the turned card a sensible place on the other side', () => {
+    const wide = resizeDocument(doc, 2100, 1500);
+    const back = resizeDocument({ ...wide, elements: [...wide.elements, createText({ id: 'new', x: 850, y: 700, width: 400, fontSize: 50 })] }, 1500, 2100);
+    const text = pick(back, 'new');
+    expect(text.x + text.width / 2).toBeCloseTo(750);
+    expect(text.y).toBeCloseTo(980);
+    expect(text.fontSize).toBe(70);
+  });
   it('does not touch the original', () => {
     resizeDocument(doc, 2100, 1500);
     expect(doc.width).toBe(1500);

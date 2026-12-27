@@ -1,7 +1,7 @@
 /* Creating, validating and transforming card documents. No DOM, no Fabric. */
 import type {
   Background, BorderElement, CardDocument, CardPage, DecorationElement, DesignElement, FieldDefinition,
-  FieldType, Fill, ImageElement, ShapeElement, TextElement,
+  FieldType, Fill, ImageElement, Measures, ShapeElement, TextElement,
 } from '@/types';
 import { clamp, createId, round } from '@/utils';
 
@@ -120,6 +120,14 @@ export const safeImageSource = (v: unknown): string => {
   return /^images\/[\w./-]+$/.test(v) && !v.includes('..') ? v : '';
 };
 
+function parseHome(raw: unknown): Pick<DesignElement, 'home'> {
+  const read = (v: unknown): Measures =>
+    Object.fromEntries(MEASURES.filter((k) => isObject(v) && typeof v[k] === 'number' && Number.isFinite(v[k])).map((k) => [k, num((v as Raw)[k], 0)]));
+  if (!isObject(raw)) return {};
+  const home = { at: read(raw.at), placed: read(raw.placed) };
+  return home.at.width > 0 && home.placed.width > 0 ? { home } : {};
+}
+
 export function parseElement(raw: unknown): DesignElement | null {
   if (!isObject(raw)) return null;
   const shared = {
@@ -131,6 +139,7 @@ export function parseElement(raw: unknown): DesignElement | null {
     angle: num(raw.angle, 0, -3600, 3600),
     opacity: num(raw.opacity, 1, 0, 1),
     locked: bool(raw.locked, false),
+    ...parseHome(raw.home),
   };
   switch (raw.type) {
     case 'text': {
@@ -254,9 +263,14 @@ export function parseDocument(raw: unknown): CardDocument {
   };
   const page = parsePage(raw, raw.elements);
   const other = isObject(raw.otherPage) && Array.isArray(raw.otherPage.elements) ? parsePage(raw.otherPage, raw.otherPage.elements) : undefined;
+  const side = (v: unknown, fallback: number) => Math.round(num(v, fallback, MIN_SIDE, MAX_SIDE));
+  const width = side(raw.width, 1500);
+  const height = side(raw.height, 2100);
+  const designed = isObject(raw.designed) ? { width: side(raw.designed.width, width), height: side(raw.designed.height, height) } : undefined;
   return fromPageOne({
-    width: Math.round(num(raw.width, 1500, MIN_SIDE, MAX_SIDE)),
-    height: Math.round(num(raw.height, 2100, MIN_SIDE, MAX_SIDE)),
+    width,
+    height,
+    ...(designed && !sameSize(designed, { width, height }) ? { designed } : {}),
     ...page,
     fields: parseFields(raw.fields),
     ...(other ? { otherPage: other, ...(raw.shown === 2 ? { shown: 2 as const } : {}) } : {}),
@@ -287,50 +301,83 @@ function follow(start: number, size: number, oldSide: number, newSide: number, s
   return start * s + offset;
 }
 
+interface Size { width: number; height: number }
+const sameSize = (a: Size, b: Size) => a.width === b.width && a.height === b.height;
+
+const MEASURES = ['x', 'y', 'width', 'height', 'fontSize', 'strokeWidth', 'radius', 'thickness', 'borderWidth'];
+const measure = (el: DesignElement): Measures =>
+  Object.fromEntries(Object.entries(el).filter((e): e is [string, number] => MEASURES.includes(e[0]) && typeof e[1] === 'number'));
+
+/** A resized element as it is at the designed size, with whatever has been changed on it since. */
+function homeOf(el: DesignElement, from: Size, designed: Size): DesignElement {
+  const { home, ...bare } = el;
+  if (!home) return sameSize(from, designed) ? el : fitElement(el, from, designed, designed);
+  const { at, placed } = home;
+  // Artwork and text keep their shape, so their own width tells how much they were scaled.
+  const s = el.type === 'decoration' || el.type === 'text' ? placed.width / at.width : Math.min(from.width / designed.width, from.height / designed.height);
+  const back = Object.entries(measure(el)).map(([k, v]) => {
+    const value = k in at && k in placed ? at[k] + (v - placed[k]) / s : v;
+    return [k, k === 'x' || k === 'y' ? value : Math.max(value, 0)];
+  });
+  return { ...bare, ...Object.fromEntries(back) } as DesignElement;
+}
+
+/** Move one element between the designed size and another size, in either direction. */
+function fitElement(el: DesignElement, from: Size, to: Size, designed: Size): DesignElement {
+  const even = (z: Size) => Math.min(z.width / designed.width, z.height / designed.height);
+  const s = even(to) / even(from);
+  const next = scaleElement(el, s);
+  const artwork = el.type !== 'text' && el.angle % 90 === 0;
+  const fx = follow(el.x, el.width, from.width, to.width, s, artwork);
+  const fy = follow(el.y, el.height, from.height, to.height, s, artwork);
+  const stretch = el.type === 'border' || el.type === 'shape' || el.type === 'image';
+  if (el.type === 'decoration' && (fx === 'both' || fy === 'both')) {
+    // Artwork that spans the card grows evenly until it spans the new card.
+    const span = (z: Size) => Math.max(fx === 'both' ? z.width / designed.width : 0, fy === 'both' ? z.height / designed.height : 0, even(z));
+    const k = span(to) / span(from);
+    next.width = el.width * k;
+    next.height = el.height * k;
+    const place = (f: number | 'both', start: number, size: number, old: number, side: number) => {
+      if (f === 'both') return side / 2 + (start + size / 2 - old / 2) * k;
+      const end = old - start - size;
+      if (start <= old * 0.06) return start * k;
+      if (end <= old * 0.06) return side - (end + size) * k;
+      return side / 2 + (start + size / 2 - old / 2) * s - (size * k) / 2;
+    };
+    next.x = place(fx, el.x, el.width, from.width, to.width) - (fx === 'both' ? next.width / 2 : 0);
+    next.y = place(fy, el.y, el.height, from.height, to.height) - (fy === 'both' ? next.height / 2 : 0);
+    return next;
+  }
+  const axis = (f: number | 'both', start: number, size: number, old: number, side: number) => {
+    if (f !== 'both') return [f, size * s];
+    if (stretch) return [start * s, side - (old - size) * s];
+    return [(side - size * s) / 2, size * s];
+  };
+  [next.x, next.width] = axis(fx, el.x, el.width, from.width, to.width);
+  [next.y, next.height] = axis(fy, el.y, el.height, from.height, to.height);
+  return next;
+}
+
 /**
  * Fit a design to another card size. Nothing is stretched: content is scaled
  * evenly and centred, corner artwork stays in its corner, and borders and full
- * width panels grow to the new edges.
+ * width panels grow to the new edges. The result is always worked out from the
+ * size the card was designed at, so going back and forth never wears it down.
  */
 export function resizeDocument(doc: CardDocument, width: number, height: number): CardDocument {
-  const w = Math.round(clamp(width, MIN_SIDE, MAX_SIDE));
-  const h = Math.round(clamp(height, MIN_SIDE, MAX_SIDE));
-  if (w === doc.width && h === doc.height) return doc;
-  const s = Math.min(w / doc.width, h / doc.height);
+  const to = { width: Math.round(clamp(width, MIN_SIDE, MAX_SIDE)), height: Math.round(clamp(height, MIN_SIDE, MAX_SIDE)) };
+  if (sameSize(to, doc)) return doc;
+  const { designed = { width: doc.width, height: doc.height }, ...rest } = doc;
   const fit = (el: DesignElement) => {
-    const next = scaleElement(el, s);
-    const artwork = el.type !== 'text' && el.angle % 90 === 0;
-    const fx = follow(el.x, el.width, doc.width, w, s, artwork);
-    const fy = follow(el.y, el.height, doc.height, h, s, artwork);
-    const stretch = el.type === 'border' || el.type === 'shape' || el.type === 'image';
-    if (el.type === 'decoration' && (fx === 'both' || fy === 'both')) {
-      // Artwork that spans the card grows evenly until it spans the new card.
-      const k = Math.max(fx === 'both' ? w / doc.width : 0, fy === 'both' ? h / doc.height : 0, s);
-      next.width = el.width * k;
-      next.height = el.height * k;
-      const place = (f: number | 'both', start: number, size: number, old: number, side: number) => {
-        if (f === 'both') return side / 2 + (start + size / 2 - old / 2) * k;
-        const end = old - start - size;
-        if (start <= old * 0.06) return start * k;
-        if (end <= old * 0.06) return side - (end + size) * k;
-        return side / 2 + (start + size / 2 - old / 2) * s - (size * k) / 2;
-      };
-      next.x = fx === 'both' ? place(fx, el.x, el.width, doc.width, w) - (el.width * k) / 2 : place(fx, el.x, el.width, doc.width, w);
-      next.y = fy === 'both' ? place(fy, el.y, el.height, doc.height, h) - (el.height * k) / 2 : place(fy, el.y, el.height, doc.height, h);
-      return next;
-    }
-    const axis = (f: number | 'both', start: number, size: number, old: number, side: number) => {
-      if (f !== 'both') return [f, size * s];
-      if (stretch) return [start * s, side - (old - size) * s];
-      return [(side - size * s) / 2, size * s];
-    };
-    [next.x, next.width] = axis(fx, el.x, el.width, doc.width, w);
-    [next.y, next.height] = axis(fy, el.y, el.height, doc.height, h);
-    return next;
+    const home = homeOf(el, doc, designed);
+    if (sameSize(to, designed)) return home;
+    const next = fitElement(home, designed, to, designed);
+    return { ...next, home: { at: measure(home), placed: measure(next) } };
   };
   return {
-    ...doc, width: w, height: h, elements: doc.elements.map(fit),
+    ...rest, ...to, elements: doc.elements.map(fit),
     ...(doc.otherPage ? { otherPage: { ...doc.otherPage, elements: doc.otherPage.elements.map(fit) } } : {}),
+    ...(sameSize(to, designed) ? {} : { designed }),
   };
 }
 

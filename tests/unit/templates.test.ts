@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { decorationList, fonts, patterns } from '@/features/editor/assets';
-import { allElements, parseDocument } from '@/features/editor/document';
+import { allElements, parseDocument, resizeDocument } from '@/features/editor/document';
 import { BORDERS, SHAPES } from '@/features/editor/paths';
 import { placeholderKeys } from '@/features/templates/placeholders';
 import { categories, loadTemplateDocument, queryTemplates, templates, templatesIn } from '@/services/templateService';
@@ -65,6 +65,20 @@ describe('template library', () => {
     const b = await loadTemplateDocument('wedding-001');
     expect(b.elements.length).toBeGreaterThan(5);
     expect(b.fields[0].value).not.toBe('changed');
+  });
+});
+
+describe('turning a card', () => {
+  it.each(templates.map((t) => t.id))('%s keeps its size, also when it is saved and reopened in between', async (id) => {
+    const doc = await loadTemplateDocument(id);
+    const turn = (d: typeof doc) => resizeDocument(d, d.height, d.width);
+    let card = doc;
+    for (let i = 0; i < 6; i++) card = turn(card);
+    expect(card).toEqual(doc);
+
+    const reopen = (d: typeof doc) => parseDocument(JSON.parse(JSON.stringify(d)));
+    for (let i = 0; i < 6; i++) card = reopen(turn(card));
+    expect(card).toEqual(doc);
   });
 });
 

@@ -30,6 +30,9 @@ export interface Background {
   imageOpacity?: number;
 }
 
+/** Positions and sizes that change when a card is resized, by property name. */
+export type Measures = Record<string, number>;
+
 interface ElementBase {
   id: string;
   /** Top-left corner of the unrotated box, in card pixels (300 per inch). */
@@ -41,6 +44,8 @@ interface ElementBase {
   angle: number;
   opacity: number;
   locked: boolean;
+  /** On a resized card: the measures at the designed size, and those the resizing gave it. */
+  home?: { at: Measures; placed: Measures };
 }
 
 export interface TextElement extends ElementBase {
@@ -140,6 +145,8 @@ export interface CardDocument extends CardPage {
   fields: FieldDefinition[];
   /** Two-page cards only: the page that is not in `background` and `elements`. */
   otherPage?: CardPage;
+  /** The size the layout was made for, while the card has another size. Resizing always starts from it. */
+  designed?: { width: number; height: number };
   /** 2 while the editor shows the second page. Stored and exported cards start at page 1. */
   shown?: 2;
 }

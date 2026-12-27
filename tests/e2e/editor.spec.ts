@@ -267,3 +267,18 @@ test('downloads carry a site link that can be switched off for good', async ({ p
   const twoPages = (await bytesOf(await exportAs(page, 'Print-ready PDF'))).toString('latin1');
   expect(twoPages.split(LINK)).toHaveLength(2);
 });
+
+test('turning a card back and forth does not shrink it', async ({ page }) => {
+  await openEditor(page, 'birthday-001');
+  const turn = async (to: 'Portrait' | 'Landscape') => {
+    await page.getByRole('button', { name: to, exact: true }).click();
+    await expect(page.getByRole('button', { name: to, exact: true })).toHaveAttribute('aria-pressed', 'true');
+  };
+  const stored = async () => { await waitForSave(page); return (await savedDesigns(page))[0].document; };
+  await page.getByLabel("Person's name").or(page.getByLabel('Name', { exact: true })).first().fill('Gudia');
+  const start = await stored();
+  for (let i = 0; i < 4; i++) { await turn('Landscape'); await turn('Portrait'); }
+  await expect.poll(async () => (await stored()).elements).toEqual(start.elements);
+  await turn('Landscape');
+  await expect.poll(async () => (await stored()).width).toBe(start.height);
+});
