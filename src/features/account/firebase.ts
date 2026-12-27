@@ -2,21 +2,25 @@
 
    users/{uid}/designs/{id}                     { version, parts, updatedAt }
    users/{uid}/parts/{id}_{version}_{number}    { data }
+   users/{uid}/links/{design id}                { id, updatedAt }
+   shared/{link id}                             { owner, design, pages }
 
-   firestore.rules lets people reach nothing but their own folder. The API key in
+   firestore.rules lets people reach nothing but their own folder, and shared
+   cards whose link they have. The API key in
    the configuration is a public identifier, not a secret. */
 import { initializeApp } from 'firebase/app';
 import {
   connectAuthEmulator, deleteUser, getAuth, GoogleAuthProvider, reauthenticateWithPopup, signInWithPopup, signOut, type User,
 } from 'firebase/auth';
 import {
-  Bytes, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, runTransaction, setDoc,
+  Bytes, collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, runTransaction, setDoc, type Transaction,
 } from 'firebase/firestore/lite';
 import { site } from '@/data/site';
 import type { SavedDesign } from '@/types';
 import { packDesign, unpackDesign } from './payload';
+import { newShareId } from './share';
 import type { AccountUser } from './session';
-import { AccountError, type AccountBackend } from './types';
+import { AccountError, type AccountBackend, type SharedLink } from './types';
 
 const app = initializeApp({ apiKey: site.firebase.apiKey, authDomain: site.firebase.authDomain, projectId: site.firebase.projectId });
 const auth = getAuth(app);
@@ -114,13 +118,45 @@ async function push(design: SavedDesign, base: string | undefined): Promise<stri
   }
 }
 
+const linkRef = (uid: string, designId: string) => doc(db, 'users', uid, 'links', designId);
+const sharedRef = (id: string) => doc(db, 'shared', id);
+const readLink = async (tx: Transaction, uid: string, designId: string) =>
+  ((await tx.get(linkRef(uid, designId))).data() as SharedLink | undefined) ?? null;
+const dropLink = (tx: Transaction, uid: string, designId: string, link: SharedLink) => {
+  tx.delete(sharedRef(link.id));
+  tx.delete(linkRef(uid, designId));
+};
+
+async function findLink(designId: string): Promise<SharedLink | null> {
+  return ((await getDoc(linkRef(me(), designId))).data() as SharedLink | undefined) ?? null;
+}
+
+async function putLink(designId: string, pages: Uint8Array[], updatedAt: number): Promise<SharedLink> {
+  const uid = me();
+  return runTransaction(db, async (tx) => {
+    const link = { id: (await readLink(tx, uid, designId))?.id ?? newShareId(), updatedAt };
+    tx.set(sharedRef(link.id), { owner: uid, design: designId, pages: pages.map((p) => Bytes.fromUint8Array(p)) });
+    tx.set(linkRef(uid, designId), link);
+    return link;
+  });
+}
+
+async function removeLink(designId: string): Promise<void> {
+  const uid = me();
+  await runTransaction(db, async (tx) => {
+    const link = await readLink(tx, uid, designId);
+    if (link) dropLink(tx, uid, designId, link);
+  });
+}
+
 async function remove(id: string, version: string): Promise<void> {
   const uid = me();
   const removed = await runTransaction(db, async (tx) => {
     const current = (await tx.get(designRef(uid, id))).data() as Meta | undefined;
-    if (!current) return null;
-    if (current.version !== version) throw new AccountError('conflict', 'This design was changed on another device.');
-    tx.delete(designRef(uid, id));
+    if (current && current.version !== version) throw new AccountError('conflict', 'This design was changed on another device.');
+    const link = await readLink(tx, uid, id);
+    if (link) dropLink(tx, uid, id, link);
+    if (current) tx.delete(designRef(uid, id));
     return current;
   });
   if (removed) await dropParts(uid, id, removed);
@@ -131,6 +167,7 @@ async function removeEverything(): Promise<void> {
   // Firebase requires a fresh sign-in for this. Doing it first means that a
   // cancelled window leaves everything untouched.
   const { user } = await reauthenticateWithPopup(auth.currentUser, google());
+  for (const link of (await getDocs(collection(db, 'users', user.uid, 'links'))).docs) await removeLink(link.id);
   for (const name of ['designs', 'parts']) {
     for (const item of (await getDocs(collection(db, 'users', user.uid, name))).docs) await deleteDoc(item.ref);
   }
@@ -149,4 +186,7 @@ export const firebaseBackend: AccountBackend = {
   pull: guard(pull),
   push: guard(push),
   remove: guard(remove),
+  findLink: guard(findLink),
+  putLink: guard(putLink),
+  removeLink: guard(removeLink),
 };

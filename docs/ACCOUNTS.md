@@ -42,7 +42,18 @@ Work is always saved in the browser first, then copied to the account about thre
 | Designs made before signing in | They stay in the browser until the person chooses to add them |
 | Signing out | The account's designs are removed from that browser, not from the account. If something is not saved yet, the person is asked first |
 | The session ends | The designs stay visible and the person is asked to sign in again |
-| Deleting the account | Google confirms who it is, then all designs and the account are deleted |
+| Deleting the account | Google confirms who it is, then all designs, shared links and the account are deleted |
+
+## Share links
+
+**Share link** in the editor puts a picture of each page online (JPEG, up to 400 KB) and gives a link such as `torancards.com/card/#…`. Guests need no account and download no Firebase code.
+
+- The code after `#` has 122 random bits. Browsers do not send it to web servers, and Google Analytics does not receive it.
+- The page is marked `noindex` and is not in the sitemap. Chat apps show the same general preview for every card.
+- The link keeps showing the shared version until the person chooses **Update link**. **Stop sharing**, deleting the design and deleting the account all remove the picture.
+- To remove a card someone reported, open **Firestore Database → shared** and delete the document whose ID is the code in the link.
+
+After changing `firestore.rules`, publish the rules **before** you deploy the site.
 
 Pictures under **Uploads** are not synchronised. A photo that is on a card travels with that card.
 
@@ -51,6 +62,8 @@ Pictures under **Uploads** are not synchronised. A photo that is on a card trave
 ```
 users/{uid}/designs/{id}                    version, number of parts, date
 users/{uid}/parts/{id}_{version}_{number}   the design, compressed, in pieces
+users/{uid}/links/{design id}               which link a design has
+shared/{link id}                            pictures of a shared card, readable by anyone who has the ID
 ```
 
 A Firestore document holds at most 1 MiB, so larger designs are split. A design may use up to 12 parts, about 10 MB after compression. Cloud Storage would be the usual home for photos, but it now requires a billing plan.
@@ -68,7 +81,7 @@ Names and email addresses are kept by Firebase Authentication. You can see regis
 | Writes and deletes | 20,000 a day each |
 | Downloads from the database | 10 GiB a month |
 
-A card without photos takes a few kilobytes, one with photos often 1 to 5 MB. The storage limit is therefore the one to watch: it holds tens of thousands of plain cards, but only a few hundred with large photos. On the free plan, Google stops accepting data at the limit and does not send a bill. People then see that their work is safe in the browser but not in the account.
+A shared card takes about 150 to 400 KB a page, and every visit downloads it again: 10 GiB is roughly 30,000 visits a month. A card without photos takes a few kilobytes, one with photos often 1 to 5 MB. The storage limit is therefore the one to watch: it holds tens of thousands of plain cards, but only a few hundred with large photos. On the free plan, Google stops accepting data at the limit and does not send a bill. People then see that their work is safe in the browser but not in the account.
 
 There is no limit per person. If the site becomes popular, add one, and consider [App Check](https://firebase.google.com/docs/app-check).
 

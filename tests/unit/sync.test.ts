@@ -3,8 +3,9 @@ import { setBackend } from '@/features/account/backend';
 import { packDesign, PART_BYTES, unpackDesign } from '@/features/account/payload';
 import { setUser } from '@/features/account/session';
 import { countPending, syncDesigns } from '@/features/account/sync';
-import { AccountError, type AccountBackend } from '@/features/account/types';
-import { claimDesigns, deleteDesign, forgetAccount, getDesign, listDesigns, saveDesign } from '@/services/storageService';
+import { isShareId, newShareId, openShared } from '@/features/account/share';
+import { AccountError, type AccountBackend, type SharedLink } from '@/features/account/types';
+import { claimDesigns, deleteDesign, DESIGNS_CHANGED, type DesignChange, forgetAccount, getDesign, listDesigns, saveDesign } from '@/services/storageService';
 import { useAccountStore } from '@/store/accountStore';
 import type { SavedDesign } from '@/types';
 
@@ -42,7 +43,17 @@ class FakeAccount implements AccountBackend {
     const found = this.designs.get(id);
     if (found && found.version !== version) throw new AccountError('conflict', '');
     this.designs.delete(id);
+    this.links.delete(id);
   };
+  links = new Map<string, SharedLink>();
+  findLink = async (designId: string) => this.links.get(designId) ?? null;
+  putLink = async (designId: string, _pages: Uint8Array[], updatedAt: number) => {
+    this.check();
+    const link = { id: this.links.get(designId)?.id ?? newShareId(), updatedAt };
+    this.links.set(designId, link);
+    return link;
+  };
+  removeLink = async (designId: string) => { this.check(); this.links.delete(designId); };
   /** What another device would do. */
   editElsewhere(id: string, name: string) {
     const version = `v${++this.count}`;
@@ -195,5 +206,33 @@ describe('storage format', () => {
     let random = '';
     for (let i = 0; i < 260; i++) random += btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(48_000))));
     await expect(packDesign({ ...big, thumbnail: random })).rejects.toMatchObject({ code: 'refused' });
+  });
+});
+
+describe('share links', () => {
+  it('are long, random and recognisable', () => {
+    const ids = new Set(Array.from({ length: 50 }, newShareId));
+    expect(ids.size).toBe(50);
+    for (const id of ids) expect(isShareId(id)).toBe(true);
+    for (const id of ['', 'abc', '../users/ana', `${newShareId()}/x`]) expect(isShareId(id)).toBe(false);
+  });
+  it('end with a design that is deleted, even one that never reached the account', async () => {
+    await saveDesign(input('a', 'Stored'));
+    await syncDesigns(false);
+    await saveDesign(input('b', 'Too large'));
+    for (const id of ['a', 'b']) await account.putLink(id, [], 1);
+    const told: DesignChange[] = [];
+    const listen = (e: Event) => told.push((e as CustomEvent<DesignChange>).detail);
+    window.addEventListener(DESIGNS_CHANGED, listen);
+    await deleteDesign('a');
+    await deleteDesign('b');
+    await syncDesigns(false);
+    window.removeEventListener(DESIGNS_CHANGED, listen);
+    expect(account.links.size).toBe(0);
+    // Otherwise the page would say "Saving to your account" for ever.
+    expect(told.filter((c) => c.synced).map((c) => c.id)).toEqual(['a', 'b']);
+  });
+  it('open nothing, and ask nobody, on a site without accounts', async () => {
+    expect(await openShared(newShareId())).toBeNull();
   });
 });

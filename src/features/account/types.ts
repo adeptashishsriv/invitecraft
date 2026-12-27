@@ -17,6 +17,9 @@ export class AccountError extends Error {
   }
 }
 
+/** The link of a shared design, and the version of the design that it shows. */
+export interface SharedLink { id: string; updatedAt: number }
+
 /** Everything the site needs from an account service. Firebase implements it. */
 export interface AccountBackend {
   /** Resolves once a remembered session has been checked. */
@@ -31,5 +34,11 @@ export interface AccountBackend {
   pull(id: string): Promise<SavedDesign>;
   /** Store a design. `base` is the version it replaces, if any. */
   push(design: SavedDesign, base: string | undefined): Promise<string>;
+  /** Also ends the design's link. */
   remove(id: string, version: string): Promise<void>;
+
+  findLink(designId: string): Promise<SharedLink | null>;
+  /** Put pictures of a design online, one for each page. Keeps the link it already has. */
+  putLink(designId: string, pages: Uint8Array[], updatedAt: number): Promise<SharedLink>;
+  removeLink(designId: string): Promise<void>;
 }

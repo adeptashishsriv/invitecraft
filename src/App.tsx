@@ -20,6 +20,7 @@ import { MyDesignsPage } from './pages/MyDesigns/MyDesignsPage';
 import { NotFoundPage } from './pages/NotFound/NotFoundPage';
 import { PricingPage } from './pages/Pricing/PricingPage';
 import { TemplateDetailsPage } from './pages/Templates/TemplateDetailsPage';
+import { SharedCardPage } from './pages/Shared/SharedCardPage';
 import { TemplatesPage } from './pages/Templates/TemplatesPage';
 import { startAccount } from './store/accountStore';
 import { lazyLoad } from './utils/lazyLoad';
@@ -36,6 +37,7 @@ export function App() {
       <ErrorBoundary title="This page could not be loaded" message="Check your connection, then reload the page.">
         <Routes>
           <Route path="/editor" element={<Suspense fallback={<PageLoader label="Opening the editor" />}><EditorRoute /></Suspense>} />
+          {accountsEnabled && <Route path="/card" element={<SharedCardPage />} />}
           <Route element={<SiteLayout />}>
             <Route index element={<HomePage />} />
             <Route path="/templates" element={<TemplatesPage />} />

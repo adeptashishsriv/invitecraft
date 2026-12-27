@@ -164,3 +164,91 @@ test('the page explains itself when sign-in is cancelled, and works without an a
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('Saved on this device', { exact: true })).toBeVisible();
 });
+
+test('a card is shared with a link, updated, and withdrawn', async ({ browser }) => {
+  const host = await device(browser);
+  await host.goto('editor/?template=birthday-001');
+  await host.getByRole('button', { name: 'Share link' }).click();
+  const share = host.getByRole('dialog');
+  await expect(share.getByText('Anyone with the link can see everything on it')).toBeVisible();
+  await share.getByRole('button', { name: 'Sign in to create a link' }).click();
+  const go = host.getByRole('button', { name: 'Continue with Google' });
+  await expect(go).toBeEnabled({ timeout: 15_000 });
+  await google(host, person(), () => go.click());
+  // Opening a template saves nothing yet, so there is nothing to claim.
+  await share.getByRole('button', { name: 'Create link' }).click();
+  await expect(share.getByText('Your card has a link')).toBeVisible({ timeout: 20_000 });
+  const address = await share.getByLabel('Link').inputValue();
+  expect(address).toMatch(/\/torancards\/card\/#[0-9a-f]{32}$/);
+
+  const guest = await device(browser);
+  const asked: string[] = [];
+  guest.on('request', (r) => asked.push(r.url()));
+  await guest.goto(address);
+  const card = guest.getByRole('img', { name: 'Your card' });
+  await expect(card).toBeVisible();
+  await expect(guest.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
+  expect(await card.evaluate((i: HTMLImageElement) => i.decode().then(() => Math.max(i.naturalWidth, i.naturalHeight)))).toBe(1500);
+  expect(asked.filter((u) => u.includes('firebase-') || u.includes('identitytoolkit'))).toEqual([]);
+  const first = await card.getAttribute('src');
+
+  await share.getByRole('button', { name: 'Close' }).click();
+  await host.getByLabel("Person's name").fill('Zubin');
+  await inAccount(host);
+  await guest.reload();
+  await expect(card).toHaveAttribute('src', first!);
+  await host.getByRole('button', { name: 'Share link' }).click();
+  await share.getByRole('button', { name: 'Update link' }).click();
+  await expect(host.getByText('The link now shows your latest card')).toBeVisible({ timeout: 20_000 });
+  await expect(share.getByLabel('Link')).toHaveValue(address);
+  await expect(share.getByRole('button', { name: 'Update link' })).toBeHidden();
+  await guest.reload();
+  await expect(card).toBeVisible();
+  expect(await card.getAttribute('src')).not.toBe(first);
+
+  await share.getByRole('button', { name: 'Stop sharing' }).click();
+  await share.getByRole('button', { name: 'Stop sharing' }).click();
+  await expect(share.getByRole('button', { name: 'Create link' })).toBeEnabled();
+  await guest.reload();
+  await expect(guest.getByRole('heading', { name: 'This card is no longer shared' })).toBeVisible();
+});
+
+test('both pages are shared, and deleting the design or the account ends the links', async ({ browser }) => {
+  const email = person();
+  const host = await device(browser);
+  const guest = await device(browser);
+  await host.goto('editor/?template=wedding-007');
+  await signIn(host, email);
+  const share = async () => {
+    await host.getByRole('button', { name: 'Share link' }).click();
+    await host.getByRole('button', { name: 'Create link' }).click();
+    const address = await host.getByLabel('Link', { exact: true }).inputValue({ timeout: 20_000 });
+    await host.getByRole('button', { name: 'Close' }).click();
+    return address;
+  };
+  const gone = async (address: string) => {
+    await guest.goto(address);
+    await guest.reload();
+    await expect(guest.getByRole('heading', { name: 'This card is no longer shared' })).toBeVisible();
+  };
+  const one = await share();
+  await guest.goto(one);
+  await expect(guest.getByRole('img', { name: /Your card, page/ })).toHaveCount(2);
+
+  await inAccount(host);
+  await host.goto('my-designs/');
+  await host.getByRole('button', { name: /^Actions for/ }).click();
+  await host.getByRole('menuitem', { name: 'Delete' }).click();
+  await host.getByRole('button', { name: 'Delete design' }).click();
+  await expect(host.getByText('Everything is saved to your account')).toBeVisible();
+  await expect(async () => gone(one)).toPass({ timeout: 20_000 });
+
+  await host.goto('editor/?template=haldi-001');
+  const two = await share();
+  await inAccount(host);
+  await host.getByRole('button', { name: 'Account: Test Guest' }).click();
+  await host.getByRole('button', { name: 'Delete account' }).click();
+  await google(host, email, () => host.getByRole('button', { name: 'Delete account' }).click());
+  await expect(host.getByText('Your account has been deleted')).toBeVisible({ timeout: 15_000 });
+  await gone(two);
+});

@@ -1,6 +1,7 @@
 rules_version = '2';
 
-// Everyone can reach their own folder and nothing else. Publish changes with:
+// Everyone can reach their own folder and nothing else, except that a card
+// someone chose to share can be opened by anyone who has its link. Publish with:
 //   npx firebase-tools deploy --only firestore:rules --project YOUR_PROJECT_ID
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -30,6 +31,41 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['data'])
           && request.resource.data.data is bytes;
       }
+
+      // Which link a design has. One link for each design.
+      match /links/{designId} {
+        allow read: if isOwner();
+        allow create, update: if isOwner()
+          && designId.size() <= 64
+          && request.resource.data.keys().hasOnly(['id', 'updatedAt'])
+          && request.resource.data.id.matches('^[0-9a-f]{32}$')
+          && request.resource.data.updatedAt is number
+          && (resource == null || resource.data.id == request.resource.data.id);
+        // The shared card has to go first, or together with this.
+        allow delete: if isOwner()
+          && !existsAfter(/databases/$(database)/documents/shared/$(resource.data.id));
+      }
+    }
+
+    // Pictures of shared cards. Anyone can open one by its address, but nobody
+    // can list them. Only the person who made a card can change or remove it.
+    match /shared/{shareId} {
+      function isPicture(p) {
+        return p is bytes && p.size() <= 400000;
+      }
+
+      allow get: if true;
+      allow create, update: if request.auth != null
+        && (resource == null || resource.data.owner == request.auth.uid)
+        && request.resource.data.keys().hasOnly(['owner', 'design', 'pages'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.design is string
+        && request.resource.data.pages is list
+        && request.resource.data.pages.size() in [1, 2]
+        && isPicture(request.resource.data.pages[0])
+        && (request.resource.data.pages.size() == 1 || isPicture(request.resource.data.pages[1]))
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/links/$(request.resource.data.design)).data.id == shareId;
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
     }
   }
 }

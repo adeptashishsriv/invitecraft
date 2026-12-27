@@ -1,11 +1,12 @@
 import {
-  CalendarHeart, ChevronDown, Download, Ellipsis, Eye, FileDown, Flower2, FolderHeart, Image as ImageIcon, LayoutTemplate, Paintbrush,
+  CalendarHeart, ChevronDown, Download, Ellipsis, Eye, FileDown, Flower2, FolderHeart, Image as ImageIcon, LayoutTemplate, Link2, Paintbrush,
   Redo2, RotateCcw, Save, Shapes, SlidersHorizontal, Type, Undo2, Upload,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { AccountButton } from '@/components/account/AccountButton';
+import { ShareDialog } from '@/components/account/ShareDialog';
 import CardPreview from '@/components/common/CardPreview';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { LogoMark } from '@/components/common/Logo';
@@ -87,7 +88,9 @@ function Editor({ save }: { save(): Promise<boolean> }) {
   const [crop, setCrop] = useState<string | null>(null);
   const [preview, setPreview] = useState(false);
   const [download, setDownload] = useState<DownloadTarget | null>(null);
+  const [sharing, setSharing] = useState(false);
   const stage = useRef<StageHandle>(null);
+  const designId = useEditorStore((s) => s.designId);
   const document = useEditorStore((s) => s.document);
   const pages = useMemo(() => pagesOf(document), [document]);
   const name = useEditorStore((s) => s.name);
@@ -153,10 +156,12 @@ function Editor({ save }: { save(): Promise<boolean> }) {
           <Button variant="ghost" className="max-md:size-11 max-md:px-0" onClick={saveNow} aria-label="Save"><Save /><span className="max-md:hidden">Save</span></Button>
           <Button variant="secondary" className="max-md:size-11 max-md:border-0 max-md:px-0" onClick={() => setPreview(true)} aria-label="Preview"><Eye /><span className="max-md:hidden">Preview</span></Button>
           <Button onClick={() => setDownload({ document, name, templateId })} aria-label="Download" className="max-sm:size-11 max-sm:px-0"><Download /><span className="max-sm:hidden">Download</span></Button>
+          {accountsEnabled && <Button variant="soft" onClick={() => setSharing(true)} aria-label="Share link" className="max-xl:size-11 max-xl:px-0 max-sm:hidden"><Link2 /><span className="max-xl:hidden">Share link</span></Button>}
           <AccountButton compact />
           <DropdownMenu>
             <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="More"><Ellipsis /></Button></DropdownMenuTrigger>
             <DropdownMenuContent>
+              {accountsEnabled && <DropdownMenuItem className="sm:hidden" onSelect={() => setSharing(true)}><Link2 /> Share link</DropdownMenuItem>}
               <DropdownMenuItem onSelect={() => void reset()}><RotateCcw /> Reset to original</DropdownMenuItem>
               <DropdownMenuItem onSelect={exportFile}><FileDown /> Export design file</DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -198,6 +203,7 @@ function Editor({ save }: { save(): Promise<boolean> }) {
         </DialogContent>
       </Dialog>
       <DownloadDialog target={download} onClose={() => setDownload(null)} />
+      {accountsEnabled && <ShareDialog open={sharing} onClose={() => setSharing(false)} designId={designId} name={name} save={save} />}
     </div>
   );
 }

@@ -40,6 +40,8 @@ const STATIC: Record<string, PageSeo> = {
   '/terms': page('Terms and conditions', 'The terms for using Toran Cards, its templates and your finished invitations.'),
   '/my-designs': page('My designs', 'Your saved invitations.', undefined, false),
   '/editor': page('Invitation editor', 'Customise an invitation: text, colours, photos, artwork and more.', undefined, false),
+  // Chat apps show this text for every shared card.
+  ...(accountsEnabled ? { '/card': page('A card for you', 'Someone made this card for you. Open the link to see it.', undefined, false) } : {}),
 };
 
 export const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';

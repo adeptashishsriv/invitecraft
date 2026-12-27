@@ -1,6 +1,6 @@
 /* Designs live in IndexedDB in this browser. For someone who is signed in, those
    that belong to the account are also copied there by features/account/sync.ts. */
-import type { CardDocument, SavedDesign, UploadedImage } from '@/types';
+import type { CardDocument, SavedDesign, UploadedImage, PendingDeletion } from '@/types';
 import { fromPageOne, parseDocument } from '@/features/editor/document';
 import { currentUserId } from '@/features/account/session';
 import { database } from '@/features/storage/database';
@@ -79,7 +79,10 @@ export const listOwnedDesigns = async (ownerId: string) =>
   (await (await database()).getAll('designs')).filter((d) => d.ownerId === ownerId);
 export const listDeletions = async (ownerId: string) =>
   (await (await database()).getAll('deletions')).filter((d) => d.ownerId === ownerId);
-export const forgetDeletion = async (id: string) => (await database()).delete('deletions', id);
+export async function forgetDeletion({ id, ownerId }: Pick<PendingDeletion, 'id' | 'ownerId'>): Promise<void> {
+  await (await database()).delete('deletions', id);
+  announce({ id, ownerId, synced: true });
+}
 
 /** Move designs from this browser into an account. */
 export async function claimDesigns(ids: string[], ownerId: string): Promise<void> {

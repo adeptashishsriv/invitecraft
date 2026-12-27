@@ -28,13 +28,14 @@ async function sendChanges(owner: string): Promise<Outcome> {
   const outcome: Outcome = { problem: null, conflict: false };
   for (const d of await listDeletions(owner)) {
     try {
-      if (d.version) await backend.remove(d.id, d.version);
+      // A design that never reached the account can still have a link.
+      await (d.version ? backend.remove(d.id, d.version) : backend.removeLink(d.id));
     } catch (error) {
       // A newer version from another device wins over the deletion.
       if (!is(error, 'conflict')) throw error;
       outcome.conflict = true;
     }
-    await forgetDeletion(d.id);
+    await forgetDeletion(d);
   }
   for (const design of await listOwnedDesigns(owner)) {
     if (isSynced(design)) continue;
