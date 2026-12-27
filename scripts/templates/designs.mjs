@@ -1444,7 +1444,7 @@ template('graduation-003', 'Pancake Send-Off', 'graduation', 'breakfast', 'free'
   elements: [
     S('rect', 0, 1150, 1500, 725, '#EBCB8B'), D('sunburst', 750, 1000, 1500, { opacity: 0.18, colors: { main: '#FFFFFF' } }),
     caps('{{tagline}}', 110, 54, 'Jost', '#8A5413', { bold: true, maxLines: 1 }), T('{{eventName}}', 190, 214, 'DM Serif Display', '#9A5B12', { italic: true, lineHeight: 0.98, width: 1320, maxLines: 3 }),
-    D('pancakes', 750, 1165, 1200), T('{{eventDate}}, {{eventTime}}', 1620, 62, 'Jost', '#7A430A', { bold: true, uppercase: true, width: 1400, maxLines: 1 }), T('{{venue}}\n{{message}}', 1710, 54, 'Jost', '#7A430A', { width: 1300, lineHeight: 1.2, maxLines: 2 }),
+    D('pancakes', 750, 1130, 1200), T('{{eventDate}}, {{eventTime}}', 1570, 62, 'Jost', '#7A430A', { bold: true, uppercase: true, width: 1400, maxLines: 1 }), T('{{venue}}\n{{message}}', 1656, 54, 'Jost', '#7A430A', { width: 1300, lineHeight: 1.2, maxLines: 2 }),
   ],
 }));
 

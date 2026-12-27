@@ -3,6 +3,7 @@ import { borderLayers, shapePath, SHAPES } from '@/features/editor/paths';
 import { formatDate, formatTime, resolveText, solePlaceholder } from '@/features/templates/placeholders';
 import { setJpegDpi, setPngDpi } from '@/features/exports/imageMetadata';
 import { matchSize, sizeFor, toPixels } from '@/features/exports/sizes';
+import { contrast, findSpot, survey } from '@/features/exports/siteLink';
 import { exportFileName } from '@/services/exportService';
 import { slugify } from '@/utils';
 import type { CardDocument, FieldDefinition } from '@/types';
@@ -110,5 +111,39 @@ describe('paths', () => {
     for (const style of ['line', 'double', 'rounded', 'notched', 'deco', 'scallop', 'beads', 'palace', 'corners', 'dashes']) {
       for (const l of borderLayers(createBorder({ style, width: 900, height: 1300 }))) expect(l.d).not.toMatch(/NaN|undefined/);
     }
+  });
+});
+
+describe('site link placement', () => {
+  const card = { width: 100, height: 140 };
+  const size = { width: 40, height: 6 };
+  const picture = (paint: (x: number, y: number) => number) => {
+    const data: number[] = [];
+    for (let y = 0; y < card.height; y++) for (let x = 0; x < card.width; x++) data.push(...Array<number>(3).fill(paint(x, y)), 255);
+    return { data, ...card };
+  };
+  const centre = (b: { x: number; width: number }) => b.x + b.width / 2;
+
+  it('sits centred at the bottom of a plain card', () => {
+    const spot = findSpot(picture(() => 255), size, card, [], [])!;
+    expect(centre(spot)).toBeCloseTo(50);
+    expect(spot.y + spot.height).toBeCloseTo(138);
+    expect(spot).toMatchObject({ busy: 0, color: [255, 255, 255] });
+  });
+  it('never covers wording or a photo while there is room elsewhere', () => {
+    const words = { x: 20, y: 128, width: 60, height: 12 };
+    const spot = findSpot(picture(() => 255), size, card, [words], [])!;
+    expect(spot.y + spot.height).toBeLessThanOrEqual(words.y);
+    expect(findSpot(picture(() => 255), size, card, [{ x: 0, y: 90, width: 100, height: 50 }], [])).toBeNull();
+    const photo = { x: 0, y: 100, width: 55, height: 40 };
+    expect(findSpot(picture(() => 255), size, card, [], [photo])?.x).toBeGreaterThanOrEqual(55);
+  });
+  it('moves away from busy artwork', () => {
+    const busyLeft = picture((x, y) => (x < 56 && (x + y) % 2 ? 0 : 255));
+    expect(findSpot(busyLeft, size, card, [], [])?.x).toBeGreaterThanOrEqual(55);
+  });
+  it('measures how busy a place is and how well two colours stand apart', () => {
+    expect(survey(picture((x) => (x < 25 ? 0 : 255)), { x: 0, y: 0, width: 100, height: 10 })).toEqual({ color: [255, 255, 255], busy: 0.25 });
+    expect(contrast([0, 0, 0], [255, 255, 255])).toBeCloseTo(21);
   });
 });

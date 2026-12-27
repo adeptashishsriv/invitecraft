@@ -1,5 +1,5 @@
 import { Download, FileCode2, FileText, Image as ImageIcon, Printer, Share2, Sparkles, TriangleAlert } from 'lucide-react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import CardPreview from '@/components/common/CardPreview';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,7 @@ import { Select } from '@/components/ui/select';
 import { pagesOf, resizeDocument } from '@/features/editor/document';
 import { CARD_SIZES, describeSize, sizeFor, toPixels } from '@/features/exports/sizes';
 import { emptyPhotoFrames, exportDocument, exportFileName, lowResolutionPhotos, RASTER_DPI, type ExportFormat, type RasterQuality } from '@/services/exportService';
+import { addSiteLink, SITE_LINK_TEXT } from '@/features/exports/siteLink';
 import { getPreferences, setPreferences } from '@/services/storageService';
 import { getCategory, getTemplate } from '@/services/templateService';
 import type { CardDocument } from '@/types';
@@ -40,6 +41,7 @@ function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
   const [orientation, setOrientation] = useState<'portrait' | 'landscape'>(doc.width > doc.height ? 'landscape' : 'portrait');
   const [custom, setCustom] = useState({ width: '6', height: '8', unit: 'in' as 'in' | 'mm' });
   const [bleed, setBleed] = useState(false);
+  const [siteLink, setSiteLink] = useState(() => !getPreferences().hideSiteLink);
   const [busy, setBusy] = useState<'download' | 'share' | 'print' | null>(null);
 
   const customPixels = { width: toPixels(Number(custom.width), custom.unit), height: toPixels(Number(custom.height), custom.unit) };
@@ -51,7 +53,15 @@ function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
     return resizeDocument(doc, s.width, s.height);
   }, [doc, size, orientation, customValid, customPixels.width, customPixels.height]);
 
-  const pages = useMemo(() => pagesOf(card), [card]);
+  const [linked, setLinked] = useState<{ from: CardDocument; card: CardDocument } | null>(null);
+  useEffect(() => {
+    if (!siteLink) return;
+    let current = true;
+    void addSiteLink(card).then((made) => { if (current) setLinked({ from: card, card: made }); }).catch(() => undefined);
+    return () => { current = false; };
+  }, [card, siteLink]);
+  const shown = siteLink && linked?.from === card ? linked.card : card;
+  const pages = useMemo(() => pagesOf(shown), [shown]);
   const raster = choice === 'high' || choice === 'standard';
   const quality: RasterQuality = choice === 'standard' ? 'standard' : 'high';
   const format: ExportFormat = choice === 'print' ? 'pdf' : choice === 'svg' ? 'svg' : picture;
@@ -61,8 +71,8 @@ function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
   const filename = exportFileName(category, renamed ? [] : doc.fields, name, format);
   // A PDF holds both pages. Pictures hold one each.
   const files = format === 'pdf' || pages.length === 1
-    ? [{ card, filename }]
-    : pages.map((page, i) => ({ card: page, filename: filename.replace(/(\.\w+)$/, `-page-${i + 1}$1`) })).filter((_, i) => which === 'both' || which === String(i + 1));
+    ? [{ page: null, filename }]
+    : pages.map((_, i) => ({ page: i, filename: filename.replace(/(\.\w+)$/, `-page-${i + 1}$1`) })).filter((_, i) => which === 'both' || which === String(i + 1));
   const pixels = `${Math.round((card.width * RASTER_DPI[quality]) / 300)} × ${Math.round((card.height * RASTER_DPI[quality]) / 300)} pixels`;
   const missing = emptyPhotoFrames(card);
   const blurry = lowResolutionPhotos(card);
@@ -71,12 +81,13 @@ function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
   const run = async (kind: 'download' | 'share' | 'print') => {
     setBusy(kind);
     try {
+      const finished = siteLink ? await addSiteLink(card) : card;
       if (kind === 'print') {
-        printPdf(await exportDocument(card, { format: 'pdf' }));
+        printPdf(await exportDocument(finished, { format: 'pdf' }));
       } else {
         const made: File[] = [];
         for (const f of files) {
-          const blob = await exportDocument(f.card, { format, quality, bleed: bleed && format === 'pdf' });
+          const blob = await exportDocument(f.page === null ? finished : pagesOf(finished)[f.page], { format, quality, bleed: bleed && format === 'pdf' });
           made.push(new File([blob], f.filename, { type: blob.type }));
         }
         setPreferences({ lastFormat: choice });
@@ -131,10 +142,14 @@ function DownloadForm({ document: doc, name, templateId }: DownloadTarget) {
         </div>
         {choice === 'print' && (
           <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm">
-            <input type="checkbox" checked={bleed} onChange={(e) => setBleed(e.target.checked)} className="mt-0.5 size-5 accent-rani" />
+            <input type="checkbox" checked={bleed} onChange={(e) => setBleed(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-rani" />
             <span><span className="font-semibold">Add 3 mm bleed and crop marks</span><span className="block text-ink-soft">For a print shop. Leave this off when you print at home.</span></span>
           </label>
         )}
+        <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm">
+          <input type="checkbox" checked={siteLink} onChange={(e) => { setSiteLink(e.target.checked); setPreferences({ hideSiteLink: !e.target.checked }); }} className="mt-0.5 size-5 shrink-0 accent-rani" />
+          <span><span className="font-semibold">Add a small torancards.com link</span><span className="block text-ink-soft">“{SITE_LINK_TEXT}” at the bottom{pages.length > 1 && ' of page 2'}. It helps others find us. Untick to leave it off, free.</span></span>
+        </label>
         {raster && <p className="mt-4 text-sm text-ink-soft">{pixels}</p>}
         {(missing > 0 || blurry > 0) && (
           <p className="mt-4 flex gap-2.5 rounded-2xl bg-marigold-soft px-4 py-3 text-sm"><TriangleAlert className="size-5 shrink-0 text-[#8a5200]" aria-hidden />

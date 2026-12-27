@@ -126,7 +126,7 @@
       "type": "decoration",
       "asset": "pancakes",
       "x": 150,
-      "y": 722,
+      "y": 687,
       "width": 1200,
       "height": 886
     },
@@ -139,7 +139,7 @@
       "type": "text",
       "text": "{{eventDate}}, {{eventTime}}",
       "x": 50,
-      "y": 1620,
+      "y": 1570,
       "fontFamily": "Jost",
       "fontSize": 62,
       "fill": "#7A430A"
@@ -152,7 +152,7 @@
       "type": "text",
       "text": "{{venue}}\n{{message}}",
       "x": 100,
-      "y": 1710,
+      "y": 1656,
       "fontFamily": "Jost",
       "fontSize": 54,
       "fill": "#7A430A"

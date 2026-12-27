@@ -241,3 +241,29 @@ test('a two-page card is edited page by page and downloads both pages', async ({
   expect(one.equals(two)).toBe(false);
   expect(errors).toEqual([]);
 });
+
+test('downloads carry a site link that can be switched off for good', async ({ page }) => {
+  const LINK = 'https://www.torancards.com/';
+  const words = 'aria-label="Made with torancards.com"';
+  await openEditor(page, 'wedding-001');
+  expect((await bytesOf(await exportAs(page, 'Print-ready PDF'))).toString('latin1')).toContain(LINK);
+  expect((await bytesOf(await exportAs(page, 'SVG'))).toString()).toContain(words);
+  const withLink = await bytesOf(await exportAs(page, 'Standard download'));
+
+  await page.getByRole('button', { name: 'Download', exact: true }).first().click();
+  const box = page.getByRole('checkbox', { name: /torancards\.com link/ });
+  await expect(box).toBeChecked();
+  await box.uncheck();
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+  expect((await bytesOf(await exportAs(page, 'Print-ready PDF'))).toString('latin1')).not.toContain(LINK);
+  expect((await bytesOf(await exportAs(page, 'SVG'))).toString()).not.toContain(words);
+  expect((await bytesOf(await exportAs(page, 'Standard download'))).equals(withLink)).toBe(false);
+
+  await openEditor(page, 'wedding-010');
+  await page.getByRole('button', { name: 'Download', exact: true }).first().click();
+  await expect(box).not.toBeChecked();
+  await box.check();
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+  const twoPages = (await bytesOf(await exportAs(page, 'Print-ready PDF'))).toString('latin1');
+  expect(twoPages.split(LINK)).toHaveLength(2);
+});

@@ -10,7 +10,7 @@
       "period": "forever",
       "status": "available",
       "highlighted": false,
-      "features": ["All free templates", "Full editor with text, photos and artwork", "Standard downloads", "Designs saved as you work"]
+      "features": ["All free templates", "Full editor with text, photos and artwork", "Standard downloads", "Site link on downloads can be switched off", "Designs saved as you work"]
     },
     {
       "id": "single",
@@ -20,7 +20,7 @@
       "period": "per template",
       "status": "coming-soon",
       "highlighted": true,
-      "features": ["One premium template, yours to keep", "300 DPI and print-ready downloads", "No watermark", "Extra decorations for that design"]
+      "features": ["One premium template, yours to keep", "300 DPI and print-ready downloads", "Extra decorations for that design"]
     },
     {
       "id": "monthly",

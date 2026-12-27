@@ -164,6 +164,8 @@ export const deleteUpload = async (id: string) => (await database()).delete('upl
 export interface Preferences {
   lastFormat: string;
   hideStorageNotice: boolean;
+  /** Leave the torancards.com line off downloads. */
+  hideSiteLink: boolean;
 }
 const PREFS_KEY = 'invitecraft:preferences';
 

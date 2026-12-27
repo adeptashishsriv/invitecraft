@@ -3,6 +3,7 @@ import { getImage, loadDocumentAssets } from '@/features/editor/assets';
 import { photoSource } from '@/features/editor/canvasPaint';
 import { allElements, DPI, pagesOf } from '@/features/editor/document';
 import { setJpegDpi, setPngDpi } from '@/features/exports/imageMetadata';
+import { SITE_LINK_URL, siteLinkOn } from '@/features/exports/siteLink';
 import { slugify } from '@/utils';
 
 export type ExportFormat = 'pdf' | 'png' | 'jpg' | 'svg';
@@ -75,6 +76,9 @@ async function exportPdf(doc: CardDocument, bleed: boolean): Promise<Blob> {
       if (i) pdf.addPage([width, height], orientation);
       host.replaceChildren(svg);
       await svg2pdf(svg, pdf, { x: 0, y: 0, width, height });
+      const link = siteLinkOn(page);
+      const pt = (v: number) => (v / DPI) * 72;
+      if (link) pdf.link(pt(link.x + margin), pt(link.y + margin), pt(link.width), pt(link.height), { url: SITE_LINK_URL });
     }
   } finally {
     host.remove();
