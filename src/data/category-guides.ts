@@ -63,6 +63,14 @@ export const categoryGuides: Record<string, CategoryGuide> = {
     wording: ['She did it! Join us for dinner in honour of Maya, Bachelor of Science, Class of 2027.', 'The tassel was worth the hassle. Help us celebrate Ethan’s graduation on Friday 4 June.'],
     tips: ['State clearly whether guests are invited to the ceremony, the party or both.', 'Avoid the same afternoon as other local graduations where you can.', 'Send the card three to four weeks ahead.'],
   },
+  school: {
+    noun: 'School Event', title: 'School Event Flyers and Posters, Free to Edit',
+    meta: 'Free school event flyer templates for spirit week, games, sign-ups, breakfasts and ticket sales. Edit online, add your QR code, then print or share.',
+    heading: 'School event flyers and posters',
+    intro: 'For spirit weeks, game days, club sign-ups, breakfasts and dances. Change the words, drop in a picture of your QR code where there is a frame for one, and post it to the feed or the noticeboard.',
+    wording: ['Come and play! Bead Relay on Wednesday 16 December in the main gym. All grades welcome.', 'Last call for tickets. The Winter Formal sale closes on Friday at 3 PM.'],
+    tips: ['Put the date, place and price where they can be read from across a hallway.', 'Scan the QR code from the finished file with your own phone before you print.', 'If plans change, post the notice in the same style as the first poster so people recognise it.'],
+  },
   retirement: {
     noun: 'Retirement', title: 'Retirement Party Invitation Templates',
     meta: 'Retirement party invitation templates you can edit online. Add the name, years of service and venue, then print the card or send it to colleagues.',

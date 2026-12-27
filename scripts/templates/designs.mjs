@@ -60,6 +60,7 @@ const F = {
   brideParents: ["Bride's parents", 'text'], groomParents: ["Groom's parents", 'text'], muhurat: ['Muhurat', 'text'], dateWords: ['Date in words', 'text'],
   eventOne: ['Function 1', 'text'], eventTwo: ['Function 2', 'text'], eventThree: ['Function 3', 'text'], eventFour: ['Function 4', 'text'],
   whenOne: ['Function 1, when and where', 'text'], whenTwo: ['Function 2, when and where', 'text'], whenThree: ['Function 3, when and where', 'text'], whenFour: ['Function 4, when and where', 'text'],
+  price: ['Price', 'text'], callToAction: ['Call to action', 'text'],
   meetingId: ['Meeting ID', 'text'], passcode: ['Passcode', 'text'],
   speakerOne: ['Speaker 1', 'text'], speakerTwo: ['Speaker 2', 'text'], speakerThree: ['Speaker 3', 'text'], speakerFour: ['Speaker 4', 'text'],
   topicOne: ['Topic 1', 'text'], topicTwo: ['Topic 2', 'text'], topicThree: ['Topic 3', 'text'], topicFour: ['Topic 4', 'text'],
@@ -1369,5 +1370,123 @@ template('christmas-006', 'Velvet & Pine', 'christmas', 'greeting', 'premium', {
     S('rounded', 150, 150, 1800, 1200, '#FFFAEE', { radius: 22 }), B('double', 182, '#C99A45', 5), corner('winter-bough', 'tl', 880, 10), corner('winter-bough', 'br', 880, 10),
     D('gold-bauble', 1700, 265, 220), D('gold-bauble', 1500, 180, 150, { colors: { main: '#8E1B2E', accent: '#F6D98F', dark: '#5B0F22' } }),
     T('{{eventName}}', 520, 220, 'Great Vibes', '#8E1B2E', { width: 1400, maxLines: 1, lineHeight: 1.15 }), D('divider', 1050, 830, 520, { colors: { main: '#B8862F' } }), T('{{message}}', 880, 66, 'Cormorant Garamond', '#4A2328', { bold: true, width: 1000, lineHeight: 1.2, maxLines: 2 }), T('{{hostName}}', 1100, 58, 'Cormorant Garamond', '#9A6B1F', { bold: true, italic: true, width: 1000, maxLines: 1 }),
+  ],
+}));
+
+/* School events and posters --------------------------------------------------------------- */
+const POSTER = { added: '2026-12-26', size: [1500, 1875] };
+const INK = '#1F2430';
+/** A soft patch of light that fades to nothing. */
+const light = (cx, cy, r, main, opacity = 0.8) => D('soft-light', cx, cy, 2 * r, { colors: { main }, opacity });
+
+template('christmas-007', 'Reel Christmas', 'christmas', 'party', 'free', {
+  ...POSTER, featured: true, alsoIn: ['school', 'party'], tags: ['christmas', 'xmas', 'movie night', 'film', 'cinema', 'clapperboard', 'navy', 'school', 'flyer', 'poster'],
+  description: 'A clapperboard hung with snowy pine and baubles, for a festive film night.',
+  fields: { tagline: 'A Christmas', eventName: 'Movie Night', eventDate: '2027-12-09', eventTime: '18:30', venue: 'School theatre', note: 'Bring a blanket. Popcorn is on us!' },
+}, () => ({
+  background: { fill: grad(80, '#18224A', '#26336B') },
+  elements: [
+    D('snowfall', 750, 470, 1500, { opacity: 0.35 }), D('snowfall', 750, 1400, 1500, { flipX: true, opacity: 0.35 }), D('clapperboard', 750, 890, 1240),
+    T('{{tagline}}', 690, 130, 'Great Vibes', '#F6E3AC', { maxLines: 1, lineHeight: 1.1, width: 1100 }), T('{{eventName}}', 826, 180, 'Limelight', '#FFFFFF', { uppercase: true, lineHeight: 0.98, width: 1100, maxLines: 2 }),
+    T('{{eventDate}}, {{eventTime}}\n{{venue}}', 1270, 56, 'Jost', '#FFFFFF', { bold: true, width: 1120, lineHeight: 1.3 }), T('{{note}}', 1640, 58, 'Jost', '#F6E3AC', { x: 110, width: 640, align: 'left', lineHeight: 1.2, maxLines: 2 }),
+    corner('winter-bough', 'tl', 620, 30), corner('winter-bough', 'br', 640, 30), D('gold-bauble', 1330, 200, 170), D('gold-bauble', 1130, 120, 120, { colors: { main: '#C2263E', accent: '#F6D98F', dark: '#6B1220' } }),
+  ],
+}));
+
+template('school-001', 'Spirit Week Stamp', 'school', 'spirit week', 'free', {
+  ...POSTER, featured: true, alsoIn: ['christmas'], tags: ['school', 'spirit week', 'christmas', 'santa hat', 'candy cane', 'postage stamp', 'red', 'flyer', 'poster', 'dress up'],
+  description: 'A giant postage stamp with a Santa hat and candy cane, listing a theme for every day.',
+  fields: { dateWords: '13 to 17 December', eventName: 'Spirit Week', program: 'Monday: cosy pyjamas\nTuesday: red and green\nWednesday: silly socks\nThursday: ugly sweaters\nFriday: festive hats' },
+}, () => ({
+  background: { fill: '#8E1420', pattern: { id: 'stripes', color: '#6E0D17', scale: 1.5, opacity: 0.75 } },
+  elements: [
+    D('stamp-frame', 750, 937, 1260), D('postmark', 1140, 1590, 400, { angle: -8, opacity: 0.8 }), D('santa-hat', 1185, 210, 560, { angle: 16 }), D('candy-cane', 235, 1440, 310, { angle: -8 }),
+    T('{{dateWords}}', 390, 74, 'Playfair Display', INK, { width: 980, maxLines: 1 }), T('{{eventName}}', 480, 244, 'Playfair Display', INK, { uppercase: true, lineHeight: 0.98, width: 1080, maxLines: 2 }),
+    T('{{program}}', 1080, 58, 'Playfair Display', INK, { x: 440, width: 860, align: 'left', lineHeight: 1.36, maxLines: 6 }),
+  ],
+}));
+
+template('school-002', 'Bead Notice', 'school', 'notice', 'free', {
+  ...POSTER, alsoIn: ['party'], tags: ['school', 'game', 'beads', 'notice', 'cancelled', 'postponed', 'wood', 'orange', 'teal', 'flyer', 'poster'],
+  description: 'Bold white letters over bright wooden beads, with a banner for news such as cancelled, postponed or sold out.',
+  fields: { eventName: 'Bead Relay', note: 'Postponed', message: 'A new date is coming soon. Tickets you already have stay valid.' },
+}, () => ({
+  background: { fill: grad(90, '#B08A66', '#93704F'), pattern: { id: 'wood', color: '#5F432C', scale: 1.3, opacity: 0.4 } },
+  elements: [
+    D('beads', 760, 800, 1280), T('{{eventName}}', 330, 540, 'Bebas Neue', '#FFFFFF', { uppercase: true, lineHeight: 0.86, width: 1380, maxLines: 2 }),
+    S('rect', 390, 822, 720, 128, '#D9434E', { angle: 3 }), T('{{note}}', 838, 92, 'Bebas Neue', '#FFFFFF', { uppercase: true, letterSpacing: 40, angle: 3, width: 680, lineHeight: 1.1, maxLines: 1 }),
+    S('rounded', 150, 1580, 1200, 190, '#3C2616', { radius: 30, opacity: 0.75 }), T('{{message}}', 1604, 58, 'Jost', '#FFFFFF', { width: 1100, lineHeight: 1.2, maxLines: 2 }),
+  ],
+}));
+
+template('school-003', 'Pinboard Game Day', 'school', 'games', 'premium', {
+  ...POSTER, featured: true, alsoIn: ['party'], tags: ['school', 'game', 'sign up', 'qr code', 'pinboard', 'cork', 'lined paper', 'flowers', 'retro', 'colourful', 'flyer', 'poster'],
+  description: 'A clipped sheet of lined paper on a cork board with puffy flowers and a frame for your sign-up QR code.',
+  fields: { tagline: 'Come and play the...', eventName: 'Bead Game', dateWords: 'Wednesday 16 December', callToAction: 'Sign up here!', detailOne: 'All grades welcome', price: 'Only $2 to play', venue: 'Main gym, at lunch' },
+}, () => ({
+  background: { fill: '#CFA26D', pattern: { id: 'cork', color: '#8A5A2C', scale: 1, opacity: 0.7 } },
+  elements: [
+    D('puffy-flower', 90, 330, 330, { colors: { main: '#F6E27A', dark: '#D9BC3C', accent: '#FFFFFF' } }), D('lined-paper', 750, 930, 1300),
+    T('{{tagline}}', 340, 110, 'Caveat', INK, { bold: true, width: 1050, maxLines: 1 }), T('{{eventName}}', 480, 300, 'Bebas Neue', INK, { uppercase: true, width: 1130, lineHeight: 0.95, maxLines: 1 }), T('{{dateWords}}', 800, 110, 'Caveat', '#B3202E', { bold: true, width: 1050, maxLines: 1 }),
+    T('{{callToAction}}', 1000, 92, 'Caveat', INK, { bold: true, x: 215, width: 700, align: 'left', maxLines: 1 }), S('rounded', 215, 1130, 420, 420, '#FFFFFF', { radius: 18, stroke: INK, strokeWidth: 6 }), Photo(240, 1155, 370, 370, 'none'),
+    T('{{detailOne}}\n{{price}}\n{{venue}}', 1165, 82, 'Caveat', INK, { bold: true, x: 700, width: 580, align: 'left', lineHeight: 1.45, maxLines: 4 }),
+    D('puffy-flower', 300, 90, 300, { colors: { main: '#B58BE0', dark: '#8A5FBC', accent: '#F6C64E' } }), D('puffy-flower', 60, 90, 260, { colors: { main: '#A9CF7A', dark: '#7FAA4C', accent: '#FFFFFF' } }), D('puffy-flower', 1400, 860, 300, { colors: { main: '#56BDB2', dark: '#2E8F86', accent: '#F6C64E' } }),
+    D('puffy-flower', 1130, 1740, 420), D('puffy-flower', 1440, 1590, 270, { colors: { main: '#F0665C', dark: '#C23F38', accent: '#FFE9A8' } }),
+  ],
+}));
+
+template('graduation-003', 'Pancake Send-Off', 'graduation', 'breakfast', 'free', {
+  ...POSTER, featured: true, alsoIn: ['school', 'party'], tags: ['graduation', 'grad', 'breakfast', 'pancakes', 'brunch', 'school', 'cream', 'brown', 'flyer', 'poster'],
+  description: 'A tall stack of pancakes with butter and syrup, for a grad breakfast or a class brunch.',
+  fields: { tagline: '5th annual', eventName: 'Grad Pancake Breakfast', eventDate: '2027-12-16', eventTime: '08:30', venue: 'School cafeteria', message: 'Wear your pyjamas and come hungry.' },
+}, () => ({
+  background: { fill: '#F6E5BC' },
+  elements: [
+    S('rect', 0, 1150, 1500, 725, '#EBCB8B'), D('sunburst', 750, 1000, 1500, { opacity: 0.18, colors: { main: '#FFFFFF' } }),
+    caps('{{tagline}}', 110, 54, 'Jost', '#8A5413', { bold: true, maxLines: 1 }), T('{{eventName}}', 190, 214, 'DM Serif Display', '#9A5B12', { italic: true, lineHeight: 0.98, width: 1320, maxLines: 3 }),
+    D('pancakes', 750, 1165, 1200), T('{{eventDate}}, {{eventTime}}', 1620, 62, 'Jost', '#7A430A', { bold: true, uppercase: true, width: 1400, maxLines: 1 }), T('{{venue}}\n{{message}}', 1710, 54, 'Jost', '#7A430A', { width: 1300, lineHeight: 1.2, maxLines: 2 }),
+  ],
+}));
+
+template('school-004', 'Scan and Sign Up', 'school', 'sign up', 'free', {
+  ...POSTER, alsoIn: ['party'], tags: ['school', 'sign up', 'order form', 'qr code', 'scan', 'beads', 'teal', 'blue', 'flyer', 'poster', 'club'],
+  description: 'Letter beads and big arrows pointing at a large frame for your QR code.',
+  fields: { eventName: 'Bracelet Pre-Order', callToAction: 'Scan here', note: 'Good to know', message: 'Orders close on Friday 11 December.\nPick up in room 114 at lunch.', price: '$2 each' },
+}, () => ({
+  background: { fill: '#A5D5DB', pattern: { id: 'dots', color: '#FFFFFF', scale: 0.8, opacity: 0.16 } },
+  elements: [
+    ...[...'BEADS'].flatMap((letter, i) => { const x = 750 + (i - 2) * 196; const y = 160 + (i % 2) * 22; return [D('letter-bead', x, y, 190, { angle: (i - 2) * 4 }), T(letter, y - 68, 112, 'Poppins', INK, { bold: true, cx: x, width: 180, lineHeight: 1.2, angle: (i - 2) * 4, maxLines: 1 })]; }),
+    T('{{eventName}}', 296, 124, 'Poppins', INK, { bold: true, width: 1380, maxLines: 1, lineHeight: 1.15 }), T('{{callToAction}}', 452, 160, 'Poppins', '#B3202E', { bold: true, uppercase: true, width: 1000, maxLines: 1, lineHeight: 1.1 }),
+    S('rounded', 400, 660, 700, 700, '#FFFFFF', { radius: 56, stroke: INK, strokeWidth: 6 }), D('scan-corners', 750, 1010, 610), Photo(505, 765, 490, 490, 'none'), D('curved-arrow', 1270, 800, 190), D('curved-arrow', 230, 800, 190, { flipX: true }),
+    S('rounded', 190, 1430, 1120, 370, '#FFF9E8', { radius: 26, stroke: '#C9A45C', strokeWidth: 5, angle: -1 }), T('{{note}}', 1452, 66, 'Poppins', '#B3202E', { bold: true, uppercase: true, letterSpacing: 60, maxLines: 1 }), T('{{message}}\n{{price}}', 1546, 54, 'Poppins', INK, { width: 1080, lineHeight: 1.32, maxLines: 3 }),
+  ],
+}));
+
+template('party-003', 'Neon Formal', 'party', 'dance', 'premium', {
+  ...POSTER, featured: true, alsoIn: ['school', 'new-year'], tags: ['winter formal', 'dance', 'prom', 'school', 'neon', 'purple', 'pink', 'blue', 'tickets', 'flyer', 'poster', 'night'],
+  description: 'Hot pink lettering on a glowing violet night with glitter and sparkles, for a formal or a dance.',
+  fields: { eventName: 'Winter Formal', tagline: 'Last chance to buy tickets', callToAction: 'Sale ends', dateWords: 'Friday', message: 'Get yours from the student council desk.', eventDate: '2027-12-17', eventTime: '19:00', venue: 'Grand Hall' },
+}, () => ({
+  background: { fill: grad(65, '#1B1470', '#4B1AA8', '#1A2C7E', '#0D3A5E') },
+  elements: [
+    light(1290, 60, 760, '#FFA8FF', 0.9), light(80, 1760, 820, '#F082FF', 0.85), light(1300, 1350, 700, '#3C5AFF', 0.55), light(420, 560, 760, '#9628FF', 0.5),
+    ...[[1080, 60, 190, 0.2], [1270, 250, 190, 0.14], [1270, 60, 230, 0.24], [890, 60, 190, 0.1], [0, 1500, 210, 0.2], [210, 1690, 210, 0.16], [0, 1290, 210, 0.1], [210, 1480, 210, 0.08]].map(([x, y, s, o]) => S('rect', x, y, s, s, '#FFD6FF', { opacity: o })),
+    D('glitter-dust', 750, 440, 1500), D('sparkle', 240, 250, 210), D('sparkle', 110, 370, 90), D('sparkle', 1330, 1140, 240, { colors: { main: '#FF5CF0' } }),
+    T('{{eventName}}', 390, 318, 'DM Serif Display', '#FF66F2', { italic: true, uppercase: true, width: 1440, lineHeight: 0.92, maxLines: 2 }),
+    T('{{tagline}}', 1064, 60, 'Poppins', '#FFFFFF', { bold: true, uppercase: true, width: 1300, maxLines: 1 }), T('{{callToAction}}', 1172, 100, 'Poppins', '#FFFFFF', { uppercase: true, width: 900, maxLines: 1, lineHeight: 1.1 }), T('{{dateWords}}', 1278, 114, 'Poppins', '#FFFFFF', { bold: true, underline: true, uppercase: true, width: 1000, maxLines: 1, lineHeight: 1.15 }),
+    T('{{eventDate}}, {{eventTime}}\n{{venue}}', 1490, 58, 'Poppins', '#FFC9FA', { bold: true, lineHeight: 1.3, width: 1300 }), T('{{message}}', 1690, 50, 'Poppins', '#FFFFFF', { width: 1200, maxLines: 2 }),
+  ],
+}));
+
+template('school-005', 'Last Tickets', 'school', 'tickets', 'premium', {
+  ...POSTER, alsoIn: ['party'], tags: ['school', 'tickets', 'ticket sale', 'winter formal', 'dance', 'purple', 'plum', 'cream', 'elegant', 'flyer', 'poster', 'countdown'],
+  description: 'A pair of plum tickets on cream paper, counting down the days left in a sale.',
+  fields: { tagline: 'Winter Formal', eventName: 'Ticket Sale', note: '3 days left', message: 'Get yours at the front office or from any student council member.', price: '$15 each' },
+}, () => ({
+  background: { fill: '#4C2A5E', pattern: { id: 'stripes', color: '#5F3A74', scale: 1.4, opacity: 0.8 } },
+  elements: [
+    S('rect', 192, 172, 1140, 1560, '#000000', { opacity: 0.25 }), S('rect', 180, 158, 1140, 1560, '#FAF6EC'), B('line', 214, '#C9B6D6', 4, { y: 192, height: 1492 }),
+    T('{{tagline}}', 290, 170, 'Great Vibes', '#4C2A5E', { width: 1040, maxLines: 1, lineHeight: 1.15 }), T('{{eventName}}', 490, 150, 'Playfair Display', '#3A1D4A', { uppercase: true, width: 1040, maxLines: 1, lineHeight: 1.1 }), T('{{note}}', 710, 92, 'Playfair Display', '#8B3FA8', { italic: true, uppercase: true, underline: true, width: 900, maxLines: 1 }),
+    D('tickets', 750, 1110, 680, { colors: { main: '#8A67B0', dark: '#3A1D4A', accent: '#F6EBCB' } }), T('{{price}}', 1400, 70, 'Playfair Display', '#3A1D4A', { bold: true, width: 900, maxLines: 1 }), T('{{message}}', 1506, 54, 'Playfair Display', '#3A1D4A', { italic: true, width: 940, lineHeight: 1.25, maxLines: 3 }),
   ],
 }));

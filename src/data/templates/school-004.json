@@ -1,0 +1,320 @@
+{
+  "id": "school-004",
+  "name": "Scan and Sign Up",
+  "category": "school",
+  "alsoIn": [
+    "party"
+  ],
+  "subcategory": "sign up",
+  "type": "free",
+  "width": 1500,
+  "height": 1875,
+  "orientation": "portrait",
+  "description": "Letter beads and big arrows pointing at a large frame for your QR code.",
+  "tags": [
+    "school",
+    "sign up",
+    "order form",
+    "qr code",
+    "scan",
+    "beads",
+    "teal",
+    "blue",
+    "flyer",
+    "poster",
+    "club"
+  ],
+  "featured": false,
+  "rank": 15,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Bracelet Pre-Order"
+    },
+    {
+      "key": "callToAction",
+      "label": "Call to action",
+      "type": "text",
+      "value": "Scan here"
+    },
+    {
+      "key": "note",
+      "label": "Note",
+      "type": "text",
+      "value": "Good to know"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Orders close on Friday 11 December.\nPick up in room 114 at lunch."
+    },
+    {
+      "key": "price",
+      "label": "Price",
+      "type": "text",
+      "value": "$2 each"
+    }
+  ],
+  "background": {
+    "fill": "#A5D5DB",
+    "pattern": {
+      "id": "dots",
+      "color": "#FFFFFF",
+      "scale": 0.8,
+      "opacity": 0.16
+    }
+  },
+  "elements": [
+    {
+      "id": "letter-bead-1",
+      "type": "decoration",
+      "asset": "letter-bead",
+      "x": 263,
+      "y": 65,
+      "width": 190,
+      "height": 190,
+      "angle": -8
+    },
+    {
+      "bold": true,
+      "width": 180,
+      "lineHeight": 1.2,
+      "angle": -8,
+      "maxLines": 1,
+      "id": "text-2",
+      "type": "text",
+      "text": "B",
+      "x": 268,
+      "y": 92,
+      "fontFamily": "Poppins",
+      "fontSize": 112,
+      "fill": "#1F2430"
+    },
+    {
+      "id": "letter-bead-3",
+      "type": "decoration",
+      "asset": "letter-bead",
+      "x": 459,
+      "y": 87,
+      "width": 190,
+      "height": 190,
+      "angle": -4
+    },
+    {
+      "bold": true,
+      "width": 180,
+      "lineHeight": 1.2,
+      "angle": -4,
+      "maxLines": 1,
+      "id": "text-4",
+      "type": "text",
+      "text": "E",
+      "x": 464,
+      "y": 114,
+      "fontFamily": "Poppins",
+      "fontSize": 112,
+      "fill": "#1F2430"
+    },
+    {
+      "id": "letter-bead-5",
+      "type": "decoration",
+      "asset": "letter-bead",
+      "x": 655,
+      "y": 65,
+      "width": 190,
+      "height": 190,
+      "angle": 0
+    },
+    {
+      "bold": true,
+      "width": 180,
+      "lineHeight": 1.2,
+      "angle": 0,
+      "maxLines": 1,
+      "id": "text-6",
+      "type": "text",
+      "text": "A",
+      "x": 660,
+      "y": 92,
+      "fontFamily": "Poppins",
+      "fontSize": 112,
+      "fill": "#1F2430"
+    },
+    {
+      "id": "letter-bead-7",
+      "type": "decoration",
+      "asset": "letter-bead",
+      "x": 851,
+      "y": 87,
+      "width": 190,
+      "height": 190,
+      "angle": 4
+    },
+    {
+      "bold": true,
+      "width": 180,
+      "lineHeight": 1.2,
+      "angle": 4,
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "D",
+      "x": 856,
+      "y": 114,
+      "fontFamily": "Poppins",
+      "fontSize": 112,
+      "fill": "#1F2430"
+    },
+    {
+      "id": "letter-bead-9",
+      "type": "decoration",
+      "asset": "letter-bead",
+      "x": 1047,
+      "y": 65,
+      "width": 190,
+      "height": 190,
+      "angle": 8
+    },
+    {
+      "bold": true,
+      "width": 180,
+      "lineHeight": 1.2,
+      "angle": 8,
+      "maxLines": 1,
+      "id": "text-10",
+      "type": "text",
+      "text": "S",
+      "x": 1052,
+      "y": 92,
+      "fontFamily": "Poppins",
+      "fontSize": 112,
+      "fill": "#1F2430"
+    },
+    {
+      "bold": true,
+      "width": 1380,
+      "maxLines": 1,
+      "lineHeight": 1.15,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 60,
+      "y": 296,
+      "fontFamily": "Poppins",
+      "fontSize": 124,
+      "fill": "#1F2430"
+    },
+    {
+      "bold": true,
+      "uppercase": true,
+      "width": 1000,
+      "maxLines": 1,
+      "lineHeight": 1.1,
+      "id": "text-12",
+      "type": "text",
+      "text": "{{callToAction}}",
+      "x": 250,
+      "y": 452,
+      "fontFamily": "Poppins",
+      "fontSize": 160,
+      "fill": "#B3202E"
+    },
+    {
+      "id": "shape-13",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 400,
+      "y": 660,
+      "width": 700,
+      "height": 700,
+      "fill": "#FFFFFF",
+      "radius": 56,
+      "stroke": "#1F2430",
+      "strokeWidth": 6
+    },
+    {
+      "id": "scan-corners-14",
+      "type": "decoration",
+      "asset": "scan-corners",
+      "x": 445,
+      "y": 705,
+      "width": 610,
+      "height": 610
+    },
+    {
+      "id": "photo-15",
+      "type": "image",
+      "src": "",
+      "x": 505,
+      "y": 765,
+      "width": 490,
+      "height": 490,
+      "mask": "none"
+    },
+    {
+      "id": "curved-arrow-16",
+      "type": "decoration",
+      "asset": "curved-arrow",
+      "x": 1175,
+      "y": 632,
+      "width": 190,
+      "height": 336
+    },
+    {
+      "id": "curved-arrow-17",
+      "type": "decoration",
+      "asset": "curved-arrow",
+      "x": 135,
+      "y": 632,
+      "width": 190,
+      "height": 336,
+      "flipX": true
+    },
+    {
+      "id": "shape-18",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 190,
+      "y": 1430,
+      "width": 1120,
+      "height": 370,
+      "fill": "#FFF9E8",
+      "radius": 26,
+      "stroke": "#C9A45C",
+      "strokeWidth": 5,
+      "angle": -1
+    },
+    {
+      "bold": true,
+      "uppercase": true,
+      "letterSpacing": 60,
+      "maxLines": 1,
+      "id": "text-19",
+      "type": "text",
+      "text": "{{note}}",
+      "x": 150,
+      "y": 1452,
+      "width": 1200,
+      "fontFamily": "Poppins",
+      "fontSize": 66,
+      "fill": "#B3202E"
+    },
+    {
+      "width": 1080,
+      "lineHeight": 1.32,
+      "maxLines": 3,
+      "id": "text-20",
+      "type": "text",
+      "text": "{{message}}\n{{price}}",
+      "x": 210,
+      "y": 1546,
+      "fontFamily": "Poppins",
+      "fontSize": 54,
+      "fill": "#1F2430"
+    }
+  ]
+}

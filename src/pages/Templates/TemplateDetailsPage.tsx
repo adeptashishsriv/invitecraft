@@ -45,7 +45,7 @@ export function TemplateDetailsPage() {
             <div className="flex items-center justify-between gap-6 py-3.5"><dt className="text-ink-soft">Colours</dt><dd className="flex gap-1.5">{t.palette.map((c) => <span key={c} title={c} className="size-6.5 rounded-full ring-1 ring-ink/15" style={{ backgroundColor: c }} />)}</dd></div>
           </dl>
           <ul className="mt-7 grid gap-3">
-            {['Every word, colour and shape is editable', t.pages ? 'Both pages in one print-ready PDF, or as PNG, JPG and SVG' : 'Print-ready PDF, PNG, JPG and SVG', t.hasPhoto ? 'Has a frame for your own photo' : 'Add your own photos if you like'].map((x) => <li key={x} className="flex items-center gap-3"><Check className="size-5 text-rani" aria-hidden />{x}</li>)}
+            {['Every word, colour and shape is editable', t.pages ? 'Both pages in one print-ready PDF, or as PNG, JPG and SVG' : 'Print-ready PDF, PNG, JPG and SVG', t.tags.includes('qr code') ? 'Has a frame for a picture of your own QR code' : t.hasPhoto ? 'Has a frame for your own photo' : 'Add your own photos if you like'].map((x) => <li key={x} className="flex items-center gap-3"><Check className="size-5 text-rani" aria-hidden />{x}</li>)}
           </ul>
         </div>
       </div>

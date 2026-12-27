@@ -1,0 +1,371 @@
+{
+  "id": "party-003",
+  "name": "Neon Formal",
+  "category": "party",
+  "alsoIn": [
+    "school",
+    "new-year"
+  ],
+  "subcategory": "dance",
+  "type": "premium",
+  "width": 1500,
+  "height": 1875,
+  "orientation": "portrait",
+  "description": "Hot pink lettering on a glowing violet night with glitter and sparkles, for a formal or a dance.",
+  "tags": [
+    "winter formal",
+    "dance",
+    "prom",
+    "school",
+    "neon",
+    "purple",
+    "pink",
+    "blue",
+    "tickets",
+    "flyer",
+    "poster",
+    "night"
+  ],
+  "featured": true,
+  "rank": 14,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Winter Formal"
+    },
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "Last chance to buy tickets"
+    },
+    {
+      "key": "callToAction",
+      "label": "Call to action",
+      "type": "text",
+      "value": "Sale ends"
+    },
+    {
+      "key": "dateWords",
+      "label": "Date in words",
+      "type": "text",
+      "value": "Friday"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Get yours from the student council desk."
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-17"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "19:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Grand Hall"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 65,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#1B1470"
+        },
+        {
+          "offset": 0.3333333333333333,
+          "color": "#4B1AA8"
+        },
+        {
+          "offset": 0.6666666666666666,
+          "color": "#1A2C7E"
+        },
+        {
+          "offset": 1,
+          "color": "#0D3A5E"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "soft-light-1",
+      "type": "decoration",
+      "asset": "soft-light",
+      "x": 530,
+      "y": -700,
+      "width": 1520,
+      "height": 1520,
+      "colors": {
+        "main": "#FFA8FF"
+      },
+      "opacity": 0.9
+    },
+    {
+      "id": "soft-light-2",
+      "type": "decoration",
+      "asset": "soft-light",
+      "x": -740,
+      "y": 940,
+      "width": 1640,
+      "height": 1640,
+      "colors": {
+        "main": "#F082FF"
+      },
+      "opacity": 0.85
+    },
+    {
+      "id": "soft-light-3",
+      "type": "decoration",
+      "asset": "soft-light",
+      "x": 600,
+      "y": 650,
+      "width": 1400,
+      "height": 1400,
+      "colors": {
+        "main": "#3C5AFF"
+      },
+      "opacity": 0.55
+    },
+    {
+      "id": "soft-light-4",
+      "type": "decoration",
+      "asset": "soft-light",
+      "x": -340,
+      "y": -200,
+      "width": 1520,
+      "height": 1520,
+      "colors": {
+        "main": "#9628FF"
+      },
+      "opacity": 0.5
+    },
+    {
+      "id": "shape-5",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1080,
+      "y": 60,
+      "width": 190,
+      "height": 190,
+      "fill": "#FFD6FF",
+      "opacity": 0.2
+    },
+    {
+      "id": "shape-6",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1270,
+      "y": 250,
+      "width": 190,
+      "height": 190,
+      "fill": "#FFD6FF",
+      "opacity": 0.14
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "rect",
+      "x": 1270,
+      "y": 60,
+      "width": 230,
+      "height": 230,
+      "fill": "#FFD6FF",
+      "opacity": 0.24
+    },
+    {
+      "id": "shape-8",
+      "type": "shape",
+      "shape": "rect",
+      "x": 890,
+      "y": 60,
+      "width": 190,
+      "height": 190,
+      "fill": "#FFD6FF",
+      "opacity": 0.1
+    },
+    {
+      "id": "shape-9",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 1500,
+      "width": 210,
+      "height": 210,
+      "fill": "#FFD6FF",
+      "opacity": 0.2
+    },
+    {
+      "id": "shape-10",
+      "type": "shape",
+      "shape": "rect",
+      "x": 210,
+      "y": 1690,
+      "width": 210,
+      "height": 210,
+      "fill": "#FFD6FF",
+      "opacity": 0.16
+    },
+    {
+      "id": "shape-11",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 1290,
+      "width": 210,
+      "height": 210,
+      "fill": "#FFD6FF",
+      "opacity": 0.1
+    },
+    {
+      "id": "shape-12",
+      "type": "shape",
+      "shape": "rect",
+      "x": 210,
+      "y": 1480,
+      "width": 210,
+      "height": 210,
+      "fill": "#FFD6FF",
+      "opacity": 0.08
+    },
+    {
+      "id": "glitter-dust-13",
+      "type": "decoration",
+      "asset": "glitter-dust",
+      "x": 0,
+      "y": -10,
+      "width": 1500,
+      "height": 900
+    },
+    {
+      "id": "sparkle-14",
+      "type": "decoration",
+      "asset": "sparkle",
+      "x": 135,
+      "y": 145,
+      "width": 210,
+      "height": 210
+    },
+    {
+      "id": "sparkle-15",
+      "type": "decoration",
+      "asset": "sparkle",
+      "x": 65,
+      "y": 325,
+      "width": 90,
+      "height": 90
+    },
+    {
+      "id": "sparkle-16",
+      "type": "decoration",
+      "asset": "sparkle",
+      "x": 1210,
+      "y": 1020,
+      "width": 240,
+      "height": 240,
+      "colors": {
+        "main": "#FF5CF0"
+      }
+    },
+    {
+      "italic": true,
+      "uppercase": true,
+      "width": 1440,
+      "lineHeight": 0.92,
+      "maxLines": 2,
+      "id": "text-17",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 30,
+      "y": 390,
+      "fontFamily": "DM Serif Display",
+      "fontSize": 318,
+      "fill": "#FF66F2"
+    },
+    {
+      "bold": true,
+      "uppercase": true,
+      "width": 1300,
+      "maxLines": 1,
+      "id": "text-18",
+      "type": "text",
+      "text": "{{tagline}}",
+      "x": 100,
+      "y": 1064,
+      "fontFamily": "Poppins",
+      "fontSize": 60,
+      "fill": "#FFFFFF"
+    },
+    {
+      "uppercase": true,
+      "width": 900,
+      "maxLines": 1,
+      "lineHeight": 1.1,
+      "id": "text-19",
+      "type": "text",
+      "text": "{{callToAction}}",
+      "x": 300,
+      "y": 1172,
+      "fontFamily": "Poppins",
+      "fontSize": 100,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "underline": true,
+      "uppercase": true,
+      "width": 1000,
+      "maxLines": 1,
+      "lineHeight": 1.15,
+      "id": "text-20",
+      "type": "text",
+      "text": "{{dateWords}}",
+      "x": 250,
+      "y": 1278,
+      "fontFamily": "Poppins",
+      "fontSize": 114,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.3,
+      "width": 1300,
+      "id": "text-21",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}\n{{venue}}",
+      "x": 100,
+      "y": 1490,
+      "fontFamily": "Poppins",
+      "fontSize": 58,
+      "fill": "#FFC9FA"
+    },
+    {
+      "width": 1200,
+      "maxLines": 2,
+      "id": "text-22",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 150,
+      "y": 1690,
+      "fontFamily": "Poppins",
+      "fontSize": 50,
+      "fill": "#FFFFFF"
+    }
+  ]
+}

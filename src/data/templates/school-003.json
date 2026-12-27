@@ -1,0 +1,266 @@
+{
+  "id": "school-003",
+  "name": "Pinboard Game Day",
+  "category": "school",
+  "alsoIn": [
+    "party"
+  ],
+  "subcategory": "games",
+  "type": "premium",
+  "width": 1500,
+  "height": 1875,
+  "orientation": "portrait",
+  "description": "A clipped sheet of lined paper on a cork board with puffy flowers and a frame for your sign-up QR code.",
+  "tags": [
+    "school",
+    "game",
+    "sign up",
+    "qr code",
+    "pinboard",
+    "cork",
+    "lined paper",
+    "flowers",
+    "retro",
+    "colourful",
+    "flyer",
+    "poster"
+  ],
+  "featured": true,
+  "rank": 17,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "Come and play the..."
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Bead Game"
+    },
+    {
+      "key": "dateWords",
+      "label": "Date in words",
+      "type": "text",
+      "value": "Wednesday 16 December"
+    },
+    {
+      "key": "callToAction",
+      "label": "Call to action",
+      "type": "text",
+      "value": "Sign up here!"
+    },
+    {
+      "key": "detailOne",
+      "label": "Detail 1",
+      "type": "text",
+      "value": "All grades welcome"
+    },
+    {
+      "key": "price",
+      "label": "Price",
+      "type": "text",
+      "value": "Only $2 to play"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Main gym, at lunch"
+    }
+  ],
+  "background": {
+    "fill": "#CFA26D",
+    "pattern": {
+      "id": "cork",
+      "color": "#8A5A2C",
+      "scale": 1,
+      "opacity": 0.7
+    }
+  },
+  "elements": [
+    {
+      "id": "puffy-flower-1",
+      "type": "decoration",
+      "asset": "puffy-flower",
+      "x": -75,
+      "y": 165,
+      "width": 330,
+      "height": 330,
+      "colors": {
+        "main": "#F6E27A",
+        "dark": "#D9BC3C",
+        "accent": "#FFFFFF"
+      }
+    },
+    {
+      "id": "lined-paper-2",
+      "type": "decoration",
+      "asset": "lined-paper",
+      "x": 100,
+      "y": 110,
+      "width": 1300,
+      "height": 1640
+    },
+    {
+      "bold": true,
+      "width": 1050,
+      "maxLines": 1,
+      "id": "text-3",
+      "type": "text",
+      "text": "{{tagline}}",
+      "x": 225,
+      "y": 340,
+      "fontFamily": "Caveat",
+      "fontSize": 110,
+      "fill": "#1F2430"
+    },
+    {
+      "uppercase": true,
+      "width": 1130,
+      "lineHeight": 0.95,
+      "maxLines": 1,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 185,
+      "y": 480,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 300,
+      "fill": "#1F2430"
+    },
+    {
+      "bold": true,
+      "width": 1050,
+      "maxLines": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{dateWords}}",
+      "x": 225,
+      "y": 800,
+      "fontFamily": "Caveat",
+      "fontSize": 110,
+      "fill": "#B3202E"
+    },
+    {
+      "bold": true,
+      "x": 215,
+      "width": 700,
+      "align": "left",
+      "maxLines": 1,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{callToAction}}",
+      "y": 1000,
+      "fontFamily": "Caveat",
+      "fontSize": 92,
+      "fill": "#1F2430"
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 215,
+      "y": 1130,
+      "width": 420,
+      "height": 420,
+      "fill": "#FFFFFF",
+      "radius": 18,
+      "stroke": "#1F2430",
+      "strokeWidth": 6
+    },
+    {
+      "id": "photo-8",
+      "type": "image",
+      "src": "",
+      "x": 240,
+      "y": 1155,
+      "width": 370,
+      "height": 370,
+      "mask": "none"
+    },
+    {
+      "bold": true,
+      "x": 700,
+      "width": 580,
+      "align": "left",
+      "lineHeight": 1.45,
+      "maxLines": 4,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{detailOne}}\n{{price}}\n{{venue}}",
+      "y": 1165,
+      "fontFamily": "Caveat",
+      "fontSize": 82,
+      "fill": "#1F2430"
+    },
+    {
+      "id": "puffy-flower-10",
+      "type": "decoration",
+      "asset": "puffy-flower",
+      "x": 150,
+      "y": -60,
+      "width": 300,
+      "height": 300,
+      "colors": {
+        "main": "#B58BE0",
+        "dark": "#8A5FBC",
+        "accent": "#F6C64E"
+      }
+    },
+    {
+      "id": "puffy-flower-11",
+      "type": "decoration",
+      "asset": "puffy-flower",
+      "x": -70,
+      "y": -40,
+      "width": 260,
+      "height": 260,
+      "colors": {
+        "main": "#A9CF7A",
+        "dark": "#7FAA4C",
+        "accent": "#FFFFFF"
+      }
+    },
+    {
+      "id": "puffy-flower-12",
+      "type": "decoration",
+      "asset": "puffy-flower",
+      "x": 1250,
+      "y": 710,
+      "width": 300,
+      "height": 300,
+      "colors": {
+        "main": "#56BDB2",
+        "dark": "#2E8F86",
+        "accent": "#F6C64E"
+      }
+    },
+    {
+      "id": "puffy-flower-13",
+      "type": "decoration",
+      "asset": "puffy-flower",
+      "x": 920,
+      "y": 1530,
+      "width": 420,
+      "height": 420
+    },
+    {
+      "id": "puffy-flower-14",
+      "type": "decoration",
+      "asset": "puffy-flower",
+      "x": 1305,
+      "y": 1455,
+      "width": 270,
+      "height": 270,
+      "colors": {
+        "main": "#F0665C",
+        "dark": "#C23F38",
+        "accent": "#FFE9A8"
+      }
+    }
+  ]
+}

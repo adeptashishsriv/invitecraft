@@ -1,0 +1,140 @@
+{
+  "id": "school-001",
+  "name": "Spirit Week Stamp",
+  "category": "school",
+  "alsoIn": [
+    "christmas"
+  ],
+  "subcategory": "spirit week",
+  "type": "free",
+  "width": 1500,
+  "height": 1875,
+  "orientation": "portrait",
+  "description": "A giant postage stamp with a Santa hat and candy cane, listing a theme for every day.",
+  "tags": [
+    "school",
+    "spirit week",
+    "christmas",
+    "santa hat",
+    "candy cane",
+    "postage stamp",
+    "red",
+    "flyer",
+    "poster",
+    "dress up"
+  ],
+  "featured": true,
+  "rank": 19,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "dateWords",
+      "label": "Date in words",
+      "type": "text",
+      "value": "13 to 17 December"
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Spirit Week"
+    },
+    {
+      "key": "program",
+      "label": "Programme",
+      "type": "textarea",
+      "value": "Monday: cosy pyjamas\nTuesday: red and green\nWednesday: silly socks\nThursday: ugly sweaters\nFriday: festive hats"
+    }
+  ],
+  "background": {
+    "fill": "#8E1420",
+    "pattern": {
+      "id": "stripes",
+      "color": "#6E0D17",
+      "scale": 1.5,
+      "opacity": 0.75
+    }
+  },
+  "elements": [
+    {
+      "id": "stamp-frame-1",
+      "type": "decoration",
+      "asset": "stamp-frame",
+      "x": 120,
+      "y": 118,
+      "width": 1260,
+      "height": 1638
+    },
+    {
+      "id": "postmark-2",
+      "type": "decoration",
+      "asset": "postmark",
+      "x": 940,
+      "y": 1474,
+      "width": 400,
+      "height": 232,
+      "angle": -8,
+      "opacity": 0.8
+    },
+    {
+      "id": "santa-hat-3",
+      "type": "decoration",
+      "asset": "santa-hat",
+      "x": 905,
+      "y": -32,
+      "width": 560,
+      "height": 485,
+      "angle": 16
+    },
+    {
+      "id": "candy-cane-4",
+      "type": "decoration",
+      "asset": "candy-cane",
+      "x": 80,
+      "y": 1083,
+      "width": 310,
+      "height": 715,
+      "angle": -8
+    },
+    {
+      "width": 980,
+      "maxLines": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{dateWords}}",
+      "x": 260,
+      "y": 390,
+      "fontFamily": "Playfair Display",
+      "fontSize": 74,
+      "fill": "#1F2430"
+    },
+    {
+      "uppercase": true,
+      "lineHeight": 0.98,
+      "width": 1080,
+      "maxLines": 2,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 210,
+      "y": 480,
+      "fontFamily": "Playfair Display",
+      "fontSize": 244,
+      "fill": "#1F2430"
+    },
+    {
+      "x": 440,
+      "width": 860,
+      "align": "left",
+      "lineHeight": 1.36,
+      "maxLines": 6,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{program}}",
+      "y": 1080,
+      "fontFamily": "Playfair Display",
+      "fontSize": 58,
+      "fill": "#1F2430"
+    }
+  ]
+}

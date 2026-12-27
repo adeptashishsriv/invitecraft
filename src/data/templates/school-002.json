@@ -1,0 +1,149 @@
+{
+  "id": "school-002",
+  "name": "Bead Notice",
+  "category": "school",
+  "alsoIn": [
+    "party"
+  ],
+  "subcategory": "notice",
+  "type": "free",
+  "width": 1500,
+  "height": 1875,
+  "orientation": "portrait",
+  "description": "Bold white letters over bright wooden beads, with a banner for news such as cancelled, postponed or sold out.",
+  "tags": [
+    "school",
+    "game",
+    "beads",
+    "notice",
+    "cancelled",
+    "postponed",
+    "wood",
+    "orange",
+    "teal",
+    "flyer",
+    "poster"
+  ],
+  "featured": false,
+  "rank": 18,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Bead Relay"
+    },
+    {
+      "key": "note",
+      "label": "Note",
+      "type": "text",
+      "value": "Postponed"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "A new date is coming soon. Tickets you already have stay valid."
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#B08A66"
+        },
+        {
+          "offset": 1,
+          "color": "#93704F"
+        }
+      ]
+    },
+    "pattern": {
+      "id": "wood",
+      "color": "#5F432C",
+      "scale": 1.3,
+      "opacity": 0.4
+    }
+  },
+  "elements": [
+    {
+      "id": "beads-1",
+      "type": "decoration",
+      "asset": "beads",
+      "x": 120,
+      "y": 107,
+      "width": 1280,
+      "height": 1387
+    },
+    {
+      "uppercase": true,
+      "lineHeight": 0.86,
+      "width": 1380,
+      "maxLines": 2,
+      "id": "text-2",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 60,
+      "y": 330,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 540,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "rect",
+      "x": 390,
+      "y": 822,
+      "width": 720,
+      "height": 128,
+      "fill": "#D9434E",
+      "angle": 3
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 40,
+      "angle": 3,
+      "width": 680,
+      "lineHeight": 1.1,
+      "maxLines": 1,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{note}}",
+      "x": 410,
+      "y": 838,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 92,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-5",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 150,
+      "y": 1580,
+      "width": 1200,
+      "height": 190,
+      "fill": "#3C2616",
+      "radius": 30,
+      "opacity": 0.75
+    },
+    {
+      "width": 1100,
+      "lineHeight": 1.2,
+      "maxLines": 2,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 200,
+      "y": 1604,
+      "fontFamily": "Jost",
+      "fontSize": 58,
+      "fill": "#FFFFFF"
+    }
+  ]
+}

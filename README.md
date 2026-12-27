@@ -2,8 +2,8 @@
 
 Create, customise, print and share invitation cards. The app is a static site: everything, including PDF export, runs in the browser. It needs no backend and no API key. Accounts with Google sign-in can be switched on with a free Firebase project.
 
-- 80 original, fully editable templates in 21 categories, including two-page wedding cards
-- Drag-and-drop editor with 117 recolourable decorations, 14 shapes, 10 borders and 13 patterns
+- 88 original, fully editable templates in 22 categories, including two-page wedding cards
+- Drag-and-drop editor with 133 recolourable decorations, 14 shapes, 10 borders and 15 patterns
 - Print-ready vector PDF, 300 DPI PNG and JPG, and SVG
 - Designs saved in the browser with IndexedDB, plus import and export as a file
 - Optional accounts: sign up with Google, and keep finished cards and drafts on every device

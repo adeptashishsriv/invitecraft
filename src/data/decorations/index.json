@@ -1574,5 +1574,208 @@
       "flame": "#FF9F2E",
       "snow": "#F5FAFD"
     }
+  },
+  {
+    "id": "clapperboard",
+    "name": "Clapperboard",
+    "group": "Party",
+    "tier": "free",
+    "width": 1200,
+    "height": 1180,
+    "colors": {
+      "main": "#2E2B2D",
+      "dark": "#1C1A1C",
+      "light": "#F3F1EC",
+      "accent": "#8C6A3F"
+    }
+  },
+  {
+    "id": "santa-hat",
+    "name": "Santa hat",
+    "group": "Winter",
+    "tier": "free",
+    "width": 900,
+    "height": 780,
+    "colors": {
+      "main": "#C8202F",
+      "dark": "#8E1424",
+      "light": "#FFFFFF",
+      "shade": "#D9E1EA"
+    }
+  },
+  {
+    "id": "candy-cane",
+    "name": "Candy cane",
+    "group": "Winter",
+    "tier": "free",
+    "width": 520,
+    "height": 1200,
+    "colors": {
+      "main": "#D3202E",
+      "light": "#FFF8F2",
+      "shade": "#E6CFC8"
+    }
+  },
+  {
+    "id": "postmark",
+    "name": "Festive postmark",
+    "group": "Winter",
+    "tier": "free",
+    "width": 760,
+    "height": 440,
+    "colors": {
+      "main": "#A8643F"
+    }
+  },
+  {
+    "id": "stamp-frame",
+    "name": "Postage stamp",
+    "group": "Frames",
+    "tier": "free",
+    "width": 1200,
+    "height": 1560,
+    "colors": {
+      "main": "#EFEAD8"
+    }
+  },
+  {
+    "id": "beads",
+    "name": "Wooden beads",
+    "group": "Party",
+    "tier": "free",
+    "width": 1200,
+    "height": 1300,
+    "colors": {
+      "main": "#F0A91F",
+      "accent": "#2FA296",
+      "third": "#E2572B",
+      "hole": "#5B3A22"
+    }
+  },
+  {
+    "id": "letter-bead",
+    "name": "Letter bead",
+    "group": "Party",
+    "tier": "free",
+    "width": 240,
+    "height": 240,
+    "colors": {
+      "main": "#FFFDF7",
+      "shade": "#D8D2C6"
+    }
+  },
+  {
+    "id": "puffy-flower",
+    "name": "Puffy flower",
+    "group": "Flowers",
+    "tier": "free",
+    "width": 420,
+    "height": 420,
+    "colors": {
+      "main": "#F59BB0",
+      "dark": "#DE6F8B",
+      "accent": "#F6C64E"
+    }
+  },
+  {
+    "id": "lined-paper",
+    "name": "Lined paper and clip",
+    "group": "Frames",
+    "tier": "free",
+    "width": 1300,
+    "height": 1640,
+    "colors": {
+      "main": "#FBF6E6",
+      "line": "#7FA9DC",
+      "shade": "#D7CDB0",
+      "clip": "#6D737C",
+      "clip2": "#3F444B"
+    }
+  },
+  {
+    "id": "pancakes",
+    "name": "Pancake stack",
+    "group": "Party",
+    "tier": "free",
+    "width": 1300,
+    "height": 960,
+    "colors": {
+      "main": "#D98A3A",
+      "light": "#F6D596",
+      "dark": "#A9601F",
+      "syrup": "#A84F12",
+      "shine": "#E89A3C",
+      "butter": "#FFE071",
+      "plate": "#FFFFFF"
+    }
+  },
+  {
+    "id": "tickets",
+    "name": "Two tickets",
+    "group": "Party",
+    "tier": "free",
+    "width": 820,
+    "height": 640,
+    "colors": {
+      "main": "#7A5AA0",
+      "dark": "#3E2660",
+      "accent": "#F3E9C8"
+    }
+  },
+  {
+    "id": "curved-arrow",
+    "name": "Curved arrow",
+    "group": "Shapes",
+    "tier": "free",
+    "width": 260,
+    "height": 460,
+    "colors": {
+      "main": "#1F2937"
+    }
+  },
+  {
+    "id": "scan-corners",
+    "name": "Scan corners",
+    "group": "Frames",
+    "tier": "free",
+    "width": 600,
+    "height": 600,
+    "colors": {
+      "main": "#1F2937"
+    }
+  },
+  {
+    "id": "soft-light",
+    "name": "Soft light",
+    "group": "Lights",
+    "tier": "free",
+    "width": 600,
+    "height": 600,
+    "colors": {
+      "main": "#FFFFFF"
+    }
+  },
+  {
+    "id": "sparkle",
+    "name": "Sparkle",
+    "group": "Party",
+    "tier": "free",
+    "width": 400,
+    "height": 400,
+    "colors": {
+      "main": "#FFFFFF"
+    }
+  },
+  {
+    "id": "glitter-dust",
+    "name": "Glitter dust",
+    "group": "Party",
+    "tier": "free",
+    "width": 1500,
+    "height": 900,
+    "colors": {
+      "main": "#FFFFFF",
+      "accent": "#FFB8F4"
+    }
   }
 ]

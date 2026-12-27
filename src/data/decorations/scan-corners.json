@@ -1,0 +1,1 @@
+{"id":"scan-corners","name":"Scan corners","group":"Frames","tier":"free","width":600,"height":600,"colors":{"main":"#1F2937"},"layers":[{"d":"M20 150L20 50C20 28 28 20 50 20L150 20M580 150L580 50C580 28 572 20 550 20L450 20M20 450L20 550C20 572 28 580 50 580L150 580M580 450L580 550C580 572 572 580 550 580L450 580","stroke":"main","strokeWidth":20}]}

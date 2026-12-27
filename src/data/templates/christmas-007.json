@@ -1,0 +1,215 @@
+{
+  "id": "christmas-007",
+  "name": "Reel Christmas",
+  "category": "christmas",
+  "alsoIn": [
+    "school",
+    "party"
+  ],
+  "subcategory": "party",
+  "type": "free",
+  "width": 1500,
+  "height": 1875,
+  "orientation": "portrait",
+  "description": "A clapperboard hung with snowy pine and baubles, for a festive film night.",
+  "tags": [
+    "christmas",
+    "xmas",
+    "movie night",
+    "film",
+    "cinema",
+    "clapperboard",
+    "navy",
+    "school",
+    "flyer",
+    "poster"
+  ],
+  "featured": true,
+  "rank": 20,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "A Christmas"
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Movie Night"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-09"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "18:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "School theatre"
+    },
+    {
+      "key": "note",
+      "label": "Note",
+      "type": "text",
+      "value": "Bring a blanket. Popcorn is on us!"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 80,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#18224A"
+        },
+        {
+          "offset": 1,
+          "color": "#26336B"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "snowfall-1",
+      "type": "decoration",
+      "asset": "snowfall",
+      "x": 0,
+      "y": 20,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.35
+    },
+    {
+      "id": "snowfall-2",
+      "type": "decoration",
+      "asset": "snowfall",
+      "x": 0,
+      "y": 950,
+      "width": 1500,
+      "height": 900,
+      "flipX": true,
+      "opacity": 0.35
+    },
+    {
+      "id": "clapperboard-3",
+      "type": "decoration",
+      "asset": "clapperboard",
+      "x": 130,
+      "y": 281,
+      "width": 1240,
+      "height": 1219
+    },
+    {
+      "maxLines": 1,
+      "lineHeight": 1.1,
+      "width": 1100,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{tagline}}",
+      "x": 200,
+      "y": 690,
+      "fontFamily": "Great Vibes",
+      "fontSize": 130,
+      "fill": "#F6E3AC"
+    },
+    {
+      "uppercase": true,
+      "lineHeight": 0.98,
+      "width": 1100,
+      "maxLines": 2,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 200,
+      "y": 826,
+      "fontFamily": "Limelight",
+      "fontSize": 180,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "width": 1120,
+      "lineHeight": 1.3,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}\n{{venue}}",
+      "x": 190,
+      "y": 1270,
+      "fontFamily": "Jost",
+      "fontSize": 56,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 110,
+      "width": 640,
+      "align": "left",
+      "lineHeight": 1.2,
+      "maxLines": 2,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{note}}",
+      "y": 1640,
+      "fontFamily": "Jost",
+      "fontSize": 58,
+      "fill": "#F6E3AC"
+    },
+    {
+      "id": "winter-bough-8",
+      "type": "decoration",
+      "asset": "winter-bough",
+      "x": -30,
+      "y": -30,
+      "width": 620,
+      "height": 620,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "winter-bough-9",
+      "type": "decoration",
+      "asset": "winter-bough",
+      "x": 890,
+      "y": 1265,
+      "width": 640,
+      "height": 640,
+      "flipX": true,
+      "flipY": true
+    },
+    {
+      "id": "gold-bauble-10",
+      "type": "decoration",
+      "asset": "gold-bauble",
+      "x": 1245,
+      "y": -9,
+      "width": 170,
+      "height": 418
+    },
+    {
+      "id": "gold-bauble-11",
+      "type": "decoration",
+      "asset": "gold-bauble",
+      "x": 1070,
+      "y": -27,
+      "width": 120,
+      "height": 295,
+      "colors": {
+        "main": "#C2263E",
+        "accent": "#F6D98F",
+        "dark": "#6B1220"
+      }
+    }
+  ]
+}

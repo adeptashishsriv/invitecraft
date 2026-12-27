@@ -1,0 +1,189 @@
+{
+  "id": "school-005",
+  "name": "Last Tickets",
+  "category": "school",
+  "alsoIn": [
+    "party"
+  ],
+  "subcategory": "tickets",
+  "type": "premium",
+  "width": 1500,
+  "height": 1875,
+  "orientation": "portrait",
+  "description": "A pair of plum tickets on cream paper, counting down the days left in a sale.",
+  "tags": [
+    "school",
+    "tickets",
+    "ticket sale",
+    "winter formal",
+    "dance",
+    "purple",
+    "plum",
+    "cream",
+    "elegant",
+    "flyer",
+    "poster",
+    "countdown"
+  ],
+  "featured": false,
+  "rank": 13,
+  "added": "2026-12-26",
+  "fields": [
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "Winter Formal"
+    },
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Ticket Sale"
+    },
+    {
+      "key": "note",
+      "label": "Note",
+      "type": "text",
+      "value": "3 days left"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Get yours at the front office or from any student council member."
+    },
+    {
+      "key": "price",
+      "label": "Price",
+      "type": "text",
+      "value": "$15 each"
+    }
+  ],
+  "background": {
+    "fill": "#4C2A5E",
+    "pattern": {
+      "id": "stripes",
+      "color": "#5F3A74",
+      "scale": 1.4,
+      "opacity": 0.8
+    }
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "rect",
+      "x": 192,
+      "y": 172,
+      "width": 1140,
+      "height": 1560,
+      "fill": "#000000",
+      "opacity": 0.25
+    },
+    {
+      "id": "shape-2",
+      "type": "shape",
+      "shape": "rect",
+      "x": 180,
+      "y": 158,
+      "width": 1140,
+      "height": 1560,
+      "fill": "#FAF6EC"
+    },
+    {
+      "id": "border-3",
+      "type": "border",
+      "style": "line",
+      "x": 214,
+      "y": 192,
+      "width": 1072,
+      "height": 1492,
+      "color": "#C9B6D6",
+      "thickness": 4
+    },
+    {
+      "width": 1040,
+      "maxLines": 1,
+      "lineHeight": 1.15,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{tagline}}",
+      "x": 230,
+      "y": 290,
+      "fontFamily": "Great Vibes",
+      "fontSize": 170,
+      "fill": "#4C2A5E"
+    },
+    {
+      "uppercase": true,
+      "width": 1040,
+      "maxLines": 1,
+      "lineHeight": 1.1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 230,
+      "y": 490,
+      "fontFamily": "Playfair Display",
+      "fontSize": 150,
+      "fill": "#3A1D4A"
+    },
+    {
+      "italic": true,
+      "uppercase": true,
+      "underline": true,
+      "width": 900,
+      "maxLines": 1,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{note}}",
+      "x": 300,
+      "y": 710,
+      "fontFamily": "Playfair Display",
+      "fontSize": 92,
+      "fill": "#8B3FA8"
+    },
+    {
+      "id": "tickets-7",
+      "type": "decoration",
+      "asset": "tickets",
+      "x": 410,
+      "y": 845,
+      "width": 680,
+      "height": 531,
+      "colors": {
+        "main": "#8A67B0",
+        "dark": "#3A1D4A",
+        "accent": "#F6EBCB"
+      }
+    },
+    {
+      "bold": true,
+      "width": 900,
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{price}}",
+      "x": 300,
+      "y": 1400,
+      "fontFamily": "Playfair Display",
+      "fontSize": 70,
+      "fill": "#3A1D4A"
+    },
+    {
+      "italic": true,
+      "width": 940,
+      "lineHeight": 1.25,
+      "maxLines": 3,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 280,
+      "y": 1506,
+      "fontFamily": "Playfair Display",
+      "fontSize": 54,
+      "fill": "#3A1D4A"
+    }
+  ]
+}

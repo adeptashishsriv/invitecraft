@@ -1980,7 +1980,7 @@
       "#14264B",
       "#B98632"
     ],
-    "hasPhoto": true
+    "hasPhoto": false
   },
   {
     "id": "corporate-006",
@@ -2644,6 +2644,311 @@
       "#A33A50",
       "#FFFAEE",
       "#C99A45"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "christmas-007",
+    "name": "Reel Christmas",
+    "category": "christmas",
+    "alsoIn": [
+      "school",
+      "party"
+    ],
+    "subcategory": "party",
+    "type": "free",
+    "width": 1500,
+    "height": 1875,
+    "orientation": "portrait",
+    "description": "A clapperboard hung with snowy pine and baubles, for a festive film night.",
+    "tags": [
+      "christmas",
+      "xmas",
+      "movie night",
+      "film",
+      "cinema",
+      "clapperboard",
+      "navy",
+      "school",
+      "flyer",
+      "poster"
+    ],
+    "featured": true,
+    "rank": 20,
+    "added": "2026-12-26",
+    "palette": [
+      "#18224A",
+      "#26336B",
+      "#F6E3AC",
+      "#FFFFFF",
+      "#C2263E"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "school-001",
+    "name": "Spirit Week Stamp",
+    "category": "school",
+    "alsoIn": [
+      "christmas"
+    ],
+    "subcategory": "spirit week",
+    "type": "free",
+    "width": 1500,
+    "height": 1875,
+    "orientation": "portrait",
+    "description": "A giant postage stamp with a Santa hat and candy cane, listing a theme for every day.",
+    "tags": [
+      "school",
+      "spirit week",
+      "christmas",
+      "santa hat",
+      "candy cane",
+      "postage stamp",
+      "red",
+      "flyer",
+      "poster",
+      "dress up"
+    ],
+    "featured": true,
+    "rank": 19,
+    "added": "2026-12-26",
+    "palette": [
+      "#8E1420",
+      "#6E0D17",
+      "#1F2430"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "school-002",
+    "name": "Bead Notice",
+    "category": "school",
+    "alsoIn": [
+      "party"
+    ],
+    "subcategory": "notice",
+    "type": "free",
+    "width": 1500,
+    "height": 1875,
+    "orientation": "portrait",
+    "description": "Bold white letters over bright wooden beads, with a banner for news such as cancelled, postponed or sold out.",
+    "tags": [
+      "school",
+      "game",
+      "beads",
+      "notice",
+      "cancelled",
+      "postponed",
+      "wood",
+      "orange",
+      "teal",
+      "flyer",
+      "poster"
+    ],
+    "featured": false,
+    "rank": 18,
+    "added": "2026-12-26",
+    "palette": [
+      "#B08A66",
+      "#93704F",
+      "#5F432C",
+      "#FFFFFF",
+      "#D9434E"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "school-003",
+    "name": "Pinboard Game Day",
+    "category": "school",
+    "alsoIn": [
+      "party"
+    ],
+    "subcategory": "games",
+    "type": "premium",
+    "width": 1500,
+    "height": 1875,
+    "orientation": "portrait",
+    "description": "A clipped sheet of lined paper on a cork board with puffy flowers and a frame for your sign-up QR code.",
+    "tags": [
+      "school",
+      "game",
+      "sign up",
+      "qr code",
+      "pinboard",
+      "cork",
+      "lined paper",
+      "flowers",
+      "retro",
+      "colourful",
+      "flyer",
+      "poster"
+    ],
+    "featured": true,
+    "rank": 17,
+    "added": "2026-12-26",
+    "palette": [
+      "#CFA26D",
+      "#8A5A2C",
+      "#F6E27A",
+      "#D9BC3C",
+      "#FFFFFF"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "graduation-003",
+    "name": "Pancake Send-Off",
+    "category": "graduation",
+    "alsoIn": [
+      "school",
+      "party"
+    ],
+    "subcategory": "breakfast",
+    "type": "free",
+    "width": 1500,
+    "height": 1875,
+    "orientation": "portrait",
+    "description": "A tall stack of pancakes with butter and syrup, for a grad breakfast or a class brunch.",
+    "tags": [
+      "graduation",
+      "grad",
+      "breakfast",
+      "pancakes",
+      "brunch",
+      "school",
+      "cream",
+      "brown",
+      "flyer",
+      "poster"
+    ],
+    "featured": true,
+    "rank": 16,
+    "added": "2026-12-26",
+    "palette": [
+      "#F6E5BC",
+      "#EBCB8B",
+      "#FFFFFF",
+      "#8A5413",
+      "#9A5B12"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "school-004",
+    "name": "Scan and Sign Up",
+    "category": "school",
+    "alsoIn": [
+      "party"
+    ],
+    "subcategory": "sign up",
+    "type": "free",
+    "width": 1500,
+    "height": 1875,
+    "orientation": "portrait",
+    "description": "Letter beads and big arrows pointing at a large frame for your QR code.",
+    "tags": [
+      "school",
+      "sign up",
+      "order form",
+      "qr code",
+      "scan",
+      "beads",
+      "teal",
+      "blue",
+      "flyer",
+      "poster",
+      "club"
+    ],
+    "featured": false,
+    "rank": 15,
+    "added": "2026-12-26",
+    "palette": [
+      "#A5D5DB",
+      "#FFFFFF",
+      "#1F2430",
+      "#B3202E",
+      "#FFF9E8"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "party-003",
+    "name": "Neon Formal",
+    "category": "party",
+    "alsoIn": [
+      "school",
+      "new-year"
+    ],
+    "subcategory": "dance",
+    "type": "premium",
+    "width": 1500,
+    "height": 1875,
+    "orientation": "portrait",
+    "description": "Hot pink lettering on a glowing violet night with glitter and sparkles, for a formal or a dance.",
+    "tags": [
+      "winter formal",
+      "dance",
+      "prom",
+      "school",
+      "neon",
+      "purple",
+      "pink",
+      "blue",
+      "tickets",
+      "flyer",
+      "poster",
+      "night"
+    ],
+    "featured": true,
+    "rank": 14,
+    "added": "2026-12-26",
+    "palette": [
+      "#1B1470",
+      "#4B1AA8",
+      "#1A2C7E",
+      "#0D3A5E",
+      "#FFA8FF"
+    ],
+    "hasPhoto": false
+  },
+  {
+    "id": "school-005",
+    "name": "Last Tickets",
+    "category": "school",
+    "alsoIn": [
+      "party"
+    ],
+    "subcategory": "tickets",
+    "type": "premium",
+    "width": 1500,
+    "height": 1875,
+    "orientation": "portrait",
+    "description": "A pair of plum tickets on cream paper, counting down the days left in a sale.",
+    "tags": [
+      "school",
+      "tickets",
+      "ticket sale",
+      "winter formal",
+      "dance",
+      "purple",
+      "plum",
+      "cream",
+      "elegant",
+      "flyer",
+      "poster",
+      "countdown"
+    ],
+    "featured": false,
+    "rank": 13,
+    "added": "2026-12-26",
+    "palette": [
+      "#4C2A5E",
+      "#5F3A74",
+      "#000000",
+      "#FAF6EC",
+      "#C9B6D6"
     ],
     "hasPhoto": false
   }
