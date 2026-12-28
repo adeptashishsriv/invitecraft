@@ -1,6 +1,8 @@
-import { Download, ExternalLink, Image, LoaderCircle, MessageCircle, Send } from 'lucide-react';
+import { Check, Copy, Download, Eye, Image, LoaderCircle, MessageCircle, Send } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { openShared } from '@/features/account/share';
 import type { SharedLink } from '@/features/account/types';
 import type { Effect } from '@/features/effects/effects';
@@ -31,25 +33,42 @@ export function SendCard({ link, address, effect, templateId, name }: { link: Sh
   const files = useMemo(() => card?.map((page, i) => toFile(page, `${slugify(name) || 'card'}${card.length > 1 ? `-page-${i + 1}` : ''}.jpg`)), [card, name]);
   const several = files !== undefined && files.length > 1;
   const template = getTemplate(templateId);
+  const [copied, setCopied] = useState('');
+  /** Some browsers block copying. The address is then shown, to be copied by hand. */
+  const [blocked, setBlocked] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(address);
+      setCopied(address);
+      setTimeout(() => setCopied(''), 2500);
+    } catch {
+      setBlocked(true);
+      toast.error('Copying is blocked in this browser. Select the link and copy it.');
+    }
+  };
   const canShare = 'share' in navigator;
   const share = (data: ShareData) => { void navigator.share(data).catch(() => undefined); };
 
   return (
-    <section aria-labelledby="send" className="mt-5">
-      <h3 id="send" className="mb-2 text-sm font-semibold">What chats show with the link</h3>
-      <div className="flex items-center gap-4">
-        <img src={assetUrl(template ? designImage(template.id) : envelopeImage(effect))} alt={template ? `The ${template.name} design with the words You have a card` : 'A sealed envelope with the words You have a card'} width={1200} height={630} className="h-auto w-36 shrink-0 rounded-xl border sm:w-44" />
-        <p className="text-sm text-ink-soft">{template ? 'WhatsApp and most other chats show the original design. Your own words, photos and colours appear when the link is opened.' : 'WhatsApp and most other chats show this envelope. Your card appears when the link is opened.'}</p>
+    <section aria-label="Send the card" className="mt-5">
+      <div className="overflow-hidden rounded-2xl border bg-mist sm:flex sm:items-center">
+        <img src={assetUrl(template ? designImage(template.id) : envelopeImage(effect))} alt={template ? `The ${template.name} design with the words You have a card` : 'A sealed envelope with the words You have a card'} width={1200} height={630} className="h-40 w-full object-cover sm:h-auto sm:w-52" />
+        <p className="px-4 py-2.5 text-sm text-ink-soft"><b className="block text-base font-semibold text-ink">You have a card</b>Tap to open it.<br />{window.location.hostname}</p>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2.5">
+      <p className="mt-2.5 text-sm text-ink-soft">This is how the link looks in a chat once its picture has loaded. {template ? 'Your own words appear when it is opened.' : 'Your card appears when it is opened.'}</p>
+      {/* A button left over on its own takes the whole row. */}
+      <div className="mt-4 grid grid-cols-2 gap-2.5 *:px-2 [&>:last-child:nth-child(odd)]:col-span-2">
         <Button asChild><a href={`https://wa.me/?text=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer"><MessageCircle />WhatsApp</a></Button>
         {canShare && <Button variant="secondary" onClick={() => share({ url: address })}><Send />Other apps</Button>}
         {canShare && (!files || canSend(files)) && card !== null && <Button variant="secondary" disabled={!files} onClick={() => { if (files) share({ files }); }}>{files ? <Image /> : <LoaderCircle className="animate-spin" />}{several ? 'Send pictures' : 'Send picture'}</Button>}
         {card !== null && <Button variant="secondary" disabled={!files} onClick={() => files?.forEach((file) => downloadBlob(file, file.name))}><Download />{several ? 'Save pictures' : 'Save picture'}</Button>}
-        <Button asChild variant="secondary"><a href={address} target="_blank" rel="noreferrer"><ExternalLink />See what guests see</a></Button>
       </div>
-      {card === null ? <p className="mt-2.5 text-sm text-ink-soft">The picture of the card could not be loaded. You can still send the link.</p>
-        : <p className="mt-2.5 text-sm text-ink-soft">In WhatsApp, wait until the picture appears above your message, then send. {several ? `To show the card itself too, send its ${files.length} pages as pictures first.` : 'To show the card itself too, send its picture first.'}</p>}
+      {card === null && <p className="mt-2.5 text-sm text-ink-soft">The picture of the card could not be loaded. You can still send the link.</p>}
+      <div className="my-2 flex justify-around">
+        <Button variant="ghost" className="px-3 text-rani" onClick={() => void copy()}>{copied === address ? <Check /> : <Copy />}{copied === address ? 'Copied' : 'Copy link'}</Button>
+        <Button asChild variant="ghost" className="px-3 text-rani"><a href={address} target="_blank" rel="noreferrer"><Eye />See what guests see</a></Button>
+      </div>
+      {blocked && <Input readOnly aria-label="Link" value={address} className="mb-4 h-11" onFocus={(e) => e.target.select()} />}
     </section>
   );
 }

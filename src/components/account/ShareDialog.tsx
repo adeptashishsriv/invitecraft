@@ -1,9 +1,8 @@
-import { Check, Copy, EyeOff, LoaderCircle, RefreshCw, ShieldCheck, TriangleAlert, Users } from 'lucide-react';
+import { LoaderCircle, RefreshCw, TriangleAlert, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { Input, Label } from '@/components/ui/input';
 import { findLink, putLink, removeLink, shareAddress } from '@/features/account/share';
 import { AccountError, type SharedLink } from '@/features/account/types';
 import { effectFor, isEffect, type Effect } from '@/features/effects/effects';
@@ -48,7 +47,8 @@ function Share({ designId, templateId, document, name, save }: Omit<Props, 'open
   const [loose, setLoose] = useState(false);
   const [busy, setBusy] = useState<'make' | 'stop' | null>(null);
   const [stopping, setStopping] = useState(false);
-  const [copied, setCopied] = useState(false);
+  /** The link was made just now, in this window. */
+  const [fresh, setFresh] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [effect, setEffect] = useState<Effect>(() => {
@@ -57,7 +57,6 @@ function Share({ designId, templateId, document, name, save }: Omit<Props, 'open
   });
   const choose = (next: Effect) => {
     setEffect(next);
-    setCopied(false);
     setPreferences({ shareEffects: { ...getPreferences().shareEffects, [designId]: next } });
   };
 
@@ -90,11 +89,12 @@ function Share({ designId, templateId, document, name, save }: Omit<Props, 'open
       setBusy(null);
     }
   };
-  const make = (done: string) => run('make', async () => {
+  const make = (done?: string) => run('make', async () => {
     if (!userId || !(await save())) return;
     setLink(await putLink(userId, designId));
     setChanged(false);
-    toast.success(done);
+    if (done) toast.success(done);
+    else setFresh(true);
   });
   const stop = () => run('stop', async () => {
     if (!userId) return;
@@ -104,15 +104,6 @@ function Share({ designId, templateId, document, name, save }: Omit<Props, 'open
     toast.success('Sharing stopped. The link no longer works');
   });
   const address = link ? shareAddress(link.id, effect, templateId) : '';
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(address);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      toast.error('Copying is blocked in this browser. Select the link and copy it.');
-    }
-  };
   const warning = problem && <p role="alert" className="mt-4 flex gap-2.5 rounded-2xl bg-marigold-soft px-4 py-3 text-sm"><TriangleAlert className="size-5 shrink-0 text-[#8a5200]" aria-hidden />{problem}</p>;
 
   const picker = <EffectPicker value={effect} onChange={choose} document={document} sent={Boolean(link)} />;
@@ -133,38 +124,30 @@ function Share({ designId, templateId, document, name, save }: Omit<Props, 'open
   if (userId && link) {
     return (
       <>
-        <DialogTitle>Your card has a link</DialogTitle>
-        <DialogDescription className="mt-2 text-base">Anyone with this link can see the card. They do not need an account.</DialogDescription>
-        <div className="mt-5">
-          <Label htmlFor="share-link">Link</Label>
-          <div className="flex gap-2.5">
-            <Input id="share-link" readOnly value={address} className="h-11 min-w-0 flex-1" onFocus={(e) => e.target.select()} />
-            <Button onClick={() => void copy()}>{copied ? <Check /> : <Copy />}{copied ? 'Copied' : 'Copy'}</Button>
-          </div>
-        </div>
+        <DialogTitle className="pr-10">{fresh ? 'Your link is ready' : 'Your card has a link'}</DialogTitle>
+        <DialogDescription className="sr-only">Send your card with the link, or as a picture.</DialogDescription>
         {changed && (
           <div className="mt-5 rounded-2xl bg-marigold-soft p-4 text-sm">
             <p>You changed this card after sharing it. The link still shows the earlier version.</p>
             <Button size="sm" className="mt-3" disabled={busy !== null} onClick={() => void make('The link now shows your latest card')}>{busy === 'make' ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}{busy === 'make' ? 'Updating' : 'Update link'}</Button>
           </div>
         )}
-        {picker}
         <SendCard link={link} address={address} effect={effect} templateId={templateId} name={name} />
+        {picker}
         {warning}
-        <div className="mt-5 border-t pt-4"><Button variant="danger" size="sm" className="-ml-3" disabled={busy !== null} onClick={() => { setProblem(null); setStopping(true); }}>Stop sharing</Button></div>
+        <div className="flex min-h-13 items-center justify-between gap-3 border-t">
+          <p className="text-sm text-ink-soft">Anyone with the link can see this card.</p>
+          <Button variant="danger" size="sm" className="-mr-4" disabled={busy !== null} onClick={() => { setProblem(null); setStopping(true); }}>Stop sharing</Button>
+        </div>
       </>
     );
   }
   return (
     <>
-      <DialogTitle>Share your card with a link</DialogTitle>
-      <DialogDescription className="mt-2 text-base">Your guests open the finished card in their browser. You can paste the link into any chat or email.</DialogDescription>
-      <ul className="mt-5 grid gap-3">
-        <li className="flex gap-3"><Users className="size-5.5 shrink-0 text-rani" aria-hidden /><span>A picture of the card is put online. Anyone with the link can see everything on it, including addresses and phone numbers.</span></li>
-        <li className="flex gap-3"><ShieldCheck className="size-5.5 shrink-0 text-rani" aria-hidden /><span>The link is long and cannot be guessed, and we ask search engines not to list it.</span></li>
-        <li className="flex gap-3"><EyeOff className="size-5.5 shrink-0 text-rani" aria-hidden /><span>You can stop sharing whenever you like.</span></li>
-      </ul>
+      <DialogTitle className="pr-10">Share your card with a link</DialogTitle>
+      <DialogDescription className="mt-2 text-base">Your guests open the finished card in their browser.</DialogDescription>
       {picker}
+      <p className="mt-5 flex gap-3 rounded-2xl bg-mist px-4 py-3 text-sm"><Users className="size-5 shrink-0 text-rani" aria-hidden />Anyone with the link can see everything on the card, including addresses and phone numbers. You can stop sharing whenever you like.</p>
       {userId && loose && <p className="mt-4 text-sm text-ink-soft">This design is only in this browser so far. Creating a link also saves it to your account.</p>}
       {warning}
       {!userId ? (
@@ -175,7 +158,7 @@ function Share({ designId, templateId, document, name, save }: Omit<Props, 'open
       ) : link === undefined && problem ? (
         <Button size="lg" className="mt-6 w-full" onClick={() => { setProblem(null); setAttempt((n) => n + 1); }}>Try again</Button>
       ) : (
-        <Button size="lg" className="mt-6 w-full" disabled={link === undefined || busy !== null} onClick={() => void make('Your link is ready')}>
+        <Button size="lg" className="mt-6 w-full" disabled={link === undefined || busy !== null} onClick={() => void make()}>
           {(link === undefined || busy) && <LoaderCircle className="animate-spin" />}
           {busy ? 'Creating your link' : link === undefined ? 'One moment' : 'Create link'}
         </Button>

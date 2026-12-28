@@ -1,6 +1,6 @@
 /* Sign-in and saving, with the real Firebase SDK against the Firebase emulators.
    Run with: npm run test:accounts */
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
 
 const person = () => `guest${Math.random().toString(36).slice(2, 9)}@example.com`;
 
@@ -35,6 +35,13 @@ const device = async (browser: Browser) => {
   return context.newPage();
 };
 const inAccount = (page: Page) => expect(page.getByText('Saved to your account', { exact: true })).toBeVisible({ timeout: 20_000 });
+
+/** Every way of sharing uses the address that this link opens. */
+const linkIn = (share: Locator) => share.getByRole('link', { name: 'See what guests see' });
+const addressIn = async (share: Locator) => {
+  await expect(linkIn(share)).toBeVisible({ timeout: 20_000 });
+  return (await linkIn(share).getAttribute('href'))!;
+};
 
 test('register, save a draft, and carry on with it on another device', async ({ browser }) => {
   const email = person();
@@ -170,15 +177,15 @@ test('a card is shared with a link, updated, and withdrawn', async ({ browser })
   await host.goto('editor/?template=birthday-001');
   await host.getByRole('button', { name: 'Share link' }).click();
   const share = host.getByRole('dialog');
-  await expect(share.getByText('Anyone with the link can see everything on it')).toBeVisible();
+  await expect(share.getByText('Anyone with the link can see everything on the card')).toBeVisible();
   await share.getByRole('button', { name: 'Sign in to create a link' }).click();
   const go = host.getByRole('button', { name: 'Continue with Google' });
   await expect(go).toBeEnabled({ timeout: 15_000 });
   await google(host, person(), () => go.click());
   // Opening a template saves nothing yet, so there is nothing to claim.
   await share.getByRole('button', { name: 'Create link' }).click();
-  await expect(share.getByText('Your card has a link')).toBeVisible({ timeout: 20_000 });
-  const address = await share.getByLabel('Link', { exact: true }).inputValue();
+  await expect(share.getByRole('heading', { name: 'Your link is ready' })).toBeVisible({ timeout: 20_000 });
+  const address = await addressIn(share);
   expect(address).toMatch(/\/torancards\/card\/birthday-001\/#[0-9a-f]{32}-confetti$/);
 
   const guest = await device(browser);
@@ -205,7 +212,7 @@ test('a card is shared with a link, updated, and withdrawn', async ({ browser })
   await host.getByRole('button', { name: 'Share link' }).click();
   await share.getByRole('button', { name: 'Update link' }).click();
   await expect(host.getByText('The link now shows your latest card')).toBeVisible({ timeout: 20_000 });
-  await expect(share.getByLabel('Link', { exact: true })).toHaveValue(address);
+  await expect(linkIn(share)).toHaveAttribute('href', address);
   await expect(share.getByRole('button', { name: 'Update link' })).toBeHidden();
   await guest.reload();
   await envelope.click();
@@ -213,11 +220,12 @@ test('a card is shared with a link, updated, and withdrawn', async ({ browser })
   expect(await card.getAttribute('src')).not.toBe(first);
 
   // Another opening is another ending of the same link, and is remembered.
+  await share.getByRole('button', { name: 'Change how the card opens' }).click();
   await share.getByText('None', { exact: true }).click();
-  await expect(share.getByLabel('Link', { exact: true })).toHaveValue(address.replace('-confetti', ''));
+  await expect(linkIn(share)).toHaveAttribute('href', address.replace('-confetti', ''));
   await share.getByRole('button', { name: 'Close' }).click();
   await host.getByRole('button', { name: 'Share link' }).click();
-  await expect(share.getByRole('radio', { name: 'None' })).toBeChecked();
+  await expect(share.getByText('Opens straight away')).toBeVisible();
   await guest.goto(address.replace('-confetti', ''));
   await expect(card).toBeVisible();
   await expect(envelope).toBeHidden();
@@ -271,9 +279,9 @@ test('chats show the design with the link, and the picture is sent on its own', 
   await host.getByRole('button', { name: 'Share link' }).click();
   const share = host.getByRole('dialog');
   await share.getByRole('button', { name: 'Create link' }).click();
-  const box = share.getByLabel('Link', { exact: true });
-  await expect(box).toHaveValue(/\/card\/birthday-001\/#[0-9a-f]{32}-confetti$/, { timeout: 20_000 });
-  const address = await box.inputValue();
+  const box = linkIn(share);
+  await expect(box).toHaveAttribute('href', /\/card\/birthday-001\/#[0-9a-f]{32}-confetti$/, { timeout: 20_000 });
+  const address = await addressIn(share);
   await share.getByRole('button', { name: 'Send picture' }).click();
   await share.getByRole('button', { name: 'Other apps' }).click();
   await expect.poll(sent).toEqual([
@@ -285,6 +293,14 @@ test('chats show the design with the link, and the picture is sent on its own', 
   const whatsapp = new URL((await share.getByRole('link', { name: 'WhatsApp' }).getAttribute('href'))!);
   expect(whatsapp.origin).toBe('https://wa.me');
   expect([...whatsapp.searchParams]).toEqual([['text', address]]);
+  await host.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await share.getByRole('button', { name: 'Copy link' }).click();
+  await expect(share.getByRole('button', { name: 'Copied' })).toBeVisible();
+  expect(await host.evaluate(() => navigator.clipboard.readText())).toBe(address);
+  // Where copying is blocked, the address can be copied by hand.
+  await host.evaluate(() => Object.assign(Clipboard.prototype, { writeText: () => Promise.reject(new Error('blocked')) }));
+  await share.getByRole('button', { name: /^Cop/ }).click();
+  await expect(share.getByRole('textbox', { name: 'Link' })).toHaveValue(address);
   const saving = host.waitForEvent('download');
   await share.getByRole('button', { name: 'Save picture' }).click();
   expect((await saving).suggestedFilename()).toMatch(/\.jpg$/);
@@ -310,8 +326,9 @@ test('chats show the design with the link, and the picture is sent on its own', 
     await guest.goto(link);
     await expect(guest.getByRole('button', { name: 'Open your card' })).toBeVisible();
   }
+  await share.getByRole('button', { name: 'Change how the card opens' }).click();
   await share.getByText('None', { exact: true }).click();
-  await expect(box).toHaveValue(address.replace('-confetti', ''));
+  await expect(box).toHaveAttribute('href', address.replace('-confetti', ''));
 });
 
 test('a card with two pages is sent and saved as two pictures', async ({ browser }) => {
@@ -342,12 +359,13 @@ test('chats show an envelope with the link of a card that was started blank', as
   await host.getByRole('button', { name: 'Share link' }).click();
   const share = host.getByRole('dialog');
   await share.getByRole('button', { name: 'Create link' }).click();
-  const box = share.getByLabel('Link', { exact: true });
-  await expect(box).toHaveValue(/\/card\/#[0-9a-f]{32}$/, { timeout: 20_000 });
+  const box = linkIn(share);
+  await expect(box).toHaveAttribute('href', /\/card\/#[0-9a-f]{32}$/, { timeout: 20_000 });
   const envelope = share.getByRole('img', { name: 'A sealed envelope with the words You have a card' });
   await expect(envelope).toHaveAttribute('src', /envelope-confetti\.jpg$/);
+  await share.getByRole('button', { name: 'Change how the card opens' }).click();
   await share.getByText('Snow', { exact: true }).click();
-  await expect(box).toHaveValue(/\/card\/snow\/#[0-9a-f]{32}$/);
+  await expect(box).toHaveAttribute('href', /\/card\/snow\/#[0-9a-f]{32}$/);
   await expect(envelope).toHaveAttribute('src', /envelope-snow\.jpg$/);
 });
 
@@ -370,7 +388,7 @@ test('My Designs shows what is shared, on every device', async ({ browser }) => 
   await host.getByRole('menuitem', { name: 'Share link' }).click();
   const share = host.getByRole('dialog');
   await share.getByRole('button', { name: 'Create link' }).click();
-  await expect(share.getByLabel('Link', { exact: true })).toHaveValue(/\/card\/birthday-001\/#[0-9a-f]{32}-confetti$/, { timeout: 20_000 });
+  await expect(linkIn(share)).toHaveAttribute('href', /\/card\/birthday-001\/#[0-9a-f]{32}-confetti$/, { timeout: 20_000 });
   await share.getByRole('button', { name: 'Close' }).click();
   await expect(host.getByText('Shared', { exact: true })).toHaveCount(1);
   await host.getByRole('button', { name: 'Shared (1)' }).click();
@@ -421,7 +439,7 @@ test('both pages are shared, and deleting the design or the account ends the lin
   const share = async () => {
     await host.getByRole('button', { name: 'Share link' }).click();
     await host.getByRole('button', { name: 'Create link' }).click();
-    const address = await host.getByLabel('Link', { exact: true }).inputValue({ timeout: 20_000 });
+    const address = await addressIn(host.getByRole('dialog'));
     await host.getByRole('button', { name: 'Close' }).click();
     return address;
   };
