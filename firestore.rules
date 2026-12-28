@@ -57,15 +57,13 @@ service cloud.firestore {
       allow get: if true;
       allow create, update: if request.auth != null
         && (resource == null || resource.data.owner == request.auth.uid)
-        && request.resource.data.keys().hasOnly(['owner', 'design', 'pages', 'preview'])
+        && request.resource.data.keys().hasOnly(['owner', 'design', 'pages'])
         && request.resource.data.owner == request.auth.uid
         && request.resource.data.design is string
         && request.resource.data.pages is list
         && request.resource.data.pages.size() in [1, 2]
         && isPicture(request.resource.data.pages[0])
         && (request.resource.data.pages.size() == 1 || isPicture(request.resource.data.pages[1]))
-        // The picture that chat apps show with the link.
-        && (!('preview' in request.resource.data) || (request.resource.data.preview is bytes && request.resource.data.preview.size() <= 200000))
         && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/links/$(request.resource.data.design)).data.id == shareId;
       allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
     }

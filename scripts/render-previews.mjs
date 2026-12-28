@@ -29,7 +29,7 @@ if (!only.length) {
   for (const id of await page.evaluate('window.decorationIds')) {
     save(`public/images/decorations/${id}.webp`, await page.evaluate(([i]) => window.renderDecoration(i, 160), [id]));
   }
-  // Shown by chat apps with a link to a card that should stay a surprise.
+  // Shown by chat apps with a link to a card that opens from an envelope.
   for (const id of await page.evaluate('window.envelopeIds')) save(`public/images/envelope-${id}.jpg`, await page.evaluate(([i]) => window.renderEnvelope(i), [id]));
   // The picture that chat apps show next to a link to the site.
   await page.setViewportSize({ width: 1200, height: 630 });

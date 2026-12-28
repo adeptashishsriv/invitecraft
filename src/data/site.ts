@@ -13,8 +13,6 @@ export const site = {
     projectId: env.VITE_FIREBASE_PROJECT_ID ?? '',
     authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || `${env.VITE_FIREBASE_PROJECT_ID}.firebaseapp.com`,
   },
-  /** Address of the share service, without a trailing slash. Optional: with it, chat apps show the card itself with a link. See docs/SHARE_LINKS.md. */
-  shareUrl: (env.VITE_SHARE_URL ?? '').trim().replace(/\/+$/, ''),
   /** Google Analytics measurement ID, like G-ABC1234567. Public. Loads only after consent. */
   analyticsId: (env.VITE_GA_MEASUREMENT_ID ?? '').trim(),
   legalUpdated: '25 December 2026',

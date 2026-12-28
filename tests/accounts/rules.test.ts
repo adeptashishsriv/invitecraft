@@ -48,7 +48,6 @@ describe('shared cards', () => {
   it('can be changed and removed only by the person who made them', async () => {
     await share(ana(), 'ana');
     await assertSucceeds(share(ana(), 'ana', LINK, { pages: pictures(400_000, 400_000) }));
-    await assertSucceeds(share(ana(), 'ana', LINK, { pages: pictures(400_000, 400_000), preview: pictures(200_000)[0] }));
     await assertFails(share(ben(), 'ben'));
     await assertFails(share(ben(), 'ana'));
     for (const db of [ben(), nobody()]) {
@@ -73,8 +72,6 @@ describe('shared cards', () => {
     await assertFails(share(ana(), 'ana', LINK, { pages: pictures(1, 1, 1) }));
     await assertFails(share(ana(), 'ana', LINK, { pages: pictures(400_001) }));
     await assertFails(share(ana(), 'ana', LINK, { pages: pictures(1, 400_001) }));
-    await assertFails(share(ana(), 'ana', LINK, { preview: 'text' }));
-    await assertFails(share(ana(), 'ana', LINK, { preview: pictures(200_001)[0] }));
     // Without the note, nobody could find the card again to remove it.
     await assertFails(setDoc(doc(ana(), `shared/${LINK}`), { owner: 'ana', design: 'd', pages: pictures(1) }));
     await assertSucceeds(share(ana(), 'ana'));

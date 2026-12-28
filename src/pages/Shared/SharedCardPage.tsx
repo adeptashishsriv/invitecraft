@@ -4,14 +4,16 @@ import { LogoMark } from '@/components/common/Logo';
 import { CardReveal, isDark, skyOf } from '@/components/shared/CardReveal';
 import { Button } from '@/components/ui/button';
 import { openShared } from '@/features/account/share';
-import { readShareCode } from '@/features/effects/effects';
+import { readShareCode, type Effect } from '@/features/effects/effects';
 import { cn } from '@/utils';
 
 type Card = { state: 'loading' | 'gone' | 'failed' } | { state: 'ready'; pages: string[] };
 
-/** The page behind a share link: /card/#id, or /card/#id-petals for a card that opens with an effect. */
-export function SharedCardPage() {
-  const { id, effect } = readShareCode(useLocation().hash.slice(1));
+/** The page behind a share link: /card/#id, or /card/petals/#id for a card that opens with an effect. */
+export function SharedCardPage({ opening }: { opening?: Effect }) {
+  const code = readShareCode(useLocation().hash.slice(1));
+  const id = code.id;
+  const effect = opening ?? code.effect;
   const [card, setCard] = useState<Card>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {

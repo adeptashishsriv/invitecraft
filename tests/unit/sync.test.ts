@@ -3,8 +3,8 @@ import { setBackend } from '@/features/account/backend';
 import { packDesign, PART_BYTES, unpackDesign } from '@/features/account/payload';
 import { setUser } from '@/features/account/session';
 import { countPending, syncDesigns } from '@/features/account/sync';
-import { EFFECTS, effectFor, readShareCode, shareCode } from '@/features/effects/effects';
-import { isShareId, newShareId, openShared } from '@/features/account/share';
+import { EFFECTS, effectFor, readShareCode } from '@/features/effects/effects';
+import { isShareId, newShareId, openShared, shareAddress } from '@/features/account/share';
 import { AccountError, type AccountBackend, type SharedLink } from '@/features/account/types';
 import { claimDesigns, deleteDesign, DESIGNS_CHANGED, type DesignChange, forgetAccount, getDesign, listDesigns, saveDesign } from '@/services/storageService';
 import { useAccountStore } from '@/store/accountStore';
@@ -224,8 +224,10 @@ describe('share links', () => {
   });
   it('carry the way the card opens, and links without one still work', () => {
     const id = newShareId();
-    for (const { id: effect } of EFFECTS) expect(readShareCode(shareCode(id, effect))).toEqual({ id, effect });
-    expect(shareCode(id, 'none')).toBe(id);
+    for (const { id: effect } of EFFECTS) expect(readShareCode(`${id}-${effect}`)).toEqual({ id, effect });
+    expect(readShareCode(id)).toEqual({ id, effect: 'none' });
+    expect(shareAddress(id, 'snow')).toBe(`${window.location.origin}/card/snow/#${id}`);
+    expect(shareAddress(id)).toBe(`${window.location.origin}/card/#${id}`);
     expect(readShareCode(`${id}-unknown`)).toEqual({ id, effect: 'none' });
     expect(readShareCode('')).toEqual({ id: '', effect: 'none' });
   });

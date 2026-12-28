@@ -5,8 +5,9 @@ import { decorationLayers, decorationList, loadDecoration, loadDocumentAssets, l
 import { paintLayers } from '@/features/editor/canvasPaint';
 import { clearFontCache, renderToCanvas } from '@/features/editor/fabricObjects';
 import { createDecoration } from '@/features/editor/document';
-import { envelopePicture, ENVELOPE } from '@/features/effects/envelope';
+import { ENVELOPE } from '@/features/effects/envelope';
 import '@/styles/index.css';
+import { envelopePicture } from './envelope';
 import templateIndex from '@/data/template-index.json';
 
 const templates = import.meta.glob<{ default: unknown }>('/src/data/templates/*.json');
@@ -37,6 +38,6 @@ Object.assign(window, {
     return canvas.toDataURL('image/webp', 0.85);
   },
   envelopeIds: Object.keys(ENVELOPE),
-  renderEnvelope: (effect: keyof typeof ENVELOPE) => envelopePicture(effect, true),
+  renderEnvelope: (effect: keyof typeof ENVELOPE) => envelopePicture(effect),
   ready: true,
 });

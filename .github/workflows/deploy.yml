@@ -69,8 +69,6 @@ jobs:
           # Optional. Both are public values. See docs/ACCOUNTS.md.
           VITE_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
           VITE_FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
-          # Optional. Address of the share service. See docs/SHARE_LINKS.md.
-          VITE_SHARE_URL: ${{ vars.SHARE_URL }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

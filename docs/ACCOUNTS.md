@@ -46,13 +46,13 @@ Work is always saved in the browser first, then copied to the account about thre
 
 ## Share links
 
-**Share link** in the editor puts a picture of each page online (JPEG, up to 400 KB) and gives a link such as `torancards.com/card/#…`. Guests need no account and download no Firebase code.
+**Share link** in the editor puts a picture of each page online (JPEG, up to 400 KB) and gives a link such as `torancards.com/card/petals/#…`. Guests need no account and download no Firebase code.
 
-- **How the card opens** adds the effect to the link itself, as in `/card/#…-petals`. Links without one show the card at once. Every variant opens the same card, and nothing about the effect is stored online. The choice for each design is remembered in the browser where it was made. Guests whose device asks for reduced motion see the card without the envelope.
+- **How the card opens** chooses the page in the link: `/card/petals/`, `/card/confetti/`, `/card/snow/` or `/card/fireworks/`. `/card/` shows the card at once. Links made earlier, such as `/card/#…-petals`, still work. Every variant opens the same card, and nothing about the effect is stored online. The choice for each design is remembered in the browser where it was made. Guests whose device asks for reduced motion see the card without the envelope.
 - The code after `#` has 122 random bits. Browsers do not send it to web servers, and Google Analytics does not receive it.
-- The page is marked `noindex` and is not in the sitemap. Chat apps show the same general preview for every card, unless the share service is set up. See [Pictures in share links](SHARE_LINKS.md).
+- The pages are marked `noindex` and are not in the sitemap. Each names a picture of an envelope in its own colours, which chat apps show with the link. They cannot show the card itself: that would take a server that knows the code, and GitHub Pages only serves ready files. `npm run previews` draws the envelopes.
 - The link keeps showing the shared version until the person chooses **Update link**. **Stop sharing**, deleting the design and deleting the account all remove the picture.
-- Without the share service, **Send picture** passes a picture to the chat app: the first page as it is online, or a sealed envelope drawn in the browser. **Send link** follows as a second step, because WhatsApp can put the words above the picture when it gets both at once. The link is also copied, to paste as the caption.
+- **Send picture** passes the first page to the chat app as a picture. It is separate from **Send link**, because WhatsApp can put the words above the picture when it gets both at once.
 - **My Designs** marks shared cards, can show only those, and says when a card was changed after it was shared. The list comes from the account, so it is the same on every device.
 - To remove a card someone reported, open **Firestore Database → shared** and delete the document whose ID is the code in the link.
 

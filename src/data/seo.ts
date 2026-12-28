@@ -1,3 +1,5 @@
+import { EFFECTS } from '@/features/effects/effects';
+import { envelopeImage } from '@/features/effects/envelope';
 import { categories, getCategory, getTemplate, isGreeting, queryTemplates, templates } from '@/services/templateService';
 import type { Category, TemplateSummary } from '@/types';
 import { categoryGuides } from './category-guides';
@@ -41,7 +43,13 @@ const STATIC: Record<string, PageSeo> = {
   '/my-designs': page('My designs', 'Your saved invitations.', undefined, false),
   '/editor': page('Invitation editor', 'Customise an invitation: text, colours, photos, artwork and more.', undefined, false),
   // Chat apps show this text for every shared card.
-  ...(accountsEnabled ? { '/card': page('A card for you', 'Someone made this card for you. Open the link to see it.', undefined, false) } : {}),
+  ...(accountsEnabled ? {
+    '/card': page('A card for you', 'Someone made this card for you. Open the link to see it.', undefined, false),
+    ...Object.fromEntries(EFFECTS.flatMap(({ id }) => {
+      const image = envelopeImage(id);
+      return image ? [[`/card/${id}`, page('You have a card', 'Tap to open it.', { path: image, width: 1200, height: 630, alt: 'A sealed envelope' }, false)]] : [];
+    })),
+  } : {}),
 };
 
 export const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
