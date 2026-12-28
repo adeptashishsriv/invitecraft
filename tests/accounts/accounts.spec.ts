@@ -262,7 +262,7 @@ test('chats show an envelope with the link, and the picture is sent on its own',
     Object.assign(window, { sent });
     Object.assign(Navigator.prototype, {
       canShare: () => true,
-      share: async (data: ShareData) => { sent.push({ text: data.text ?? '', files: await Promise.all((data.files ?? []).map(async (f) => { const i = await createImageBitmap(f); return [f.type, i.height]; })) }); },
+      share: async (data: ShareData) => { sent.push({ text: data.text ?? data.url ?? '', files: await Promise.all((data.files ?? []).map(async (f) => { const i = await createImageBitmap(f); return [f.type, i.height]; })) }); },
     });
   });
   const sent = () => host.evaluate(() => (window as unknown as { sent: { text: string; files: unknown[] }[] }).sent);
@@ -275,12 +275,16 @@ test('chats show an envelope with the link, and the picture is sent on its own',
   await expect(box).toHaveValue(/\/card\/confetti\/#[0-9a-f]{32}$/, { timeout: 20_000 });
   const address = await box.inputValue();
   await share.getByRole('button', { name: 'Send picture' }).click();
-  await share.getByRole('button', { name: 'Send link' }).click();
+  await share.getByRole('button', { name: 'Other apps' }).click();
   await expect.poll(sent).toEqual([
     // No words with the picture, or WhatsApp may put them on top.
     { text: '', files: [['image/jpeg', 1500]] },
-    { text: `You have a card. Tap to open it:\n${address}`, files: [] },
+    // The link alone, or WhatsApp shows no envelope.
+    { text: address, files: [] },
   ]);
+  const whatsapp = new URL((await share.getByRole('link', { name: 'WhatsApp' }).getAttribute('href'))!);
+  expect(whatsapp.origin).toBe('https://wa.me');
+  expect([...whatsapp.searchParams]).toEqual([['text', address]]);
   const saving = host.waitForEvent('download');
   await share.getByRole('button', { name: 'Save picture' }).click();
   expect((await saving).suggestedFilename()).toMatch(/\.jpg$/);

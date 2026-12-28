@@ -1,4 +1,4 @@
-import { Download, ExternalLink, Image, LoaderCircle, Send } from 'lucide-react';
+import { Download, ExternalLink, Image, LoaderCircle, MessageCircle, Send } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { openShared, shareAddress } from '@/features/account/share';
@@ -12,9 +12,10 @@ const toFile = (picture: string, name: string) =>
 const canSend = (file: File) => 'canShare' in navigator && navigator.canShare({ files: [file] });
 
 /**
- * Sends the link, which chat apps show with an envelope. They cannot show the card itself,
- * so a picture of it can be sent as well. That is a separate step, because WhatsApp may put
- * the words above the picture when it gets both at once.
+ * Sends the link, which chat apps show with an envelope. The link goes alone: when it comes
+ * inside a sentence from the share menu, WhatsApp shows no envelope. Chat apps cannot show the
+ * card itself, so a picture of it can be sent as well. That is a separate step, because
+ * WhatsApp may put the words above the picture when it gets both at once.
  */
 export function SendCard({ link, effect, name }: { link: SharedLink; effect: Effect; name: string }) {
   /** The picture behind the link. Undefined until loaded, null if there is none. */
@@ -40,13 +41,14 @@ export function SendCard({ link, effect, name }: { link: SharedLink; effect: Eff
         <p className="text-sm text-ink-soft">{envelope ? 'WhatsApp and most other chats show this envelope. The card stays a surprise until it is opened.' : 'Choose an opening above to show an envelope instead.'}</p>
       </div>
       <div className="mt-4 flex flex-wrap gap-2.5">
-        {canShare && <Button onClick={() => share({ text: `You have a card. Tap to open it:\n${address}` })}><Send />Send link</Button>}
+        <Button asChild><a href={`https://wa.me/?text=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer"><MessageCircle />WhatsApp</a></Button>
+        {canShare && <Button variant="secondary" onClick={() => share({ url: address })}><Send />Other apps</Button>}
         {canShare && (!file || canSend(file)) && card !== null && <Button variant="secondary" disabled={!file} onClick={() => { if (file) share({ files: [file] }); }}>{file ? <Image /> : <LoaderCircle className="animate-spin" />}Send picture</Button>}
         {card !== null && <Button variant="secondary" disabled={!file} onClick={() => { if (file) downloadBlob(file, file.name); }}><Download />Save picture</Button>}
         <Button asChild variant="secondary"><a href={address} target="_blank" rel="noreferrer"><ExternalLink />See what guests see</a></Button>
       </div>
       {card === null ? <p className="mt-2.5 text-sm text-ink-soft">The picture of the card could not be loaded. You can still send the link.</p>
-        : <p className="mt-2.5 text-sm text-ink-soft">To show the card itself in the chat, send its picture first and then the link.</p>}
+        : <p className="mt-2.5 text-sm text-ink-soft">In WhatsApp, wait until the envelope appears above your message, then send. To show the card itself too, send its picture first.</p>}
     </section>
   );
 }

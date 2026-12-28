@@ -9,14 +9,15 @@ const SCENE: Record<MovingEffect, [string, string, string]> = {
   fireworks: ['#0a0f2c', '#33235c', '#ffffff'],
 };
 
-/** The sealed envelope as a JPEG data address, in the shape chat apps use for links. */
+/** The sealed envelope as a JPEG data address, in the shape chat apps use for links.
+    WhatsApp often shows only the square in the middle, so everything has to fit in there. */
 export async function envelopePicture(effect: MovingEffect): Promise<string> {
   const canvas = document.createElement('canvas');
   canvas.width = 1200;
   canvas.height = 630;
   const c = canvas.getContext('2d');
   if (!c) throw new Error('This browser cannot draw pictures.');
-  await document.fonts.load('88px "Rozha One UI"');
+  await document.fonts.load('74px "Rozha One UI"');
   const [back, side, bottom, flap, seal] = ENVELOPE[effect];
   const [top, end, ink] = SCENE[effect];
   const sky = c.createLinearGradient(0, 0, 0, canvas.height);
@@ -26,12 +27,12 @@ export async function envelopePicture(effect: MovingEffect): Promise<string> {
   c.fillRect(0, 0, canvas.width, canvas.height);
   c.fillStyle = ink;
   c.textAlign = 'center';
-  c.font = '88px "Rozha One UI", Georgia, serif';
-  c.fillText('You have a card', 600, 118);
+  c.font = '74px "Rozha One UI", Georgia, serif';
+  c.fillText('You have a card', 600, 124);
 
   c.save();
-  c.translate(285, 162);
-  c.scale(2.1, 2.1);
+  c.translate(330, 176);
+  c.scale(1.8, 1.8);
   const sheet = new Path2D();
   sheet.roundRect(0, 0, 300, 200, 8);
   c.shadowColor = 'rgb(10 25 40 / 0.35)';
