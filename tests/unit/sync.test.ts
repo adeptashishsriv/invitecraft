@@ -3,6 +3,7 @@ import { setBackend } from '@/features/account/backend';
 import { packDesign, PART_BYTES, unpackDesign } from '@/features/account/payload';
 import { setUser } from '@/features/account/session';
 import { countPending, syncDesigns } from '@/features/account/sync';
+import { EFFECTS, effectFor, readShareCode, shareCode } from '@/features/effects/effects';
 import { isShareId, newShareId, openShared } from '@/features/account/share';
 import { AccountError, type AccountBackend, type SharedLink } from '@/features/account/types';
 import { claimDesigns, deleteDesign, DESIGNS_CHANGED, type DesignChange, forgetAccount, getDesign, listDesigns, saveDesign } from '@/services/storageService';
@@ -215,6 +216,18 @@ describe('share links', () => {
     expect(ids.size).toBe(50);
     for (const id of ids) expect(isShareId(id)).toBe(true);
     for (const id of ['', 'abc', '../users/ana', `${newShareId()}/x`]) expect(isShareId(id)).toBe(false);
+  });
+  it('carry the way the card opens, and links without one still work', () => {
+    const id = newShareId();
+    for (const { id: effect } of EFFECTS) expect(readShareCode(shareCode(id, effect))).toEqual({ id, effect });
+    expect(shareCode(id, 'none')).toBe(id);
+    expect(readShareCode(`${id}-unknown`)).toEqual({ id, effect: 'none' });
+    expect(readShareCode('')).toEqual({ id: '', effect: 'none' });
+  });
+  it('start with the effect that suits the occasion', () => {
+    const suits = { 'wedding-007': 'petals', 'haldi-001': 'petals', 'birthday-001': 'confetti', 'christmas-001': 'snow', 'festival-003': 'snow', 'new-year-001': 'fireworks', 'corporate-001': 'none' };
+    for (const [template, effect] of Object.entries(suits)) expect(effectFor(template), template).toBe(effect);
+    expect(effectFor(null)).toBe('none');
   });
   it('end with a design that is deleted, even one that never reached the account', async () => {
     await saveDesign(input('a', 'Stored'));

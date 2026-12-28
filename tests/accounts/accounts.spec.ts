@@ -179,13 +179,17 @@ test('a card is shared with a link, updated, and withdrawn', async ({ browser })
   await share.getByRole('button', { name: 'Create link' }).click();
   await expect(share.getByText('Your card has a link')).toBeVisible({ timeout: 20_000 });
   const address = await share.getByLabel('Link').inputValue();
-  expect(address).toMatch(/\/torancards\/card\/#[0-9a-f]{32}$/);
+  expect(address).toMatch(/\/torancards\/card\/#[0-9a-f]{32}-confetti$/);
 
   const guest = await device(browser);
   const asked: string[] = [];
   guest.on('request', (r) => asked.push(r.url()));
   await guest.goto(address);
   const card = guest.getByRole('img', { name: 'Your card' });
+  const envelope = guest.getByRole('button', { name: 'Open your card' });
+  await expect(envelope).toBeVisible();
+  await expect(card).toBeHidden();
+  await envelope.click();
   await expect(card).toBeVisible();
   await expect(guest.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
   expect(await card.evaluate((i: HTMLImageElement) => i.decode().then(() => Math.max(i.naturalWidth, i.naturalHeight)))).toBe(1500);
@@ -196,6 +200,7 @@ test('a card is shared with a link, updated, and withdrawn', async ({ browser })
   await host.getByLabel("Person's name").fill('Zubin');
   await inAccount(host);
   await guest.reload();
+  await envelope.click();
   await expect(card).toHaveAttribute('src', first!);
   await host.getByRole('button', { name: 'Share link' }).click();
   await share.getByRole('button', { name: 'Update link' }).click();
@@ -203,14 +208,51 @@ test('a card is shared with a link, updated, and withdrawn', async ({ browser })
   await expect(share.getByLabel('Link')).toHaveValue(address);
   await expect(share.getByRole('button', { name: 'Update link' })).toBeHidden();
   await guest.reload();
+  await envelope.click();
   await expect(card).toBeVisible();
   expect(await card.getAttribute('src')).not.toBe(first);
+
+  // Another opening is another ending of the same link, and is remembered.
+  await share.getByText('None', { exact: true }).click();
+  await expect(share.getByLabel('Link')).toHaveValue(address.replace('-confetti', ''));
+  await share.getByRole('button', { name: 'Close' }).click();
+  await host.getByRole('button', { name: 'Share link' }).click();
+  await expect(share.getByRole('radio', { name: 'None' })).toBeChecked();
+  await guest.goto(address.replace('-confetti', ''));
+  await expect(card).toBeVisible();
+  await expect(envelope).toBeHidden();
 
   await share.getByRole('button', { name: 'Stop sharing' }).click();
   await share.getByRole('button', { name: 'Stop sharing' }).click();
   await expect(share.getByRole('button', { name: 'Create link' })).toBeEnabled();
   await guest.reload();
   await expect(guest.getByRole('heading', { name: 'This card is no longer shared' })).toBeVisible();
+});
+
+test('the opening can be tried without an account, and stays still for people who ask for that', async ({ browser }) => {
+  const host = await device(browser);
+  const errors: string[] = [];
+  host.on('pageerror', (e) => errors.push(e.message));
+  await host.goto('editor/?template=new-year-001');
+  await host.getByRole('button', { name: 'Share link' }).click();
+  await expect(host.getByRole('radio', { name: 'Fireworks' })).toBeChecked();
+  const preview = host.getByRole('dialog', { name: 'What your guests see' });
+  for (const effect of ['Petals', 'Confetti', 'Snow', 'Fireworks']) {
+    await host.getByRole('dialog').getByText(effect, { exact: true }).click();
+    await host.getByRole('button', { name: 'Try it' }).click();
+    await preview.getByRole('button', { name: 'Open your card' }).click();
+    await expect(preview.getByRole('img', { name: 'Your card' })).toBeVisible();
+    await preview.getByRole('button', { name: 'Play again' }).click();
+    await expect(preview.getByRole('button', { name: 'Open your card' })).toBeVisible();
+    await host.keyboard.press('Escape');
+    await expect(preview).toBeHidden();
+    await expect(host.getByRole('heading', { name: 'Share your card with a link' })).toBeVisible();
+  }
+  await host.emulateMedia({ reducedMotion: 'reduce' });
+  await host.getByRole('button', { name: 'Try it' }).click();
+  await expect(preview.getByRole('img', { name: 'Your card' })).toBeVisible();
+  await expect(preview.getByRole('button', { name: 'Open your card' })).toBeHidden();
+  expect(errors).toEqual([]);
 });
 
 test('both pages are shared, and deleting the design or the account ends the links', async ({ browser }) => {
@@ -233,6 +275,7 @@ test('both pages are shared, and deleting the design or the account ends the lin
   };
   const one = await share();
   await guest.goto(one);
+  await guest.getByRole('button', { name: 'Open your card' }).click();
   await expect(guest.getByRole('img', { name: /Your card, page/ })).toHaveCount(2);
 
   await inAccount(host);

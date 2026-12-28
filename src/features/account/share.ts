@@ -4,6 +4,7 @@
    Guests read the pictures over plain HTTPS, so they download nothing from
    Firebase but the card. */
 import { accountsEnabled, site } from '@/data/site';
+import { shareCode, type Effect } from '@/features/effects/effects';
 import { getDesign, claimDesigns } from '@/services/storageService';
 import { useAccountStore } from '@/store/accountStore';
 import type { CardDocument } from '@/types';
@@ -20,7 +21,7 @@ const ATTEMPTS = [[1, 0.86], [1, 0.74], [0.85, 0.7], [0.7, 0.65], [0.5, 0.6]] as
 export const newShareId = () => crypto.randomUUID().replaceAll('-', '');
 export const isShareId = (id: string) => /^[0-9a-f]{32}$/.test(id);
 /** The id follows a #, which browsers do not send to servers or to other sites. */
-export const shareAddress = (id: string) => `${window.location.origin}${import.meta.env.BASE_URL}card/#${id}`;
+export const shareAddress = (id: string, effect: Effect = 'none') => `${window.location.origin}${import.meta.env.BASE_URL}card/#${shareCode(id, effect)}`;
 
 /** A JPEG of every page. */
 export async function sharePictures(doc: CardDocument): Promise<Uint8Array[]> {

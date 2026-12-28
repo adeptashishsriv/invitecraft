@@ -203,7 +203,7 @@ function Editor({ save }: { save(): Promise<boolean> }) {
         </DialogContent>
       </Dialog>
       <DownloadDialog target={download} onClose={() => setDownload(null)} />
-      {accountsEnabled && <ShareDialog open={sharing} onClose={() => setSharing(false)} designId={designId} name={name} save={save} />}
+      {accountsEnabled && <ShareDialog open={sharing} onClose={() => setSharing(false)} designId={designId} templateId={templateId} document={document} name={name} save={save} />}
     </div>
   );
 }

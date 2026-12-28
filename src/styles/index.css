@@ -26,9 +26,11 @@
   --animate-hang: hang 1.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
   --animate-fade: fade 0.18s ease-out;
   --animate-rise: rise 0.22s ease-out;
+  --animate-arrive: arrive 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) both;
   @keyframes hang { from { transform: rotate(var(--from, 9deg)); } to { transform: rotate(var(--tilt, 0deg)); } }
   @keyframes fade { from { opacity: 0; } }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes arrive { from { opacity: 0; transform: translateY(-4%) scale(0.6); } 45% { opacity: 1; } }
 }
 
 @layer base {
@@ -42,6 +44,29 @@
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
+}
+
+/* The envelope of a shared card. The order from back to front is: back, open flap, card,
+   front, closed flap, seal. CardReveal.tsx waits for the opening to finish. */
+@layer components {
+  .envelope { position: relative; aspect-ratio: 3 / 2; border-radius: 0.75rem; filter: drop-shadow(0 22px 26px rgb(10 25 40 / 0.3)); transition: transform 0.25s; animation: sway 3.2s ease-in-out infinite; }
+  .envelope:not(:disabled):hover { transform: translateY(-4px); }
+  .envelope > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .envelope-back { border-radius: 0.75rem; }
+  .envelope-card { z-index: 2; clip-path: inset(-200% 0 0 0 round 0.75rem); }
+  .envelope-card img { width: 86%; margin: 4% auto 0; border-radius: 0.25rem; visibility: hidden; }
+  .envelope-front { z-index: 3; border-radius: 0 0 0.75rem 0.75rem; }
+  .envelope-flap { z-index: 4; transform-origin: top; overflow: visible; }
+  .envelope > .envelope-seal { z-index: 5; inset: 43% auto auto 41.5%; width: 17%; height: auto; }
+  .envelope[data-opening] { animation: leave 0.4s 1.25s ease-in both; }
+  .envelope[data-opening] .envelope-seal { animation: unseal 0.3s ease-in both; }
+  .envelope[data-opening] .envelope-flap { animation: unfold 0.65s 0.12s ease-in-out both; }
+  .envelope[data-opening] .envelope-card img { visibility: visible; animation: slide-out 0.85s 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+  @keyframes sway { 0%, 60%, 100% { rotate: 0deg; } 70%, 90% { rotate: -1.4deg; } 80% { rotate: 1.4deg; } }
+  @keyframes unseal { to { opacity: 0; transform: scale(1.35); } }
+  @keyframes unfold { from { transform: perspective(900px) rotateX(0); z-index: 4; } 50% { z-index: 4; } 51% { z-index: 1; } to { transform: perspective(900px) rotateX(180deg); z-index: 1; } }
+  @keyframes slide-out { to { transform: translateY(max(-62%, -13rem)); } }
+  @keyframes leave { to { opacity: 0; transform: translateY(12%); } }
 }
 
 @utility display { @apply font-display font-normal tracking-[-0.01em] text-ink; line-height: 1.06; }

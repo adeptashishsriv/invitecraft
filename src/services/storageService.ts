@@ -169,6 +169,8 @@ export interface Preferences {
   hideStorageNotice: boolean;
   /** Leave the torancards.com line off downloads. */
   hideSiteLink: boolean;
+  /** How the shared link of a design opens, by design id. */
+  shareEffects: Record<string, string>;
 }
 const PREFS_KEY = 'invitecraft:preferences';
 

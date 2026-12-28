@@ -6,13 +6,18 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { Input, Label } from '@/components/ui/input';
 import { findLink, putLink, removeLink, shareAddress } from '@/features/account/share';
 import { AccountError, type SharedLink } from '@/features/account/types';
-import { getDesign } from '@/services/storageService';
+import { effectFor, isEffect, type Effect } from '@/features/effects/effects';
+import { getDesign, getPreferences, setPreferences } from '@/services/storageService';
 import { useAccountStore } from '@/store/accountStore';
+import type { CardDocument } from '@/types';
+import { EffectPicker } from './EffectPicker';
 
 interface Props {
   open: boolean;
   onClose(): void;
   designId: string;
+  templateId: string | null;
+  document: CardDocument;
   name: string;
   /** Stores the latest changes, so that the link shows what is on screen. */
   save(): Promise<boolean>;
@@ -31,7 +36,7 @@ export function ShareDialog({ open, onClose, ...design }: Props) {
 
 const message = (error: unknown) => (error instanceof AccountError ? error.message : 'Something went wrong. Please try again.');
 
-function Share({ designId, name, save }: Omit<Props, 'open' | 'onClose'>) {
+function Share({ designId, templateId, document, name, save }: Omit<Props, 'open' | 'onClose'>) {
   const user = useAccountStore((s) => s.user);
   const expired = useAccountStore((s) => s.expired);
   const openAccount = useAccountStore((s) => s.open);
@@ -45,6 +50,15 @@ function Share({ designId, name, save }: Omit<Props, 'open' | 'onClose'>) {
   const [copied, setCopied] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [effect, setEffect] = useState<Effect>(() => {
+    const chosen = getPreferences().shareEffects?.[designId];
+    return isEffect(chosen) ? chosen : effectFor(templateId);
+  });
+  const choose = (next: Effect) => {
+    setEffect(next);
+    setCopied(false);
+    setPreferences({ shareEffects: { ...getPreferences().shareEffects, [designId]: next } });
+  };
 
   useEffect(() => {
     if (!userId) return;
@@ -88,7 +102,7 @@ function Share({ designId, name, save }: Omit<Props, 'open' | 'onClose'>) {
     setStopping(false);
     toast.success('Sharing stopped. The link no longer works');
   });
-  const address = link ? shareAddress(link.id) : '';
+  const address = link ? shareAddress(link.id, effect) : '';
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(address);
@@ -100,6 +114,8 @@ function Share({ designId, name, save }: Omit<Props, 'open' | 'onClose'>) {
   };
   const send = () => void navigator.share({ title: name, url: address }).catch(() => undefined);
   const warning = problem && <p role="alert" className="mt-4 flex gap-2.5 rounded-2xl bg-marigold-soft px-4 py-3 text-sm"><TriangleAlert className="size-5 shrink-0 text-[#8a5200]" aria-hidden />{problem}</p>;
+
+  const picker = <EffectPicker value={effect} onChange={choose} document={document} sent={Boolean(link)} />;
 
   if (stopping && link) {
     return (
@@ -130,6 +146,7 @@ function Share({ designId, name, save }: Omit<Props, 'open' | 'onClose'>) {
           {'share' in navigator && <Button variant="secondary" onClick={send}><Send /> Send</Button>}
           <Button asChild variant="secondary"><a href={address} target="_blank" rel="noreferrer"><ExternalLink /> See what guests see</a></Button>
         </div>
+        {picker}
         {changed && (
           <div className="mt-5 rounded-2xl bg-marigold-soft p-4 text-sm">
             <p>You changed this card after sharing it. The link still shows the earlier version.</p>
@@ -150,6 +167,7 @@ function Share({ designId, name, save }: Omit<Props, 'open' | 'onClose'>) {
         <li className="flex gap-3"><ShieldCheck className="size-5.5 shrink-0 text-rani" aria-hidden /><span>The link is long and cannot be guessed, and we ask search engines not to list it.</span></li>
         <li className="flex gap-3"><EyeOff className="size-5.5 shrink-0 text-rani" aria-hidden /><span>You can stop sharing whenever you like.</span></li>
       </ul>
+      {picker}
       {userId && loose && <p className="mt-4 text-sm text-ink-soft">This design is only in this browser so far. Creating a link also saves it to your account.</p>}
       {warning}
       {!userId ? (

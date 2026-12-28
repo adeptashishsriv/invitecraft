@@ -48,6 +48,7 @@ Work is always saved in the browser first, then copied to the account about thre
 
 **Share link** in the editor puts a picture of each page online (JPEG, up to 400 KB) and gives a link such as `torancards.com/card/#…`. Guests need no account and download no Firebase code.
 
+- **How the card opens** adds the effect to the link itself, as in `/card/#…-petals`. Links without one show the card at once. Every variant opens the same card, and nothing about the effect is stored online. The choice for each design is remembered in the browser where it was made. Guests whose device asks for reduced motion see the card without the envelope.
 - The code after `#` has 122 random bits. Browsers do not send it to web servers, and Google Analytics does not receive it.
 - The page is marked `noindex` and is not in the sitemap. Chat apps show the same general preview for every card.
 - The link keeps showing the shared version until the person chooses **Update link**. **Stop sharing**, deleting the design and deleting the account all remove the picture.
