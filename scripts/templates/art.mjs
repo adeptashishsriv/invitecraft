@@ -1,6 +1,7 @@
 /* Toran Cards' original artwork. Colours are slot names (main, dark, accent,
    leaf, ...) that a template or a user can recolour. */
 import { drawBlessings } from './art-blessings.mjs';
+import { drawNewYear } from './art-newyear.mjs';
 import { drawSchool } from './art-school.mjs';
 import { C, L, M, Pen, at, circle, cubicAt, curve, leaf, line, notchPetal, petal, poly, rect, seeded } from './pen.mjs';
 
@@ -704,6 +705,7 @@ art('circuit', 'Circuit lines', 'Business', 900, 900, { main: '#5EEAD4', accent:
 
 const { scroll, bloom } = drawBlessings({ art, put });
 drawSchool({ art, put });
+drawNewYear({ art });
 
 /* Background patterns --------------------------------------------------------- */
 const pat = (id, name, width, height, draw) => { const g = new Pen(); draw(g); return { id, name, width, height, layers: g.layers }; };

@@ -1,0 +1,172 @@
+{
+  "id": "new-year-026",
+  "name": "A Roar-some Year",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "little-ones",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A dinosaur in a party hat wishes little ones a roar-some new year.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "toddler",
+    "little kids",
+    "dinosaur",
+    "party hat",
+    "green",
+    "fun"
+  ],
+  "featured": false,
+  "rank": -9,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Have a roar-some"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Stomp, chomp and have the best year yet!"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Big hugs from Uncle Ben"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FFF3C9"
+        },
+        {
+          "offset": 1,
+          "color": "#D9F0D0"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "confetti-1",
+      "type": "decoration",
+      "asset": "confetti",
+      "x": 0,
+      "y": 0,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.25
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "lineHeight": 1,
+      "width": 1340,
+      "id": "text-2",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 80,
+      "y": 250,
+      "fontFamily": "Baloo 2",
+      "fontSize": 150,
+      "fill": "#E4572E"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "lineHeight": 1,
+      "id": "text-3",
+      "type": "text",
+      "text": "{{year}}",
+      "x": 150,
+      "y": 370,
+      "width": 1200,
+      "fontFamily": "Baloo 2",
+      "fontSize": 480,
+      "fill": "#2F7D5B"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1340,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 80,
+      "y": 870,
+      "fontFamily": "Baloo 2",
+      "fontSize": 62,
+      "fill": "#3A4B3F"
+    },
+    {
+      "id": "hills-5",
+      "type": "decoration",
+      "asset": "hills",
+      "x": -30,
+      "y": 1488,
+      "width": 1560,
+      "height": 645,
+      "colors": {
+        "light": "#C7E5B4",
+        "main": "#96CB92",
+        "dark": "#63AC76",
+        "accent": "#3F8A5C"
+      }
+    },
+    {
+      "id": "dinosaur-6",
+      "type": "decoration",
+      "asset": "dinosaur",
+      "x": 230,
+      "y": 1063,
+      "width": 1060,
+      "height": 754
+    },
+    {
+      "id": "party-hat-7",
+      "type": "decoration",
+      "asset": "party-hat",
+      "x": 332,
+      "y": 967,
+      "width": 200,
+      "height": 267,
+      "angle": -12,
+      "colors": {
+        "main": "#EF476F"
+      }
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 150,
+      "y": 1950,
+      "width": 1200,
+      "fontFamily": "Baloo 2",
+      "fontSize": 60,
+      "fill": "#FFFFFF"
+    }
+  ]
+}

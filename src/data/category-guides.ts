@@ -94,8 +94,8 @@ export const categoryGuides: Record<string, CategoryGuide> = {
   },
   'new-year': {
     noun: 'New Year', title: 'Free New Year Cards & Party Invitations', heading: 'New Year cards and invitations',
-    meta: 'Free New Year greeting cards and New Year’s Eve party invitations, in English and Hindi. Edit the year and message online, then print or share.',
-    intro: 'Greeting cards for the first of January and invitations for the night before, including a Nav Varsh design in Hindi and English.',
+    meta: 'Free New Year cards and party invitations for kids, teens, adults, families and grandparents. Edit the words online, then print or share.',
+    intro: 'Greeting cards for the first of January and invitations for the night before, for every age: noon countdowns for toddlers, neon nights for teens, family brunches and large-print cards for grandparents.',
     wording: ['Happy New Year! May every month bring you something worth celebrating.', 'नव वर्ष की हार्दिक शुभकामनाएँ। May the new year bring health and happiness to your home.', 'Count down to midnight with us on 31 December from 8:30 PM. Wear something that sparkles.'],
     tips: ['Change the year in the event details and it updates across the card.', 'For a party, say whether dinner is served and how late it runs.', 'Greeting cards are welcome through the first weeks of January.'],
   },

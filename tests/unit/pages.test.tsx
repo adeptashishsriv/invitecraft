@@ -3,10 +3,38 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from '@/App';
 import { categoryGuides } from '@/data/category-guides';
+import { dayOf, SEASONS, seasonOn } from '@/data/seasons';
 import { allPaths, getSeo } from '@/data/seo';
-import { categories, templates } from '@/services/templateService';
+import { categories, queryTemplates, templates } from '@/services/templateService';
 
 const open = (path: string) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
+
+describe('seasons', () => {
+  afterEach(() => { vi.useRealTimers(); });
+  const on = (date: string) => { vi.useFakeTimers({ toFake: ['Date'], now: new Date(`${date}T12:00:00`) }); };
+  it('put the occasion of the day first', () => {
+    const at = (day: string) => seasonOn(day)?.category ?? null;
+    expect(['12-25', '12-26', '12-31', '01-01', '01-05', '01-06', '04-01'].map(at)).toEqual(['christmas', 'new-year', 'new-year', 'new-year', 'new-year', 'wedding', null]);
+    expect(dayOf(new Date(2027, 0, 5))).toBe('01-05');
+  });
+  it('have enough designs to show', () => {
+    for (const s of SEASONS) expect(queryTemplates({ category: s.category }).filter((t) => t.orientation === 'portrait').length, s.category).toBeGreaterThanOrEqual(4);
+  });
+  it('lead the home page and the category page, and step back afterwards', () => {
+    on('2026-12-28');
+    const home = open('/');
+    expect(screen.getByRole('heading', { name: 'Ring in the New Year' })).toBeInTheDocument();
+    const row = screen.getByRole('heading', { name: 'Popular categories' }).closest('section')!;
+    expect(within(row).getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('/categories/'))[0]).toHaveAttribute('href', '/categories/new-year');
+    home.unmount();
+    const list = open('/categories');
+    expect(screen.getByRole('heading', { name: 'Ring in the New Year' })).toBeInTheDocument();
+    list.unmount();
+    on('2027-04-01');
+    open('/');
+    expect(screen.queryByText('In season now')).toBeNull();
+  });
+});
 
 describe('pages', () => {
   it('shows the home page with its headline and calls to action', () => {

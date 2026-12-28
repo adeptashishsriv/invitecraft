@@ -1,0 +1,233 @@
+{
+  "id": "new-year-010",
+  "name": "Night Owl Club",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "kids",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A wide-eyed owl who is allowed to stay up late, for a New Year sleepover.",
+  "tags": [
+    "new year",
+    "nye",
+    "kids",
+    "children",
+    "owl",
+    "sleepover",
+    "purple",
+    "night",
+    "string lights"
+  ],
+  "featured": false,
+  "rank": 7,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Night Owls Only"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "A New Year sleepover"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Zoya"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "19:00"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "31 Birch Avenue, Coquitlam"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Zoya’s mum, 604 555 0170"
+    },
+    {
+      "key": "note",
+      "label": "Note",
+      "type": "text",
+      "value": "Pack: sleeping bag, slippers, your best joke"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#231A4A"
+        },
+        {
+          "offset": 1,
+          "color": "#4A2F7C"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "stars-1",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": 450,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.7
+    },
+    {
+      "id": "string-lights-2",
+      "type": "decoration",
+      "asset": "string-lights",
+      "x": -20,
+      "y": -19,
+      "width": 1540,
+      "height": 339
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-3",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 150,
+      "y": 330,
+      "width": 1200,
+      "fontFamily": "Baloo 2",
+      "fontSize": 62,
+      "fill": "#FFD98A"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "lineHeight": 1,
+      "width": 1360,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 70,
+      "y": 400,
+      "fontFamily": "Baloo 2",
+      "fontSize": 190,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-5",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 400,
+      "y": 660,
+      "width": 700,
+      "height": 700,
+      "fill": "#FCE8B2",
+      "opacity": 0.95
+    },
+    {
+      "id": "owl-6",
+      "type": "decoration",
+      "asset": "owl",
+      "x": 470,
+      "y": 698,
+      "width": 560,
+      "height": 665
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 180,
+      "y": 1370,
+      "width": 1140,
+      "height": 34,
+      "fill": "#8A5A3C",
+      "radius": 17
+    },
+    {
+      "id": "party-hat-8",
+      "type": "decoration",
+      "asset": "party-hat",
+      "x": 665,
+      "y": 592,
+      "width": 170,
+      "height": 227,
+      "colors": {
+        "main": "#EF476F"
+      }
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.12,
+      "width": 1340,
+      "maxLines": 2,
+      "id": "text-9",
+      "type": "text",
+      "text": "With {{hostName}}\n{{eventDate}}, {{eventTime}}",
+      "x": 80,
+      "y": 1460,
+      "fontFamily": "Baloo 2",
+      "fontSize": 60,
+      "fill": "#FFD98A"
+    },
+    {
+      "lineHeight": 1.15,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{address}}\nRSVP {{rsvp}}",
+      "x": 150,
+      "y": 1625,
+      "width": 1200,
+      "fontFamily": "Baloo 2",
+      "fontSize": 52,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-11",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 150,
+      "y": 1810,
+      "width": 1200,
+      "height": 130,
+      "fill": "#FFD166",
+      "radius": 65
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1120,
+      "id": "text-12",
+      "type": "text",
+      "text": "{{note}}",
+      "x": 190,
+      "y": 1840,
+      "fontFamily": "Baloo 2",
+      "fontSize": 50,
+      "fill": "#3A2566"
+    }
+  ]
+}

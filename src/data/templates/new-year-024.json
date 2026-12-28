@@ -1,0 +1,219 @@
+{
+  "id": "new-year-024",
+  "name": "Golden Oldies",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "seniors",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A gramophone and warm vintage colours for an afternoon dance, home before dark.",
+  "tags": [
+    "new year",
+    "nye",
+    "seniors",
+    "grandparents",
+    "dance",
+    "music",
+    "gramophone",
+    "afternoon",
+    "large print",
+    "vintage",
+    "burgundy"
+  ],
+  "featured": false,
+  "rank": -7,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Golden Oldies"
+    },
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "A New Year’s Eve tea dance"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Waltzes, old favourites and a toast at four"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "14:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Maple Seniors’ Centre"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "300 Oak Street, Burnaby"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0122"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#7A2436"
+        },
+        {
+          "offset": 1,
+          "color": "#4A1220"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "sunburst-1",
+      "type": "decoration",
+      "asset": "sunburst",
+      "x": -200,
+      "y": -390,
+      "width": 1900,
+      "height": 1900,
+      "opacity": 0.12,
+      "colors": {
+        "main": "#F3DC9B"
+      }
+    },
+    {
+      "id": "border-2",
+      "type": "border",
+      "style": "notched",
+      "x": 60,
+      "y": 60,
+      "width": 1380,
+      "height": 1980,
+      "color": "#D4AF6A",
+      "thickness": 5
+    },
+    {
+      "id": "gramophone-3",
+      "type": "decoration",
+      "asset": "gramophone",
+      "x": 400,
+      "y": 180,
+      "width": 700,
+      "height": 820
+    },
+    {
+      "lineHeight": 1.05,
+      "maxLines": 1,
+      "width": 1240,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 130,
+      "y": 1010,
+      "fontFamily": "Limelight",
+      "fontSize": 210,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "italic": true,
+      "bold": true,
+      "maxLines": 1,
+      "width": 1240,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{tagline}}",
+      "x": 130,
+      "y": 1260,
+      "fontFamily": "Playfair Display",
+      "fontSize": 68,
+      "fill": "#FFFFFF"
+    },
+    {
+      "maxLines": 1,
+      "width": 1240,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 130,
+      "y": 1365,
+      "fontFamily": "Playfair Display",
+      "fontSize": 60,
+      "fill": "#F3DC9B"
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.25,
+      "width": 1260,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{eventDate}}\nat {{eventTime}}",
+      "x": 120,
+      "y": 1470,
+      "fontFamily": "Playfair Display",
+      "fontSize": 76,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.32,
+      "width": 1240,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}\nRSVP {{rsvp}}",
+      "x": 130,
+      "y": 1720,
+      "fontFamily": "Playfair Display",
+      "fontSize": 58,
+      "fill": "#F3DC9B"
+    }
+  ]
+}

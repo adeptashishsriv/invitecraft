@@ -1,0 +1,170 @@
+{
+  "id": "new-year-027",
+  "name": "Snow Much Fun Ahead",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "kids",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A snowman with a snowy joke for children who like a giggle.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "kids",
+    "children",
+    "snowman",
+    "snow",
+    "blue",
+    "funny"
+  ],
+  "featured": false,
+  "rank": -10,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year!"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "There is snow much fun ahead"
+    },
+    {
+      "key": "personName",
+      "label": "Person's name",
+      "type": "text",
+      "value": "Noah"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "From your friend Ravi"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#3C8DCB"
+        },
+        {
+          "offset": 1,
+          "color": "#BFE3F7"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "snowfall-1",
+      "type": "decoration",
+      "asset": "snowfall",
+      "x": 0,
+      "y": 0,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.5
+    },
+    {
+      "id": "snowfall-2",
+      "type": "decoration",
+      "asset": "snowfall",
+      "x": 0,
+      "y": 900,
+      "width": 1500,
+      "height": 900,
+      "flipX": true,
+      "opacity": 0.8
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "lineHeight": 1,
+      "width": 1360,
+      "id": "text-3",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 70,
+      "y": 190,
+      "fontFamily": "Fredoka",
+      "fontSize": 190,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1360,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 70,
+      "y": 420,
+      "fontFamily": "Fredoka",
+      "fontSize": 92,
+      "fill": "#14406B"
+    },
+    {
+      "id": "shape-5",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": -300,
+      "y": 1660,
+      "width": 2100,
+      "height": 800,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "snowman-6",
+      "type": "decoration",
+      "asset": "snowman",
+      "x": 270,
+      "y": 631,
+      "width": 960,
+      "height": 1179
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-7",
+      "type": "text",
+      "text": "For {{personName}}",
+      "x": 150,
+      "y": 1810,
+      "width": 1200,
+      "fontFamily": "Fredoka",
+      "fontSize": 86,
+      "fill": "#D6334A"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{hostName}}, {{year}}",
+      "x": 150,
+      "y": 1935,
+      "width": 1200,
+      "fontFamily": "Fredoka",
+      "fontSize": 58,
+      "fill": "#14406B"
+    }
+  ]
+}

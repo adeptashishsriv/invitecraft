@@ -1,0 +1,213 @@
+{
+  "id": "new-year-021",
+  "name": "Open House, Open Hearts",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "families",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A warmly lit house in the snow, open to family, friends and neighbours.",
+  "tags": [
+    "new year",
+    "new year’s day",
+    "family",
+    "open house",
+    "neighbours",
+    "all ages",
+    "house",
+    "snow",
+    "blue"
+  ],
+  "featured": false,
+  "rank": -4,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "New Year Open House"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Drop in any time. There is soup on the stove."
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2028-01-01"
+    },
+    {
+      "key": "timeZones",
+      "label": "Times",
+      "type": "textarea",
+      "value": "1 PM to 6 PM"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "The Kaur and Lindqvist families"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "104 Lantern Hill, Langley"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "No need to reply, just come"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#1C3A5E"
+        },
+        {
+          "offset": 0.5,
+          "color": "#4F7FA8"
+        },
+        {
+          "offset": 1,
+          "color": "#CFE3EE"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "snowfall-1",
+      "type": "decoration",
+      "asset": "snowfall",
+      "x": 0,
+      "y": 0,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.28
+    },
+    {
+      "id": "snowfall-2",
+      "type": "decoration",
+      "asset": "snowfall",
+      "x": 0,
+      "y": 850,
+      "width": 1500,
+      "height": 900,
+      "flipX": true,
+      "opacity": 0.6
+    },
+    {
+      "lineHeight": 1.04,
+      "maxLines": 2,
+      "width": 1240,
+      "id": "text-3",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 130,
+      "y": 170,
+      "fontFamily": "Abril Fatface",
+      "fontSize": 200,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1320,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 90,
+      "y": 665,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 56,
+      "fill": "#FFE8A3"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1320,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventDate}}, {{timeZones}}",
+      "x": 90,
+      "y": 768,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 58,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-6",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": -300,
+      "y": 1650,
+      "width": 2100,
+      "height": 800,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "house-7",
+      "type": "decoration",
+      "asset": "house",
+      "x": 320,
+      "y": 990,
+      "width": 860,
+      "height": 760,
+      "colors": {
+        "main": "#F4E3D0",
+        "dark": "#8E2F2B",
+        "accent": "#2F5D62",
+        "light": "#FFD76B",
+        "leaf": "#3B7358",
+        "stem": "#2B5743"
+      }
+    },
+    {
+      "id": "snowman-8",
+      "type": "decoration",
+      "asset": "snowman",
+      "x": 60,
+      "y": 1400,
+      "width": 310,
+      "height": 381
+    },
+    {
+      "maxLines": 1,
+      "width": 1300,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 100,
+      "y": 1810,
+      "fontFamily": "Abril Fatface",
+      "fontSize": 62,
+      "fill": "#1C3A5E"
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.35,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{address}}\n{{rsvp}}",
+      "x": 150,
+      "y": 1900,
+      "width": 1200,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 48,
+      "fill": "#1C3A5E"
+    }
+  ]
+}

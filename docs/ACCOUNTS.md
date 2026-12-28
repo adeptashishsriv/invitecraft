@@ -52,6 +52,7 @@ Work is always saved in the browser first, then copied to the account about thre
 - The code after `#` has 122 random bits. Browsers do not send it to web servers, and Google Analytics does not receive it.
 - The page is marked `noindex` and is not in the sitemap. Chat apps show the same general preview for every card.
 - The link keeps showing the shared version until the person chooses **Update link**. **Stop sharing**, deleting the design and deleting the account all remove the picture.
+- Because of that, **Send** passes a picture to the chat app together with the link: the first page as it is online, or a sealed envelope drawn in the browser. Some apps drop the words that come with a picture, so the link is copied as well.
 - **My Designs** marks shared cards, can show only those, and says when a card was changed after it was shared. The list comes from the account, so it is the same on every device.
 - To remove a card someone reported, open **Firestore Database → shared** and delete the document whose ID is the code in the link.
 

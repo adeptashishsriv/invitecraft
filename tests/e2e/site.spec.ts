@@ -59,6 +59,15 @@ test.describe('GitHub Pages hosting', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('This invitation got lost in the post');
   });
 
+  test('a link to filtered designs opens without errors', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('categories/new-year/?age=kids&greeting=1');
+    await expect(page.getByRole('status').first()).toHaveText('2 designs');
+    await expect(page.getByRole('button', { name: 'Greeting cards', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    expect(errors).toEqual([]);
+  });
+
   test('pages carry their own content and metadata without JavaScript', async ({ request }) => {
     const html = await (await request.get('templates/haldi-001/')).text();
     expect(html).toContain('<title>Marigold Morning: Haldi invitation template | Toran Cards</title>');

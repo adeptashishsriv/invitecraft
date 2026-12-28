@@ -1,0 +1,176 @@
+{
+  "id": "new-year-035",
+  "name": "From Our Home to Yours",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "families",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Fireworks over a snowy village, a wish from one family to another.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "family",
+    "neighbours",
+    "village",
+    "snow",
+    "fireworks",
+    "night",
+    "all ages"
+  ],
+  "featured": true,
+  "rank": -18,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "From our home to yours"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "May your table be full and your door always open."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "The Fernandes family"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#13183F"
+        },
+        {
+          "offset": 0.5,
+          "color": "#3A3F82"
+        },
+        {
+          "offset": 1,
+          "color": "#C98AA6"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "stars-1",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": 0,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.6
+    },
+    {
+      "id": "fireworks-2",
+      "type": "decoration",
+      "asset": "fireworks",
+      "x": 40,
+      "y": 81,
+      "width": 640,
+      "height": 498
+    },
+    {
+      "id": "fireworks-3",
+      "type": "decoration",
+      "asset": "fireworks",
+      "x": 850,
+      "y": 111,
+      "width": 640,
+      "height": 498,
+      "flipX": true,
+      "colors": {
+        "main": "#FF9EC4",
+        "dark": "#FFD166",
+        "accent": "#A8E6CF"
+      }
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{tagline}}",
+      "x": 150,
+      "y": 590,
+      "width": 1200,
+      "fontFamily": "Caveat",
+      "fontSize": 96,
+      "fill": "#FFE3A1"
+    },
+    {
+      "width": 1240,
+      "maxLines": 2,
+      "lineHeight": 1.06,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}} {{year}}",
+      "x": 130,
+      "y": 705,
+      "fontFamily": "Abril Fatface",
+      "fontSize": 178,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1340,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 80,
+      "y": 1130,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 56,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "snowy-village-7",
+      "type": "decoration",
+      "asset": "snowy-village",
+      "x": -5,
+      "y": 1247,
+      "width": 1510,
+      "height": 866
+    },
+    {
+      "maxLines": 1,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 150,
+      "y": 1975,
+      "width": 1200,
+      "fontFamily": "Abril Fatface",
+      "fontSize": 62,
+      "fill": "#22386A"
+    }
+  ]
+}

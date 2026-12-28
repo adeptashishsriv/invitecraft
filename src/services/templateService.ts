@@ -11,6 +11,7 @@ const loaders = import.meta.glob<{ default: unknown }>('/src/data/templates/*.js
 
 export const getCategory = (id: string | undefined) => categories.find((c) => c.id === id);
 export const getTemplate = (id: string | undefined | null) => templates.find((t) => t.id === id);
+export const isGreeting = (t: TemplateSummary) => t.tags.includes('greeting card');
 export const inCategory = (t: TemplateSummary, id: string) => t.category === id || t.alsoIn.includes(id);
 export const templatesIn = (id: string) => templates.filter((t) => inCategory(t, id));
 export const templatePreview = (id: string, size: 'small' | 'large' = 'large') =>
@@ -34,6 +35,8 @@ export interface TemplateQuery {
   tier?: Tier | 'all';
   orientation?: Orientation | 'all';
   photo?: boolean;
+  /** Only cards that send a wish, not invitations. */
+  greeting?: boolean;
   sort?: SortOrder;
 }
 
@@ -55,7 +58,8 @@ export function queryTemplates(q: TemplateQuery): TemplateSummary[] {
       (!q.subcategory || q.subcategory === 'all' || t.subcategory === q.subcategory) &&
       (!q.tier || q.tier === 'all' || t.type === q.tier) &&
       (!q.orientation || q.orientation === 'all' || t.orientation === q.orientation) &&
-      (!q.photo || t.hasPhoto),
+      (!q.photo || t.hasPhoto) &&
+      (!q.greeting || isGreeting(t)),
   );
   const own = (t: TemplateSummary) => (q.category && t.category === q.category ? 1 : 0);
   return found.sort((a, b) => {

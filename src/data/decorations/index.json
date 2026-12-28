@@ -1777,5 +1777,138 @@
       "main": "#FFFFFF",
       "accent": "#FFB8F4"
     }
+  },
+  {
+    "id": "party-hat",
+    "name": "Party hat",
+    "group": "Party",
+    "tier": "free",
+    "width": 420,
+    "height": 560,
+    "colors": {
+      "main": "#EF476F",
+      "dark": "#B92A52",
+      "accent": "#FFD166",
+      "light": "#FFFFFF"
+    }
+  },
+  {
+    "id": "party-horn",
+    "name": "Party blower",
+    "group": "Party",
+    "tier": "free",
+    "width": 760,
+    "height": 420,
+    "colors": {
+      "main": "#118AB2",
+      "dark": "#0B6485",
+      "accent": "#FFD166",
+      "light": "#EF476F"
+    }
+  },
+  {
+    "id": "owl",
+    "name": "Night owl",
+    "group": "Kids",
+    "tier": "free",
+    "width": 640,
+    "height": 760,
+    "colors": {
+      "main": "#7B5EA7",
+      "dark": "#553B80",
+      "accent": "#FFD166",
+      "light": "#F1E6FF",
+      "beak": "#F28B3C"
+    }
+  },
+  {
+    "id": "game-pad",
+    "name": "Game controller",
+    "group": "Party",
+    "tier": "free",
+    "width": 940,
+    "height": 640,
+    "colors": {
+      "main": "#2B2F77",
+      "dark": "#1A1D52",
+      "accent": "#FF4FA3",
+      "light": "#31E3D8",
+      "third": "#FFD84D",
+      "fourth": "#7CFF6B"
+    }
+  },
+  {
+    "id": "popcorn",
+    "name": "Bucket of popcorn",
+    "group": "Party",
+    "tier": "free",
+    "width": 640,
+    "height": 780,
+    "colors": {
+      "main": "#E63946",
+      "light": "#FFFFFF",
+      "accent": "#FFE8A3",
+      "dark": "#F2C14E"
+    }
+  },
+  {
+    "id": "vinyl",
+    "name": "Vinyl record",
+    "group": "Party",
+    "tier": "free",
+    "width": 900,
+    "height": 900,
+    "colors": {
+      "main": "#1E1B22",
+      "dark": "#3A3541",
+      "accent": "#F28B3C",
+      "light": "#FFF1D6"
+    }
+  },
+  {
+    "id": "teacup",
+    "name": "Cup of tea",
+    "group": "Home",
+    "tier": "free",
+    "width": 840,
+    "height": 640,
+    "colors": {
+      "main": "#F7F1E6",
+      "dark": "#C9B79A",
+      "accent": "#C76B7A",
+      "leaf": "#7E9A7A",
+      "tea": "#A85B2A",
+      "gold": "#C9A45C"
+    }
+  },
+  {
+    "id": "gramophone",
+    "name": "Gramophone",
+    "group": "Party",
+    "tier": "free",
+    "width": 820,
+    "height": 960,
+    "colors": {
+      "main": "#C9973F",
+      "dark": "#8F6420",
+      "accent": "#F3DC9B",
+      "wood": "#6B3E26",
+      "wood2": "#4A2918"
+    }
+  },
+  {
+    "id": "mocktail",
+    "name": "Sparkling drink",
+    "group": "Party",
+    "tier": "free",
+    "width": 520,
+    "height": 860,
+    "colors": {
+      "main": "#FF7A59",
+      "dark": "#C9456B",
+      "accent": "#FFD166",
+      "light": "#FFFFFF",
+      "leaf": "#3BA57A"
+    }
   }
 ]

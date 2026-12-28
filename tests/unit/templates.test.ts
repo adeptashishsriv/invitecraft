@@ -90,9 +90,29 @@ describe('subcategories', () => {
   });
 });
 
+describe('New Year', () => {
+  it('has designs for every age, and none without one', () => {
+    const ages = categories.find((c) => c.id === 'new-year')!.subcategories!.map((s) => s.id);
+    for (const id of ages) expect(queryTemplates({ category: 'new-year', subcategory: id }).length, id).toBeGreaterThanOrEqual(3);
+    const own = templates.filter((t) => t.category === 'new-year');
+    expect(own).toHaveLength(38);
+    for (const t of own) expect(ages, t.id).toContain(t.subcategory);
+  });
+
+  it('has wishing cards and invitations for every age', () => {
+    for (const { id } of categories.find((c) => c.id === 'new-year')!.subcategories!) {
+      const all = queryTemplates({ category: 'new-year', subcategory: id });
+      const wishes = queryTemplates({ category: 'new-year', subcategory: id, greeting: true });
+      expect(wishes.length, id).toBeGreaterThanOrEqual(2);
+      expect(all.length, id).toBeGreaterThan(wishes.length);
+    }
+  });
+});
+
 describe('queryTemplates', () => {
   it('searches names, tags and categories, requiring every word', () => {
-    expect(queryTemplates({ search: 'dinosaur' }).map((t) => t.id)).toEqual(['birthday-003']);
+    expect(queryTemplates({ search: 'dinosaur' }).map((t) => t.id)).toEqual(['birthday-003', 'new-year-026']);
+    expect(queryTemplates({ search: 'dinosaur birthday' }).map((t) => t.id)).toEqual(['birthday-003']);
     expect(queryTemplates({ search: 'gold art deco' }).every((t) => t.tags.includes('art deco'))).toBe(true);
     expect(queryTemplates({ search: 'zzz' })).toEqual([]);
   });

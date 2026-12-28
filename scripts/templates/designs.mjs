@@ -895,7 +895,7 @@ template('christmas-004', 'Holly Portrait', 'christmas', 'photo', 'premium', {
 }));
 
 /* New Year ------------------------------------------------------------------------- */
-template('new-year-001', 'Stroke of Midnight', 'new-year', 'party', 'free', {
+template('new-year-001', 'Stroke of Midnight', 'new-year', 'adults', 'free', {
   ...SEASON, featured: true, alsoIn: ['party', 'festival'], tags: ['new year', 'nye', 'clock', 'midnight', 'navy', 'gold', 'countdown'],
   description: 'A golden clock at five to twelve for a New Year’s Eve countdown.',
   fields: { eventName: 'New Year’s Eve', hostName: 'Maya & Jordan', message: 'Count down to midnight with us', eventDate: '2027-12-31', eventTime: '20:30', venue: 'The Rooftop', address: '88 Harbour Street, Vancouver', rsvp: '604 555 0184', dressCode: 'Something that sparkles' },
@@ -908,7 +908,7 @@ template('new-year-001', 'Stroke of Midnight', 'new-year', 'party', 'free', {
   ],
 }));
 
-template('new-year-002', 'City Sparks', 'new-year', 'greeting', 'free', {
+template('new-year-002', 'City Sparks', 'new-year', 'families', 'free', {
   ...SEASON, featured: true, alsoIn: ['festival'], tags: ['new year', 'greeting card', 'fireworks', 'skyline', 'purple', 'bright'],
   description: 'A greeting card with fireworks bursting over the city.',
   fields: { eventName: 'Happy New Year', year: '2027', message: 'May every month bring you something worth celebrating.', hostName: 'Love, Nina & Leo' },
@@ -922,7 +922,7 @@ template('new-year-002', 'City Sparks', 'new-year', 'greeting', 'free', {
   ],
 }));
 
-template('new-year-003', 'Champagne Deco', 'new-year', 'gala', 'premium', {
+template('new-year-003', 'Champagne Deco', 'new-year', 'adults', 'premium', {
   ...SEASON, alsoIn: ['party', 'corporate'], tags: ['new year', 'nye', 'art deco', 'champagne', 'black', 'gold', 'gala'],
   description: 'Black, gold and a champagne toast for a roaring New Year gala.',
   fields: { eventName: 'New Year Gala', company: 'The Grand Hotel', message: 'Dinner, dancing and a toast at midnight', eventDate: '2027-12-31', eventTime: '19:00', venue: 'The Crystal Ballroom', address: '1 Grand Parade, Toronto', rsvp: 'gala@example.com', dressCode: 'Black tie' },
@@ -935,7 +935,7 @@ template('new-year-003', 'Champagne Deco', 'new-year', 'gala', 'premium', {
   ],
 }));
 
-template('new-year-004', 'Nav Varsh Sunrise', 'new-year', 'hindi', 'premium', {
+template('new-year-004', 'Nav Varsh Sunrise', 'new-year', 'families', 'premium', {
   ...SEASON, alsoIn: ['festival'], tags: ['new year', 'nav varsh', 'greeting card', 'hindi', 'lotus', 'sunrise', 'marigold'],
   description: 'A Hindi and English greeting card: the year’s first sunrise over a lotus.',
   fields: { eventName: 'Happy New Year', year: '2027', message: 'May the new year bring health, happiness and prosperity to your home.', hostName: 'The Sharma Family' },
@@ -1488,5 +1488,452 @@ template('school-005', 'Last Tickets', 'school', 'tickets', 'premium', {
     S('rect', 192, 172, 1140, 1560, '#000000', { opacity: 0.25 }), S('rect', 180, 158, 1140, 1560, '#FAF6EC'), B('line', 214, '#C9B6D6', 4, { y: 192, height: 1492 }),
     T('{{tagline}}', 290, 170, 'Great Vibes', '#4C2A5E', { width: 1040, maxLines: 1, lineHeight: 1.15 }), T('{{eventName}}', 490, 150, 'Playfair Display', '#3A1D4A', { uppercase: true, width: 1040, maxLines: 1, lineHeight: 1.1 }), T('{{note}}', 710, 92, 'Playfair Display', '#8B3FA8', { italic: true, uppercase: true, underline: true, width: 900, maxLines: 1 }),
     D('tickets', 750, 1110, 680, { colors: { main: '#8A67B0', dark: '#3A1D4A', accent: '#F6EBCB' } }), T('{{price}}', 1400, 70, 'Playfair Display', '#3A1D4A', { bold: true, width: 900, maxLines: 1 }), T('{{message}}', 1506, 54, 'Playfair Display', '#3A1D4A', { italic: true, width: 940, lineHeight: 1.25, maxLines: 3 }),
+  ],
+}));
+
+/* New Year for every age ---------------------------------------------------------------- */
+const NY = { added: '2026-12-27' };
+const EVE = { eventDate: '2027-12-31' };
+
+// Little ones
+template('new-year-005', 'Teddy’s Noon Countdown', 'new-year', 'little-ones', 'free', {
+  ...NY, featured: true, tags: ['new year', 'nye', 'toddler', 'little kids', 'teddy', 'balloons', 'noon', 'pastel', 'daytime'],
+  description: 'A teddy with balloons counts down to noon, for guests who nap at midnight.',
+  fields: { eventName: 'Happy Noon Year!', message: 'We count down at noon, then it is nap time', ...EVE, eventTime: '11:00', venue: 'Rosie and Sam’s house', address: '12 Maple Close, Burnaby', rsvp: 'Rosie, 604 555 0151' },
+}, () => ({
+  background: { fill: grad(90, '#FFF6E5', '#FFE3DA'), pattern: { id: 'confetti-dots', color: '#F2A7A0', scale: 1.2, opacity: 0.28 } },
+  elements: [
+    D('bunting', 750, 150, 1540, { colors: { main: '#F28482', dark: '#84C5D9', accent: '#F6BD60', leaf: '#8CC9A1' } }),
+    T('{{eventName}}', 350, 190, 'Baloo 2', '#D65A6A', { bold: true, lineHeight: 0.95, maxLines: 2, width: 1300 }), T('{{message}}', 768, 60, 'Baloo 2', '#5A4A63', { bold: true, maxLines: 1, width: 1280 }),
+    S('rounded', 230, 870, 1040, 420, '#FFFFFF', { radius: 60, opacity: 0.94 }), T('{{eventDate}}\n{{eventTime}}', 905, 62, 'Baloo 2', '#D65A6A', { bold: true, lineHeight: 1.1 }), T('{{venue}}\n{{address}}', 1065, 50, 'Baloo 2', '#5A4A63', { width: 980, lineHeight: 1.12 }), T('RSVP {{rsvp}}', 1196, 46, 'Baloo 2', '#3F7F95', { bold: true, maxLines: 1, width: 980 }),
+    S('ellipse', -200, 1880, 1900, 520, '#BFE3CF'), D('balloons', 1130, 1600, 520, { colors: { main: '#F28482', dark: '#84C5D9', accent: '#F6BD60', light: '#F8C9C4', leaf: '#8CC9A1' } }), D('teddy', 610, 1690, 560, { colors: { ribbon: '#F28482' } }), D('party-hat', 600, 1385, 190, { angle: -8, colors: { main: '#84C5D9', dark: '#4F9DB5', accent: '#F6BD60' } }), D('gift', 240, 1890, 230, { angle: -6, colors: { main: '#F6BD60', dark: '#DF9A33', accent: '#F28482' } }),
+  ],
+}));
+
+template('new-year-006', 'Baby’s First New Year', 'new-year', 'little-ones', 'premium', {
+  ...NY, tags: ['new year', 'greeting card', 'baby', 'little kids', 'photo', 'first new year', 'rainbow', 'cream', 'soft'],
+  description: 'A greeting card with your baby’s photo under a soft rainbow.',
+  fields: { eventName: 'My first New Year', babyName: 'Aarav', year: '2027', message: 'Ten little fingers, twelve new months', parents: 'Love, Neha, Rahul and Aarav' },
+}, () => ({
+  background: { fill: '#FBF4EA' },
+  elements: [
+    D('blobs', 750, 1050, 1500, { opacity: 0.55, colors: { main: '#F8DDD2', dark: '#F3CFA9', accent: '#CFE0D6' } }), D('rainbow', 750, 330, 860), D('cloud', 330, 540, 360), D('cloud', 1170, 540, 360, { flipX: true }),
+    Photo(400, 640, 700, 700, 'circle', { borderColor: '#FFFFFF', borderWidth: 18 }), T('{{eventName}}', 1395, 130, 'Dancing Script', '#B5655A', { bold: true, maxLines: 1, width: 1300 }), T('{{babyName}}, {{year}}', 1560, 100, 'Playfair Display', '#4F6F63', { bold: true, maxLines: 1, width: 1260 }),
+    T('{{message}}', 1720, 52, 'Playfair Display', '#6B5A50', { italic: true, maxLines: 1, width: 1260 }), S('heart', 715, 1828, 70, 62, '#E9A08F'), T('{{parents}}', 1935, 48, 'Playfair Display', '#6B5A50', { maxLines: 1 }),
+  ],
+}));
+
+template('new-year-007', 'Pyjamas and Moonlight', 'new-year', 'little-ones', 'free', {
+  ...NY, tags: ['new year', 'nye', 'toddler', 'little kids', 'moon', 'pyjama party', 'stars', 'early', 'blue'],
+  description: 'A sleepy moon and soft clouds for an early countdown in pyjamas.',
+  fields: { eventName: 'Pyjama Countdown', message: 'Midnight comes early: we cheer at seven!', ...EVE, eventTime: '17:30', venue: 'The Olsen family', address: '8 Willow Lane, Richmond', rsvp: '604 555 0163', note: 'Bring a blanket and your favourite soft toy' },
+}, () => ({
+  background: { fill: grad(90, '#2B3A7A', '#5C6BB5', '#B9B4E4') },
+  elements: [
+    D('stars', 750, 480, 1500, { opacity: 0.85 }), D('moon', 750, 420, 560), D('cloud', 330, 640, 520), D('cloud', 1200, 600, 440, { flipX: true }), D('cloud', 780, 730, 460, { opacity: 0.9 }),
+    T('{{eventName}}', 890, 180, 'Fredoka', '#FFFFFF', { bold: true, lineHeight: 0.98, maxLines: 2, width: 1300 }), T('{{message}}', 1270, 60, 'Fredoka', '#FFE9A8', { bold: true, width: 1300, maxLines: 1 }),
+    T('{{eventDate}}, {{eventTime}}', 1400, 58, 'Fredoka', '#FFFFFF', { bold: true, maxLines: 1, width: 1300 }), T('{{venue}}\n{{address}}\nRSVP {{rsvp}}', 1490, 52, 'Fredoka', '#FFFFFF', { lineHeight: 1.25 }),
+    D('cloud', 220, 1990, 760), D('cloud', 750, 2040, 900), D('cloud', 1290, 1990, 760, { flipX: true }), T('{{note}}', 1998, 50, 'Fredoka', '#3A4A8C', { bold: true, maxLines: 1, width: 1260 }),
+  ],
+}));
+
+// Kids
+template('new-year-008', 'Three, Two, One, Lift-Off', 'new-year', 'kids', 'free', {
+  ...NY, featured: true, tags: ['new year', 'nye', 'kids', 'children', 'rocket', 'space', 'countdown', 'orange', 'blue'],
+  description: 'A rocket on the launch pad and a big 3, 2, 1 for young astronauts.',
+  fields: { eventName: 'Blast off into the New Year', ...EVE, eventTime: '18:00', venue: 'Mission Control', address: '45 Comet Street, Surrey', rsvp: '604 555 0128', note: 'Lift-off at 8 PM sharp' },
+}, () => ({
+  background: { fill: grad(90, '#12235C', '#2A4FA3', '#F28B50') },
+  elements: [
+    D('stars', 750, 480, 1500, { opacity: 0.8 }), D('planet', 1210, 270, 380, { colors: { main: '#7BDFF2', dark: '#3FA7C4' } }),
+    T('3', 120, 420, 'Righteous', '#FFD166', { x: 110, width: 320, lineHeight: 1, maxLines: 1 }), T('2', 330, 420, 'Righteous', '#FF9F6B', { x: 390, width: 320, lineHeight: 1, maxLines: 1 }), T('1', 540, 420, 'Righteous', '#FF6B8B', { x: 640, width: 260, lineHeight: 1, maxLines: 1 }),
+    S('ellipse', -200, 1830, 1900, 700, '#1B2A66'), D('cloud', 930, 1800, 420, { colors: { main: '#FFE3C9' } }), D('cloud', 1300, 1800, 460, { flipX: true, colors: { main: '#FFF1E0' } }), D('rocket', 1130, 1290, 520),
+    T('{{eventName}}', 1010, 120, 'Righteous', '#FFFFFF', { x: 110, width: 780, align: 'left', lineHeight: 1.02, maxLines: 3 }), T('{{eventDate}}\n{{eventTime}}', 1430, 56, 'Jost', '#FFD166', { x: 110, width: 760, align: 'left', bold: true, lineHeight: 1.25 }), T('{{venue}}\n{{address}}', 1590, 50, 'Jost', '#FFFFFF', { x: 110, width: 720, align: 'left', bold: true, lineHeight: 1.25 }),
+    T('{{note}}. RSVP {{rsvp}}', 1950, 52, 'Jost', '#FFFFFF', { bold: true, maxLines: 1, width: 1280 }),
+  ],
+}));
+
+template('new-year-009', 'Party Hat Parade', 'new-year', 'kids', 'free', {
+  ...NY, featured: true, tags: ['new year', 'nye', 'kids', 'children', 'party hat', 'blower', 'confetti', 'rainbow', 'fun', 'bright'],
+  description: 'A row of bright hats, party blowers and a shower of confetti.',
+  fields: { eventName: 'New Year Kids’ Party', message: 'Games, balloons and a pretend midnight', ...EVE, eventTime: '15:00', venue: 'Lakeside Community Hall', address: '60 Shore Road, Port Moody', rsvp: 'Dev, 604 555 0144' },
+}, () => ({
+  background: { fill: '#FFF9E8' },
+  elements: [
+    D('confetti', 750, 450, 1500), D('confetti', 750, 1650, 1500, { flipX: true, opacity: 0.35 }), S('rounded', 130, 170, 1240, 1190, '#FFFFFF', { radius: 90, opacity: 0.95 }),
+    D('party-horn', 310, 250, 420, { angle: -10 }), D('party-horn', 1190, 250, 420, { flipX: true, angle: 10, colors: { main: '#EF476F', dark: '#B92A52', light: '#118AB2' } }),
+    T('{{eventName}}', 400, 180, 'Fredoka', '#118AB2', { bold: true, lineHeight: 1, maxLines: 2, width: 1120 }), T('{{message}}', 822, 54, 'Fredoka', '#5B3A5E', { width: 1140, maxLines: 1 }), S('rounded', 250, 905, 1000, 124, '#EF476F', { radius: 62 }), T('{{eventDate}}, {{eventTime}}', 936, 50, 'Fredoka', '#FFFFFF', { bold: true, maxLines: 1, width: 940 }), T('{{venue}}\n{{address}}\nRSVP {{rsvp}}', 1080, 52, 'Fredoka', '#5B3A5E', { width: 1100, lineHeight: 1.28 }),
+    D('party-hat', 230, 1800, 370, { angle: -8 }), D('party-hat', 580, 1760, 410, { angle: 3, colors: { main: '#118AB2', dark: '#0B6485', accent: '#06D6A0' } }), D('party-hat', 935, 1790, 380, { angle: -3, colors: { main: '#FFD166', dark: '#E0A52C', accent: '#EF476F' } }), D('party-hat', 1280, 1780, 390, { angle: 8, colors: { main: '#7B5EA7', dark: '#553B80', accent: '#FFD166' } }),
+  ],
+}));
+
+template('new-year-010', 'Night Owl Club', 'new-year', 'kids', 'premium', {
+  ...NY, tags: ['new year', 'nye', 'kids', 'children', 'owl', 'sleepover', 'purple', 'night', 'string lights'],
+  description: 'A wide-eyed owl who is allowed to stay up late, for a New Year sleepover.',
+  fields: { eventName: 'Night Owls Only', message: 'A New Year sleepover', hostName: 'Zoya', ...EVE, eventTime: '19:00', address: '31 Birch Avenue, Coquitlam', rsvp: 'Zoya’s mum, 604 555 0170', note: 'Pack: sleeping bag, slippers, your best joke' },
+}, () => ({
+  background: { fill: grad(90, '#231A4A', '#4A2F7C') },
+  elements: [
+    D('stars', 750, 900, 1500, { opacity: 0.7 }), D('string-lights', 750, 150, 1540), T('{{message}}', 330, 62, 'Baloo 2', '#FFD98A', { bold: true, maxLines: 1 }), T('{{eventName}}', 400, 190, 'Baloo 2', '#FFFFFF', { bold: true, maxLines: 1, lineHeight: 1, width: 1360 }),
+    S('ellipse', 400, 660, 700, 700, '#FCE8B2', { opacity: 0.95 }), D('owl', 750, 1030, 560), S('rounded', 180, 1370, 1140, 34, '#8A5A3C', { radius: 17 }), D('party-hat', 750, 705, 170, { colors: { main: '#EF476F' } }),
+    T('With {{hostName}}\n{{eventDate}}, {{eventTime}}', 1460, 60, 'Baloo 2', '#FFD98A', { bold: true, lineHeight: 1.12, width: 1340, maxLines: 2 }), T('{{address}}\nRSVP {{rsvp}}', 1625, 52, 'Baloo 2', '#FFFFFF', { lineHeight: 1.15 }), S('rounded', 150, 1810, 1200, 130, '#FFD166', { radius: 65 }), T('{{note}}', 1840, 50, 'Baloo 2', '#3A2566', { bold: true, maxLines: 1, width: 1120 }),
+  ],
+}));
+
+// Teens
+template('new-year-011', 'Next Level', 'new-year', 'teens', 'free', {
+  ...NY, featured: true, tags: ['new year', 'nye', 'teens', 'teenagers', 'gaming', 'video games', 'neon', 'controller', 'dark'],
+  description: 'A glowing controller for a gaming night that ends one level up.',
+  fields: { eventName: 'Next level', year: '2028', tagline: 'Loading', message: 'Tournament, pizza, then the final countdown', ...EVE, eventTime: '19:30', venue: 'Kai’s basement', address: '204 Pixel Road, Delta', rsvp: 'Text Kai, 604 555 0199' },
+}, () => ({
+  background: { fill: grad(90, '#0B0B24', '#1B1246'), pattern: { id: 'grid', color: '#31E3D8', scale: 1.4, opacity: 0.1 } },
+  elements: [
+    light(750, 640, 620, '#FF4FA3', 0.4), light(300, 1500, 500, '#31E3D8', 0.25), T('{{tagline}} {{year}}', 200, 74, 'Bebas Neue', '#31E3D8', { letterSpacing: 160, maxLines: 1 }), S('rounded', 250, 320, 1000, 70, '#1A1D52', { radius: 35, stroke: '#31E3D8', strokeWidth: 6 }), S('rounded', 268, 338, 850, 34, '#FF4FA3', { radius: 17 }),
+    D('game-pad', 750, 760, 960), T('{{eventName}}', 1120, 300, 'Bebas Neue', grad(0, '#31E3D8', '#FF4FA3'), { lineHeight: 1, maxLines: 1, width: 1360 }), T('{{message}}', 1430, 58, 'Jost', '#FFFFFF', { bold: true, maxLines: 1, width: 1320 }),
+    T('{{eventDate}}, {{eventTime}}', 1560, 64, 'Jost', '#FFD84D', { bold: true, maxLines: 1, width: 1320 }), T('{{venue}}\n{{address}}', 1665, 52, 'Jost', '#FFFFFF', { lineHeight: 1.3 }), T('{{rsvp}}', 1860, 54, 'Jost', '#7CFF6B', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+template('new-year-012', 'Glow Till Twelve', 'new-year', 'teens', 'free', {
+  ...NY, tags: ['new year', 'nye', 'teens', 'teenagers', 'neon', 'glow party', 'dance', 'pink', 'dark', 'music'],
+  description: 'Neon rings and glitter for a glow party that lights up at midnight.',
+  fields: { eventName: 'Glow Party', tagline: 'New Year’s Eve', message: 'Wear white. We bring the glow sticks.', ...EVE, eventTime: '20:00', venue: 'Eastside Youth Centre', address: '510 Fraser Street, Vancouver', rsvp: 'glow@example.com' },
+}, () => ({
+  background: { fill: '#0C0618' },
+  elements: [
+    light(420, 520, 620, '#FF2FA0', 0.4), light(1100, 900, 620, '#25C9FF', 0.35), D('glitter-dust', 750, 500, 1500, { opacity: 0.5 }), D('glitter-dust', 750, 1600, 1500, { flipX: true, opacity: 0.3 }),
+    ...[['#FF2FA0', 170, 260, 1160], ['#25C9FF', 215, 305, 1070], ['#B6FF3C', 260, 350, 980]].map(([c, x, y, w]) => S('ellipse', x, y, w, w, 'rgba(255,255,255,0)', { stroke: c, strokeWidth: 12 })),
+    caps('{{tagline}}', 560, 62, 'Josefin Sans', '#B6FF3C', { bold: true, maxLines: 1, width: 900 }), T('{{eventName}}', 665, 225, 'Righteous', '#FFFFFF', { lineHeight: 0.98, maxLines: 2, width: 940 }),
+    T('{{message}}', 1500, 60, 'Josefin Sans', '#FF8FCB', { bold: true, maxLines: 1, width: 1320 }), T('{{eventDate}}, {{eventTime}}', 1620, 62, 'Josefin Sans', '#FFFFFF', { bold: true, maxLines: 1, width: 1320 }), T('{{venue}}\n{{address}}\n{{rsvp}}', 1725, 52, 'Josefin Sans', '#C9F1FF', { lineHeight: 1.38 }),
+  ],
+}));
+
+template('new-year-013', 'Midnight Movie Marathon', 'new-year', 'teens', 'premium', {
+  ...NY, tags: ['new year', 'nye', 'teens', 'teenagers', 'movie night', 'popcorn', 'film', 'cinema', 'red'],
+  description: 'An overflowing bucket of popcorn for films until the clock strikes.',
+  fields: { eventName: 'Movie Marathon', tagline: 'The last films of the year', program: '6 PM  Something funny\n8 PM  Something scary\n10 PM  You decide', ...EVE, eventTime: '18:00', venue: 'Ines and Theo’s place', address: '73 Reel Street, Burnaby', note: 'Snacks sorted. Bring a pillow.' },
+}, () => ({
+  background: { fill: grad(90, '#7A1022', '#B3202E') },
+  elements: [
+    D('sunburst', 750, 1500, 2700, { opacity: 0.13, colors: { main: '#FFE8A3' } }), caps('{{tagline}}', 170, 54, 'Josefin Sans', '#FFE8A3', { bold: true, letterSpacing: 90, maxLines: 1, width: 1300 }), T('{{eventName}}', 260, 270, 'Bebas Neue', '#FFFFFF', { lineHeight: 0.94, maxLines: 2, width: 1300 }),
+    S('rect', 180, 830, 1140, 6, '#FFE8A3'), T('{{program}}', 870, 66, 'Josefin Sans', '#FFFFFF', { bold: true, lineHeight: 1.4, maxLines: 3 }), S('rect', 180, 1180, 1140, 6, '#FFE8A3'),
+    D('popcorn', 1070, 1640, 700, { angle: 4 }), T('{{eventDate:weekday}}\n{{eventDate:long}}\nDoors at {{eventTime}}', 1260, 62, 'Josefin Sans', '#FFE8A3', { x: 110, width: 640, align: 'left', bold: true, lineHeight: 1.3 }), T('{{venue}}\n{{address}}', 1540, 50, 'Josefin Sans', '#FFFFFF', { x: 110, width: 590, align: 'left', lineHeight: 1.35 }), T('{{note}}', 1810, 54, 'Josefin Sans', '#FFE8A3', { x: 110, width: 570, align: 'left', bold: true, lineHeight: 1.3 }),
+  ],
+}));
+
+// Young adults
+template('new-year-014', 'Rooftop Fizz', 'new-year', 'young-adults', 'free', {
+  ...NY, featured: true, tags: ['new year', 'nye', 'young adults', 'twenties', 'cocktails', 'mocktails', 'rooftop', 'sunset', 'coral', 'modern'],
+  description: 'Bright drinks over a sunset skyline for friends on a rooftop.',
+  fields: { eventName: 'Cheers to what’s next', ...EVE, eventTime: '21:00', venue: 'The Rooftop at Nine', address: '9 Water Street, Vancouver', message: 'Bubbles, playlists and the best view of the fireworks', rsvp: 'Lena and Omar, 604 555 0117' },
+}, () => ({
+  background: { fill: grad(90, '#FF9A76', '#F2607D', '#5B2A86') },
+  elements: [
+    S('ellipse', 1120, 90, 310, 310, '#FFE3A1', { opacity: 0.9 }), D('skyline', 750, 1830, 1560, { colors: { main: '#4A2070', dark: '#2A1048', accent: '#FFD166' } }), S('rect', 0, 2060, 1500, 40, '#2A1048'),
+    D('mocktail', 1110, 920, 560, { angle: 6 }), D('mocktail', 740, 980, 470, { angle: -8, colors: { main: '#FFD166', dark: '#FF9A3C', accent: '#FF7A59', leaf: '#2F8F6B' } }),
+    T('{{eventName}}', 150, 190, 'DM Serif Display', '#FFFFFF', { x: 110, width: 960, align: 'left', lineHeight: 1, maxLines: 3 }), T('{{eventDate:weekday}}\n{{eventDate:long}}\n{{eventTime}}', 830, 60, 'Poppins', '#FFFFFF', { x: 110, width: 460, align: 'left', bold: true, lineHeight: 1.25 }),
+    S('rounded', 90, 1420, 1320, 285, '#2A1048', { radius: 50, opacity: 0.88 }), T('{{message}}', 1455, 46, 'Poppins', '#FFE3A1', { bold: true, maxLines: 1, width: 1240 }), T('{{venue}}, {{address}}\nRSVP {{rsvp}}', 1540, 44, 'Poppins', '#FFFFFF', { width: 1240, lineHeight: 1.45 }),
+  ],
+}));
+
+template('new-year-015', 'Side B, Track One', 'new-year', 'young-adults', 'premium', {
+  ...NY, tags: ['new year', 'nye', 'young adults', 'thirties', 'vinyl', 'record', 'retro', 'seventies', 'music', 'house party'],
+  description: 'A spinning record and seventies stripes for a house party with good music.',
+  fields: { eventName: 'New Year, New Record', message: 'Bring one song that got you through the year', ...EVE, eventTime: '20:30', venue: 'Priya and Tom’s flat', address: '18 Groove Lane, Unit 5, Victoria', rsvp: '250 555 0136' },
+}, () => ({
+  background: { fill: '#FFF1D6' },
+  elements: [
+    ...['#2F6F73', '#F2B544', '#F28B3C', '#D4502F'].map((c, i) => S('rect', 0, 520 + i * 92, 1500, 92, c)), D('vinyl', 750, 700, 980), T('{{eventName}}', 1215, 185, 'Righteous', '#D4502F', { lineHeight: 1, maxLines: 2, width: 1340 }),
+    T('{{message}}', 1655, 54, 'Jost', '#2F6F73', { bold: true, maxLines: 1, width: 1320 }), T('{{eventDate}}, {{eventTime}}', 1750, 60, 'Jost', '#1E1B22', { bold: true, maxLines: 1, width: 1320 }), T('{{venue}}, {{address}}\nRSVP {{rsvp}}', 1840, 48, 'Jost', '#1E1B22', { lineHeight: 1.35, width: 1340 }),
+  ],
+}));
+
+template('new-year-016', 'Bold Hello', 'new-year', 'young-adults', 'free', {
+  ...NY, tags: ['new year', 'greeting card', 'young adults', 'modern', 'typography', 'minimal', 'yellow', 'colour block'],
+  description: 'A greeting card in big plain letters and four blocks of colour.',
+  fields: { eventName: 'Hello', year: '2027', message: 'New plans, old friends, same terrible dancing.', hostName: 'From Sana' },
+}, () => ({
+  background: { fill: '#FFC93C' },
+  elements: [
+    D('sunburst', 375, 350, 620, { colors: { main: '#FF6F59' } }), S('rect', 750, 0, 750, 700, '#FF6F59'), S('rect', 0, 700, 750, 700, '#155E63'), S('ellipse', 860, 80, 540, 540, '#FFC93C'), S('ellipse', 100, 800, 550, 550, '#FF6F59'), S('rect', 750, 700, 750, 700, '#F7F3E8'), S('ellipse', 245, 220, 260, 260, '#155E63'), D('fireworks', 1125, 1050, 640, { colors: { main: '#FF6F59', dark: '#155E63', accent: '#FFC93C' } }),
+    S('rect', 0, 1400, 1500, 700, '#14213D'), T('{{eventName}} {{year}}', 1450, 270, 'Bebas Neue', '#FFFFFF', { lineHeight: 1, maxLines: 1, width: 1360 }), T('{{message}}', 1745, 58, 'Poppins', '#FFC93C', { bold: true, maxLines: 2, width: 960, lineHeight: 1.25 }), T('{{hostName}}', 1945, 50, 'Poppins', '#FFFFFF', { maxLines: 1 }),
+  ],
+}));
+
+template('new-year-017', 'New Year, New Adventures', 'new-year', 'young-adults', 'premium', {
+  ...NY, tags: ['new year', 'greeting card', 'young adults', 'travel', 'adventure', 'hot air balloon', 'hills', 'sunrise'],
+  description: 'A greeting card with balloons drifting over the hills on the first morning.',
+  fields: { eventName: 'New Year, New Adventures', year: '2027', message: 'May the year take you somewhere wonderful, with a window seat.', hostName: 'With love, Jas and Eli' },
+}, () => ({
+  background: { fill: grad(90, '#8FD3E8', '#FDE8C8', '#FBC4A0') },
+  elements: [
+    S('ellipse', 540, 1230, 420, 420, '#FFE08A'), D('cloud', 250, 1120, 420), D('cloud', 1290, 960, 380, { flipX: true }), D('hills', 750, 1790, 1560, { colors: { light: '#A9CFA5', main: '#6FA98A', dark: '#3F7F73', accent: '#245C5E' } }),
+    D('hot-air-balloon', 330, 1330, 330, { colors: { main: '#E4572E', dark: '#A83A1D', accent: '#FFF4E4' } }), D('hot-air-balloon', 1160, 1310, 440, { colors: { main: '#2A6F8E', dark: '#184A63', accent: '#FFD166' } }), D('hot-air-balloon', 790, 1090, 200, { colors: { main: '#F2A93B', dark: '#C77E1C', accent: '#FFF4E4' } }),
+    T('{{eventName}}', 150, 180, 'Abril Fatface', '#184A63', { lineHeight: 1.05, maxLines: 3, width: 1240 }), T('{{message}}', 735, 56, 'Jost', '#184A63', { bold: true, width: 1080, lineHeight: 1.25, maxLines: 2 }), T('{{hostName}}, {{year}}', 1960, 56, 'Jost', '#FFFFFF', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+// Adults
+template('new-year-018', 'Emerald Toast', 'new-year', 'adults', 'premium', {
+  ...NY, featured: true, tags: ['new year', 'nye', 'adults', 'dinner party', 'champagne', 'emerald', 'gold', 'elegant', 'couples'],
+  description: 'Emerald and gold with two raised glasses, for a long dinner before midnight.',
+  fields: { eventName: 'Dinner at Eight', tagline: 'New Year’s Eve', hostName: 'Clara and Vikram', message: 'Five courses, one toast at midnight', ...EVE, eventTime: '20:00', venue: 'Our home', address: '66 Cedar Crescent, North Vancouver', rsvp: 'Reply by 20 December, 604 555 0158' },
+}, () => ({
+  background: { fill: glow('#17594A', '#0A2E27'), pattern: { id: 'scales', color: '#D4AF6A', scale: 1.2, opacity: 0.08 } },
+  elements: [
+    B('double', 65, '#D4AF6A', 5), corner('flourish', 'tl', 300, -110, { colors: { main: '#D4AF6A' } }), corner('flourish', 'tr', 300, -110, { colors: { main: '#D4AF6A' } }), D('champagne', 750, 520, 560), caps('{{tagline}}', 890, 50, 'Cormorant Garamond', '#F3DC9B', { bold: true, letterSpacing: 260, maxLines: 1 }),
+    T('{{eventName}}', 970, 210, 'Playfair Display', GOLD, { italic: true, lineHeight: 1.1, maxLines: 1, width: 1240 }), T('{{message}}', 1240, 62, 'Cormorant Garamond', '#FFFFFF', { italic: true, bold: true, maxLines: 1 }), D('divider', 750, 1375, 560, { colors: { main: '#D4AF6A' } }),
+    T('{{hostName}}\n{{eventDate}}\n{{eventTime}}', 1435, 60, 'Cormorant Garamond', '#F3DC9B', { bold: true, lineHeight: 1.25 }), T('{{venue}}, {{address}}\n{{rsvp}}', 1720, 54, 'Cormorant Garamond', '#FFFFFF', { bold: true, lineHeight: 1.3, width: 1240 }),
+  ],
+}));
+
+// Families
+template('new-year-019', 'First Pancakes of the Year', 'new-year', 'families', 'free', {
+  ...NY, featured: true, tags: ['new year', 'new year’s day', 'family', 'brunch', 'pancakes', 'all ages', 'cream', 'cosy'],
+  description: 'A tall stack of pancakes for a slow family brunch on 1 January.',
+  fields: { eventName: 'New Year’s Day Brunch', message: 'Come as you are. Slippers welcome.', eventDate: '2028-01-01', eventTime: '10:30', hostName: 'The Moreau family', address: '22 Hearth Street, New Westminster', rsvp: '604 555 0181' },
+}, () => ({
+  background: { fill: '#FFF4DF', pattern: { id: 'gingham', color: '#E9A15B', scale: 1.4, opacity: 0.16 } },
+  elements: [
+    S('rounded', 100, 110, 1300, 1060, '#FFFDF7', { radius: 70, stroke: '#D98A3A', strokeWidth: 6 }), T('{{eventName}}', 180, 190, 'Rozha One', '#A84F12', { lineHeight: 1.02, maxLines: 2, width: 1180 }), T('{{message}}', 642, 66, 'Caveat', '#5D4430', { bold: true, maxLines: 1, width: 1180 }),
+    T('{{eventDate}}, {{eventTime}}', 758, 58, 'Jost', '#A84F12', { bold: true, maxLines: 1, width: 1180 }), T('{{hostName}}\n{{address}}\nRSVP {{rsvp}}', 840, 54, 'Jost', '#5D4430', { width: 1180, lineHeight: 1.35 }), D('pancakes', 750, 1640, 1220),
+  ],
+}));
+
+template('new-year-020', 'Our Year in Pictures', 'new-year', 'families', 'premium', {
+  ...NY, size: [2100, 1500], tags: ['new year', 'greeting card', 'family', 'photo', 'photos', 'collage', 'navy', 'gold', 'all ages', 'landscape'],
+  description: 'A wide greeting card with three family photos and a line of gold stars.',
+  fields: { eventName: 'Happy New Year', year: '2027', message: 'Thank you for being part of our year. Here is to the next one!', hostName: 'Anita, Mark, Leela and Finn' },
+}, () => ({
+  background: { fill: '#16244A' },
+  elements: [
+    D('stars', 1050, 620, 2100, { opacity: 0.35 }), Photo(110, 130, 900, 760, 'rounded', { borderColor: '#FFFFFF', borderWidth: 16 }), Photo(1060, 130, 450, 760, 'rounded', { borderColor: '#FFFFFF', borderWidth: 16 }), Photo(1560, 130, 430, 760, 'rounded', { borderColor: '#FFFFFF', borderWidth: 16 }),
+    T('{{eventName}} {{year}}', 935, 180, 'Great Vibes', GOLD, { lineHeight: 1.1, maxLines: 1, width: 1800 }), T('{{message}}', 1192, 56, 'Playfair Display', '#FFFFFF', { italic: true, maxLines: 1, width: 1800 }), caps('{{hostName}}', 1310, 50, 'Playfair Display', '#F3DC9B', { bold: true, letterSpacing: 80, maxLines: 1, width: 1800 }),
+  ],
+}));
+
+template('new-year-021', 'Open House, Open Hearts', 'new-year', 'families', 'free', {
+  ...NY, tags: ['new year', 'new year’s day', 'family', 'open house', 'neighbours', 'all ages', 'house', 'snow', 'blue'],
+  description: 'A warmly lit house in the snow, open to family, friends and neighbours.',
+  fields: { eventName: 'New Year Open House', message: 'Drop in any time. There is soup on the stove.', eventDate: '2028-01-01', timeZones: '1 PM to 6 PM', hostName: 'The Kaur and Lindqvist families', address: '104 Lantern Hill, Langley', rsvp: 'No need to reply, just come' },
+}, () => ({
+  background: { fill: grad(90, '#1C3A5E', '#4F7FA8', '#CFE3EE') },
+  elements: [
+    D('snowfall', 750, 450, 1500, { opacity: 0.28 }), D('snowfall', 750, 1300, 1500, { flipX: true, opacity: 0.6 }), T('{{eventName}}', 170, 200, 'Abril Fatface', '#FFFFFF', { lineHeight: 1.04, maxLines: 2, width: 1240 }), T('{{message}}', 665, 56, 'Josefin Sans', '#FFE8A3', { bold: true, maxLines: 1, width: 1320 }), T('{{eventDate}}, {{timeZones}}', 768, 58, 'Josefin Sans', '#FFFFFF', { bold: true, maxLines: 1, width: 1320 }),
+    S('ellipse', -300, 1650, 2100, 800, '#FFFFFF'), D('house', 750, 1370, 860, { colors: { main: '#F4E3D0', dark: '#8E2F2B', accent: '#2F5D62', light: '#FFD76B', leaf: '#3B7358', stem: '#2B5743' } }), D('snowman', 215, 1590, 310),
+    T('{{hostName}}', 1810, 62, 'Abril Fatface', '#1C3A5E', { maxLines: 1, width: 1300 }), T('{{address}}\n{{rsvp}}', 1900, 48, 'Josefin Sans', '#1C3A5E', { bold: true, lineHeight: 1.35 }),
+  ],
+}));
+
+// Grandparents: larger words, strong contrast and daytime hours.
+template('new-year-022', 'Tea at Two', 'new-year', 'seniors', 'free', {
+  ...NY, featured: true, tags: ['new year', 'new year’s day', 'seniors', 'grandparents', 'tea', 'afternoon', 'large print', 'floral', 'rose'],
+  description: 'A steaming cup among roses, with large clear words for an afternoon tea.',
+  fields: { eventName: 'New Year Tea', message: 'Good company, warm scones and no rush at all', eventDate: '2028-01-01', eventTime: '14:00', venue: 'Rosewood Hall', address: '15 Garden Road, White Rock', rsvp: 'Margaret, 604 555 0109' },
+}, () => ({
+  background: { fill: '#FCF3EE' },
+  elements: [
+    B('double', 60, '#C76B7A', 5), corner('rose-corner', 'tl', 520, 20), corner('rose-corner', 'tr', 520, 20), D('teacup', 750, 640, 720),
+    T('{{eventName}}', 940, 200, 'Playfair Display', '#8E2F4A', { bold: true, lineHeight: 1.1, maxLines: 1, width: 1240 }), T('{{message}}', 1195, 64, 'Playfair Display', '#3E3A39', { italic: true, lineHeight: 1.25, maxLines: 2, width: 900 }),
+    T('{{eventDate}}\nat {{eventTime}}', 1400, 78, 'Playfair Display', '#8E2F4A', { bold: true, lineHeight: 1.25, width: 1260 }), T('{{venue}}\n{{address}}\nRSVP {{rsvp}}', 1635, 64, 'Playfair Display', '#3E3A39', { bold: true, lineHeight: 1.35, width: 1260 }),
+  ],
+}));
+
+template('new-year-023', 'With All Our Love', 'new-year', 'seniors', 'premium', {
+  ...NY, tags: ['new year', 'greeting card', 'seniors', 'grandparents', 'grandchildren', 'large print', 'floral', 'blossom', 'gold'],
+  description: 'A greeting card from grandparents, with blossom and large, easy words.',
+  fields: { eventName: 'Happy New Year', year: '2027', message: 'Another year of watching you grow is the best gift of all.', hostName: 'Grandma and Grandpa' },
+}, () => ({
+  background: { fill: grad(90, '#FFFBF2', '#F6E9D2') },
+  elements: [
+    B('line', 60, '#C99A45', 6), D('blossom-branch', 480, 350, 900), D('blossom-branch', 1090, 1880, 760, { angle: 180 }), T('{{eventName}}', 690, 230, 'Great Vibes', '#9A3B4F', { lineHeight: 1.05, maxLines: 1, width: 1300 }), T('{{year}}', 940, 200, 'Playfair Display', GOLD_DEEP, { bold: true, lineHeight: 1.1, maxLines: 1 }),
+    T('{{message}}', 1200, 76, 'Playfair Display', '#3E3A39', { lineHeight: 1.3, width: 1140, maxLines: 3 }), T('With all our love,\n{{hostName}}', 1455, 72, 'Playfair Display', '#9A3B4F', { italic: true, bold: true, lineHeight: 1.25, maxLines: 2 }),
+  ],
+}));
+
+template('new-year-024', 'Golden Oldies', 'new-year', 'seniors', 'premium', {
+  ...NY, tags: ['new year', 'nye', 'seniors', 'grandparents', 'dance', 'music', 'gramophone', 'afternoon', 'large print', 'vintage', 'burgundy'],
+  description: 'A gramophone and warm vintage colours for an afternoon dance, home before dark.',
+  fields: { eventName: 'Golden Oldies', tagline: 'A New Year’s Eve tea dance', message: 'Waltzes, old favourites and a toast at four', ...EVE, eventTime: '14:00', venue: 'Maple Seniors’ Centre', address: '300 Oak Street, Burnaby', rsvp: '604 555 0122' },
+}, () => ({
+  background: { fill: glow('#7A2436', '#4A1220') },
+  elements: [
+    D('sunburst', 750, 560, 1900, { opacity: 0.12, colors: { main: '#F3DC9B' } }), B('notched', 60, '#D4AF6A', 5), D('gramophone', 750, 590, 700), T('{{eventName}}', 1010, 210, 'Limelight', GOLD, { lineHeight: 1.05, maxLines: 1, width: 1240 }), T('{{tagline}}', 1260, 68, 'Playfair Display', '#FFFFFF', { italic: true, bold: true, maxLines: 1, width: 1240 }), T('{{message}}', 1365, 60, 'Playfair Display', '#F3DC9B', { maxLines: 1, width: 1240 }),
+    T('{{eventDate}}\nat {{eventTime}}', 1470, 76, 'Playfair Display', '#FFFFFF', { bold: true, lineHeight: 1.25, width: 1260 }), T('{{venue}}\n{{address}}\nRSVP {{rsvp}}', 1720, 58, 'Playfair Display', '#F3DC9B', { bold: true, lineHeight: 1.32, width: 1240 }),
+  ],
+}));
+
+/* Happy New Year wishes for every age ------------------------------------------------------- */
+const wish = (idName, name, age, type, o, build) => template(idName, name, 'new-year', age, type, { ...NY, ...o, tags: ['new year', 'greeting card', 'wishes', 'happy new year', ...o.tags] }, build);
+
+wish('new-year-025', 'Little Elephant’s Wish', 'little-ones', 'free', {
+  featured: true, tags: ['baby', 'toddler', 'little kids', 'elephant', 'balloon', 'mint', 'pastel'],
+  description: 'A wishing card with a little elephant holding a balloon, for the smallest ones.',
+  fields: { eventName: 'Happy New Year', personName: 'Ira', year: '2027', message: 'May it be full of cuddles, puddles and giggles.', hostName: 'Love, Auntie Meera' },
+}, () => ({
+  background: { fill: grad(90, '#DDF3EC', '#FFF5E4') },
+  elements: [
+    D('cloud', 280, 270, 380), D('cloud', 1240, 200, 320, { flipX: true }), D('stars', 750, 450, 1500, { opacity: 0.55, colors: { main: '#F2B84B', accent: '#F2B84B' } }),
+    T('{{eventName}}', 400, 180, 'Baloo 2', '#2F8F83', { bold: true, maxLines: 1, lineHeight: 1, width: 1340 }), T('little {{personName}}', 600, 150, 'Caveat', '#E07A5F', { bold: true, maxLines: 1, lineHeight: 1 }), T('{{message}}', 800, 64, 'Baloo 2', '#4A5A63', { bold: true, width: 860, lineHeight: 1.15, maxLines: 2 }),
+    S('ellipse', -250, 1720, 2000, 700, '#A9D8BE'), D('balloon', 250, 1400, 250, { colors: { main: '#F28482' } }), D('balloon', 400, 1310, 210, { angle: 6, colors: { main: '#F6BD60' } }), D('elephant', 830, 1530, 860, { colors: { main: '#9DB4C8', dark: '#6F8AA3', accent: '#F28482', gold: '#F6BD60' } }), T('{{hostName}}, {{year}}', 1935, 60, 'Baloo 2', '#1F5F57', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+wish('new-year-026', 'A Roar-some Year', 'little-ones', 'free', {
+  tags: ['toddler', 'little kids', 'dinosaur', 'party hat', 'green', 'fun'],
+  description: 'A dinosaur in a party hat wishes little ones a roar-some new year.',
+  fields: { eventName: 'Have a roar-some', year: '2027', message: 'Stomp, chomp and have the best year yet!', hostName: 'Big hugs from Uncle Ben' },
+}, () => ({
+  background: { fill: grad(90, '#FFF3C9', '#D9F0D0') },
+  elements: [
+    D('confetti', 750, 450, 1500, { opacity: 0.25 }), T('{{eventName}}', 250, 150, 'Baloo 2', '#E4572E', { bold: true, maxLines: 1, lineHeight: 1, width: 1340 }), T('{{year}}', 370, 480, 'Baloo 2', '#2F7D5B', { bold: true, maxLines: 1, lineHeight: 1 }), T('{{message}}', 870, 62, 'Baloo 2', '#3A4B3F', { bold: true, maxLines: 1, width: 1340 }),
+    D('hills', 750, 1810, 1560, { colors: { light: '#C7E5B4', main: '#96CB92', dark: '#63AC76', accent: '#3F8A5C' } }), D('dinosaur', 760, 1440, 1060), D('party-hat', 432, 1100, 200, { angle: -12, colors: { main: '#EF476F' } }), T('{{hostName}}', 1950, 60, 'Baloo 2', '#FFFFFF', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+wish('new-year-027', 'Snow Much Fun Ahead', 'kids', 'free', {
+  tags: ['kids', 'children', 'snowman', 'snow', 'blue', 'funny'],
+  description: 'A snowman with a snowy joke for children who like a giggle.',
+  fields: { eventName: 'Happy New Year!', year: '2027', message: 'There is snow much fun ahead', personName: 'Noah', hostName: 'From your friend Ravi' },
+}, () => ({
+  background: { fill: grad(90, '#3C8DCB', '#BFE3F7') },
+  elements: [
+    D('snowfall', 750, 450, 1500, { opacity: 0.5 }), D('snowfall', 750, 1350, 1500, { flipX: true, opacity: 0.8 }), T('{{eventName}}', 190, 190, 'Fredoka', '#FFFFFF', { bold: true, maxLines: 1, lineHeight: 1, width: 1360 }), T('{{message}}', 420, 92, 'Fredoka', '#14406B', { bold: true, maxLines: 1, width: 1360 }),
+    S('ellipse', -300, 1660, 2100, 800, '#FFFFFF'), D('snowman', 750, 1220, 960), T('For {{personName}}', 1810, 86, 'Fredoka', '#D6334A', { bold: true, maxLines: 1 }), T('{{hostName}}, {{year}}', 1935, 58, 'Fredoka', '#14406B', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+wish('new-year-028', 'Out of This World', 'kids', 'premium', {
+  tags: ['kids', 'children', 'space', 'planet', 'rocket', 'moon', 'purple'],
+  description: 'Planets and a rocket circling a big bright year, for curious children.',
+  fields: { eventName: 'Happy New Year', year: '2027', message: 'You are out of this world. Keep exploring!', hostName: 'Love, Mum and Dad' },
+}, () => ({
+  background: { fill: glow('#5B3A9E', '#1B1147') },
+  elements: [
+    D('stars', 750, 500, 1500, { opacity: 0.9 }), D('stars', 750, 1550, 1500, { flipX: true, opacity: 0.6 }), D('planet', 370, 390, 560), D('planet', 1210, 700, 260, { angle: 20, colors: { main: '#7BDFF2', dark: '#3FA7C4', accent: '#FF9EC4' } }), D('rocket', 1120, 340, 250, { angle: 32 }),
+    T('{{eventName}}', 850, 150, 'Righteous', '#7BDFF2', { maxLines: 1, width: 1340 }), T('{{year}}', 980, 530, 'Righteous', grad(90, '#FFD166', '#FF7A59'), { maxLines: 1, lineHeight: 1, width: 1400 }), T('{{message}}', 1560, 68, 'Fredoka', '#FFFFFF', { bold: true, width: 860, maxLines: 2, lineHeight: 1.25 }), T('{{hostName}}', 1880, 62, 'Fredoka', '#FFD166', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+wish('new-year-029', 'Now Playing', 'teens', 'free', {
+  featured: true, tags: ['teens', 'teenagers', 'music', 'playlist', 'gradient', 'purple', 'modern'],
+  description: 'The new year as the next song in a music player, for a teenager’s chat.',
+  fields: { eventName: 'Happy New Year', year: '2027', tagline: 'Now playing', message: 'No skips this year.', hostName: 'From your favourite cousin' },
+}, () => ({
+  background: { fill: grad(60, '#FF4F9A', '#7A3FF2', '#1C1B4B') },
+  elements: [
+    S('rounded', 170, 170, 1160, 1760, '#14122E', { radius: 90, opacity: 0.86 }), caps('{{tagline}}', 260, 46, 'Poppins', '#FF9ECF', { bold: true, maxLines: 1, width: 960 }), S('rounded', 290, 380, 920, 760, grad(45, '#FFC24B', '#FF4F9A', '#7A3FF2'), { radius: 60 }), T('{{year}}', 560, 400, 'Bebas Neue', '#FFFFFF', { maxLines: 1, lineHeight: 1, width: 880 }),
+    T('{{eventName}}', 1200, 100, 'Poppins', '#FFFFFF', { x: 290, width: 920, align: 'left', bold: true, maxLines: 1 }), T('{{message}}', 1345, 56, 'Poppins', '#C9C3F5', { x: 290, width: 920, align: 'left', maxLines: 1 }),
+    S('rounded', 290, 1485, 920, 18, '#4B4780', { radius: 9 }), S('rounded', 290, 1485, 70, 18, '#FF4F9A', { radius: 9 }), S('ellipse', 340, 1472, 44, 44, '#FFFFFF'), S('ellipse', 670, 1560, 160, 160, '#FFFFFF'), S('triangle', 722, 1602, 74, 76, '#14122E', { angle: 90 }),
+    ...[[470, -90], [990, 90]].flatMap(([x, d]) => [S('triangle', x - 48, 1612, 56, 56, '#FFFFFF', { angle: d }), S('triangle', x - 8, 1612, 56, 56, '#FFFFFF', { angle: d })]), T('{{hostName}}', 1790, 48, 'Poppins', '#FF9ECF', { bold: true, maxLines: 1, width: 960 }),
+  ],
+}));
+
+wish('new-year-030', 'Main Character Energy', 'teens', 'free', {
+  tags: ['teens', 'teenagers', 'typography', 'checkerboard', 'retro', 'lime', 'bold'],
+  description: 'Loud letters, puffy flowers and a cheeky wish for a teenager.',
+  fields: { eventName: 'Happy New Year', year: '2027', message: 'Main character energy, all twelve months.', hostName: 'xo, Tia' },
+}, () => ({
+  background: { fill: '#C8F25C' },
+  elements: [
+    ...Array.from({ length: 20 }, (_, i) => S('rect', (i % 10) * 150, i < 10 ? (i % 2) * 110 : 1880 + (i % 2) * 110, 150, 110, '#1E1B22')),
+    T('{{eventName}}', 330, 330, 'Bebas Neue', '#1E1B22', { width: 1320, lineHeight: 0.92, maxLines: 2 }), S('burst', 330, 1000, 840, 560, '#FF5FA8'), T('{{year}}', 1165, 230, 'Righteous', '#FFFFFF', { maxLines: 1, lineHeight: 1, width: 780 }),
+    D('puffy-flower', 230, 1060, 270, { angle: -12, colors: { main: '#A78BFA', dark: '#7C5CE0' } }), D('puffy-flower', 1290, 1430, 250, { angle: 10, colors: { main: '#FF8C42', dark: '#D9661E', accent: '#FFF3B0' } }),
+    T('{{message}}', 1620, 62, 'Poppins', '#1E1B22', { bold: true, width: 1100, maxLines: 1 }), T('{{hostName}}', 1735, 90, 'Caveat', '#1E1B22', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+wish('new-year-031', 'Shine On', 'young-adults', 'premium', {
+  featured: true, tags: ['young adults', 'friends', 'disco ball', 'sparkle', 'pink', 'glam'],
+  description: 'A mirror ball scattering light, for the friend who is first on the dance floor.',
+  fields: { eventName: 'Shine on', year: '2027', message: 'Happy New Year to the one who lights up every room.', hostName: 'Love always, Maya' },
+}, () => ({
+  background: { fill: grad(90, '#F7B7CF', '#E76F9B', '#8E2F6B') },
+  elements: [
+    D('sunburst', 750, 700, 2300, { opacity: 0.16, colors: { main: '#FFFFFF' } }), D('glitter-dust', 750, 500, 1500, { opacity: 0.75 }), D('glitter-dust', 750, 1600, 1500, { flipX: true, opacity: 0.5 }), D('disco-ball', 750, 530, 740, { colors: { main: '#F2D3E2', dark: '#B56A95', accent: '#FFFFFF', stem: '#FFFFFF' } }), D('sparkle', 340, 420, 220), D('sparkle', 1190, 960, 260),
+    T('{{eventName}}', 1140, 300, 'Great Vibes', '#FFFFFF', { maxLines: 1, lineHeight: 1.05, width: 1300 }), T('{{year}}', 1465, 170, 'Abril Fatface', '#FFE3A1', { maxLines: 1, lineHeight: 1 }), T('{{message}}', 1680, 60, 'Poppins', '#FFFFFF', { bold: true, width: 1020, maxLines: 2, lineHeight: 1.3 }), T('{{hostName}}', 1905, 54, 'Poppins', '#FFE3A1', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+wish('new-year-032', 'Fresh Starts', 'young-adults', 'free', {
+  tags: ['young adults', 'friends', 'botanical', 'tropical', 'green', 'fresh', 'modern'],
+  description: 'Big green leaves around a calm wish for new jobs, new homes and new beginnings.',
+  fields: { eventName: 'Here’s to fresh starts', year: '2027', message: 'Happy New Year! May all you have planted begin to bloom.', hostName: 'Cheering for you, Arjun' },
+}, () => ({
+  background: { fill: '#F7F4EA' },
+  elements: [
+    corner('tropical-corner', 'tl', 800, 60), corner('tropical-corner', 'br', 800, 60), S('ellipse', 190, 460, 1120, 1120, '#FFFFFF', { opacity: 0.93 }), T('{{year}}', 610, 110, 'Jost', '#E4572E', { bold: true, letterSpacing: 200, maxLines: 1 }),
+    T('{{eventName}}', 740, 155, 'DM Serif Display', '#0F4F3A', { width: 960, maxLines: 2, lineHeight: 1.05 }), T('{{message}}', 1170, 56, 'Jost', '#33443C', { width: 820, maxLines: 3, lineHeight: 1.3 }), T('{{hostName}}', 1390, 50, 'Jost', '#E4572E', { bold: true, width: 640, maxLines: 1 }),
+  ],
+}));
+
+wish('new-year-033', 'Midnight Gold', 'adults', 'premium', {
+  featured: true, tags: ['adults', 'colleagues', 'fireworks', 'black', 'gold', 'elegant', 'formal'],
+  description: 'Gold fireworks on black, a formal wish for colleagues, clients and friends.',
+  fields: { eventName: 'Happy New Year', year: '2027', message: 'Wishing you health, success and time for the people you love.', hostName: 'With warm regards, Elena and David' },
+}, () => ({
+  background: { fill: glow('#26221A', '#0C0B09') },
+  elements: [
+    D('fireworks', 480, 470, 940, { colors: { main: '#F3DC9B', dark: '#C99A45', accent: '#FFF6DC' } }), D('fireworks', 1130, 620, 720, { flipX: true, opacity: 0.8, colors: { main: '#C99A45', dark: '#F6E3AC', accent: '#B8893B' } }), D('glitter-dust', 750, 1650, 1500, { opacity: 0.22, colors: { main: '#F3DC9B', accent: '#C99A45' } }), B('line', 60, '#C99A45', 4),
+    T('{{eventName}}', 1010, 230, 'Pinyon Script', GOLD, { maxLines: 1, lineHeight: 1.15, width: 1300 }), T('{{year}}', 1280, 190, 'Cinzel', GOLD, { maxLines: 1, lineHeight: 1.1 }), D('divider', 750, 1540, 560, { colors: { main: '#C99A45' } }), T('{{message}}', 1610, 62, 'Cormorant Garamond', '#FFFFFF', { bold: true, italic: true, width: 900, maxLines: 2, lineHeight: 1.25 }), T('{{hostName}}', 1840, 54, 'Cormorant Garamond', '#F3DC9B', { bold: true, maxLines: 1 }),
+  ],
+}));
+
+wish('new-year-034', 'Winter Blooms', 'adults', 'free', {
+  tags: ['adults', 'couples', 'colleagues', 'floral', 'anemone', 'blue', 'white', 'classic'],
+  description: 'White anemones and soft blue leaves around a quiet, classic wish.',
+  fields: { eventName: 'Wishing you a beautiful New Year', year: '2027', message: 'Thank you for your kindness in the year gone by.', hostName: 'Sofia and James' },
+}, () => ({
+  background: { fill: '#F4F7FA' },
+  elements: [
+    B('double', 70, '#8CA0BC', 5), corner('anemone-corner', 'tr', 780, 30), corner('anemone-corner', 'bl', 780, 30), T('{{eventName}}', 680, 160, 'Cormorant Garamond', '#24385C', { bold: true, width: 860, maxLines: 3, lineHeight: 1.05 }), T('{{year}}', 1262, 100, 'Cinzel', '#6C82A8', { bold: true, letterSpacing: 160, maxLines: 1 }),
+    T('{{message}}', 1430, 60, 'Cormorant Garamond', '#33435E', { bold: true, italic: true, x: 600, width: 740, maxLines: 2, lineHeight: 1.25 }), T('{{hostName}}', 1625, 66, 'Cormorant Garamond', '#24385C', { bold: true, x: 640, width: 700, maxLines: 1 }),
+  ],
+}));
+
+wish('new-year-035', 'From Our Home to Yours', 'families', 'free', {
+  featured: true, tags: ['family', 'neighbours', 'village', 'snow', 'fireworks', 'night', 'all ages'],
+  description: 'Fireworks over a snowy village, a wish from one family to another.',
+  fields: { eventName: 'Happy New Year', year: '2027', tagline: 'From our home to yours', message: 'May your table be full and your door always open.', hostName: 'The Fernandes family' },
+}, () => ({
+  background: { fill: grad(90, '#13183F', '#3A3F82', '#C98AA6') },
+  elements: [
+    D('stars', 750, 450, 1500, { opacity: 0.6 }), D('fireworks', 360, 330, 640), D('fireworks', 1170, 360, 640, { flipX: true, colors: { main: '#FF9EC4', dark: '#FFD166', accent: '#A8E6CF' } }), T('{{tagline}}', 590, 96, 'Caveat', '#FFE3A1', { bold: true, maxLines: 1 }), T('{{eventName}} {{year}}', 705, 178, 'Abril Fatface', '#FFFFFF', { width: 1240, maxLines: 2, lineHeight: 1.06 }), T('{{message}}', 1130, 56, 'Josefin Sans', '#FFFFFF', { bold: true, maxLines: 1, width: 1340 }),
+    D('snowy-village', 750, 1680, 1510), T('{{hostName}}', 1975, 62, 'Abril Fatface', '#22386A', { maxLines: 1 }),
+  ],
+}));
+
+wish('new-year-036', 'Nav Varsh Mangalmay', 'families', 'premium', {
+  tags: ['family', 'hindi', 'nav varsh', 'indian', 'diya', 'marigold', 'mandala', 'maroon', 'all ages'],
+  description: 'Diyas, marigolds and a gold mandala with a family wish in Hindi and English.',
+  fields: { eventName: 'Happy New Year', year: '2027', message: 'May every room of your home be filled with light, laughter and good health.', hostName: 'The Agarwal family' },
+}, () => ({
+  background: { fill: glow('#A3222F', '#5B0F22') },
+  elements: [
+    D('mandala-line', 750, 800, 1300, { opacity: 0.35, colors: { main: '#F2C14E' } }), D('marigold-string', 100, 380, 220), D('marigold-string', 1400, 380, 220), T('नव वर्ष\nमंगलमय हो', 430, 215, 'Rozha One', '#FFD98A', { width: 1060, maxLines: 2, lineHeight: 1.12 }), T('{{eventName}} {{year}}', 1010, 92, 'Rozha One', '#FFFFFF', { maxLines: 1, width: 1160 }), T('{{message}}', 1160, 58, 'Poppins', '#FFE9CC', { width: 1100, maxLines: 2, lineHeight: 1.3 }),
+    D('diya', 750, 1580, 440), D('diya', 370, 1660, 290), D('diya', 1130, 1660, 290), T('{{hostName}}', 1870, 72, 'Rozha One', '#FFD98A', { maxLines: 1 }),
+  ],
+}));
+
+wish('new-year-037', 'Calm Seas, Sunny Days', 'seniors', 'free', {
+  featured: true, tags: ['seniors', 'grandparents', 'sailboat', 'sea', 'sunrise', 'large print', 'blue'],
+  description: 'A sailboat at sunrise with large clear words, for someone who has earned calm seas.',
+  fields: { eventName: 'Happy New Year', personName: 'Grandpa', year: '2027', message: 'Wishing you calm seas, sunny days and plenty of good stories.', hostName: 'With love from all of us' },
+}, () => ({
+  background: { fill: grad(90, '#FFF3DC', '#FBD6B0') },
+  elements: [
+    T('{{eventName}},\n{{personName}}', 170, 200, 'Playfair Display', '#184A63', { bold: true, width: 1360, maxLines: 2, lineHeight: 1.15 }), T('{{message}}', 700, 78, 'Playfair Display', '#2B3A42', { bold: true, width: 1200, maxLines: 3, lineHeight: 1.3 }), D('sailboat', 750, 1500, 1500), S('rect', 0, 1930, 1500, 170, '#184A63'), T('{{hostName}}, {{year}}', 1965, 74, 'Playfair Display', '#FFFFFF', { bold: true, maxLines: 1, width: 1360 }),
+  ],
+}));
+
+wish('new-year-038', 'With Love and Respect', 'seniors', 'premium', {
+  tags: ['seniors', 'grandparents', 'elders', 'hindi', 'nav varsh', 'indian', 'lotus', 'peacock', 'large print', 'teal'],
+  description: 'Lotus and peacock feathers with large words in Hindi and English, for the elders of the family.',
+  fields: { eventName: 'Happy New Year', personName: 'Dada ji and Dadi ji', year: '2027', message: 'Your blessings are the best start to our year.', hostName: 'With love, Kavya and Rohan' },
+}, () => ({
+  background: { fill: '#FFF8E8', pattern: { id: 'buti', color: '#0E7C7B', scale: 1.2, opacity: 0.1 } },
+  elements: [
+    B('palace', 60, '#C99A45', 6), D('peacock-feather', 330, 500, 165, { angle: -14 }), D('peacock-feather', 1170, 500, 165, { angle: 14, flipX: true }), D('lotus', 750, 480, 560), T('नव वर्ष की\nहार्दिक शुभकामनाएँ', 720, 150, 'Rozha One', '#A3222F', { width: 1120, maxLines: 2, lineHeight: 1.2 }), T('{{eventName}} {{year}}', 1110, 104, 'Rozha One', '#0B5563', { maxLines: 1, width: 1160 }),
+    T('{{personName}}', 1285, 100, 'Rozha One', '#A3222F', { maxLines: 1, width: 1160 }), T('{{message}}', 1440, 76, 'Playfair Display', '#2B3A42', { bold: true, width: 1080, maxLines: 2, lineHeight: 1.3 }), T('{{hostName}}', 1720, 72, 'Playfair Display', '#0B5563', { bold: true, italic: true, maxLines: 1, width: 1160 }),
   ],
 }));

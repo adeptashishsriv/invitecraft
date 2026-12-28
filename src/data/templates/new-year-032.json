@@ -1,0 +1,145 @@
+{
+  "id": "new-year-032",
+  "name": "Fresh Starts",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "young-adults",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Big green leaves around a calm wish for new jobs, new homes and new beginnings.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "young adults",
+    "friends",
+    "botanical",
+    "tropical",
+    "green",
+    "fresh",
+    "modern"
+  ],
+  "featured": false,
+  "rank": -15,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Here’s to fresh starts"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Happy New Year! May all you have planted begin to bloom."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Cheering for you, Arjun"
+    }
+  ],
+  "background": {
+    "fill": "#F7F4EA"
+  },
+  "elements": [
+    {
+      "id": "tropical-corner-1",
+      "type": "decoration",
+      "asset": "tropical-corner",
+      "x": -60,
+      "y": -60,
+      "width": 800,
+      "height": 800,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "tropical-corner-2",
+      "type": "decoration",
+      "asset": "tropical-corner",
+      "x": 760,
+      "y": 1360,
+      "width": 800,
+      "height": 800,
+      "flipX": true,
+      "flipY": true
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 190,
+      "y": 460,
+      "width": 1120,
+      "height": 1120,
+      "fill": "#FFFFFF",
+      "opacity": 0.93
+    },
+    {
+      "bold": true,
+      "letterSpacing": 200,
+      "maxLines": 1,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{year}}",
+      "x": 150,
+      "y": 610,
+      "width": 1200,
+      "fontFamily": "Jost",
+      "fontSize": 110,
+      "fill": "#E4572E"
+    },
+    {
+      "width": 960,
+      "maxLines": 2,
+      "lineHeight": 1.05,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 270,
+      "y": 740,
+      "fontFamily": "DM Serif Display",
+      "fontSize": 155,
+      "fill": "#0F4F3A"
+    },
+    {
+      "width": 820,
+      "maxLines": 3,
+      "lineHeight": 1.3,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 340,
+      "y": 1170,
+      "fontFamily": "Jost",
+      "fontSize": 56,
+      "fill": "#33443C"
+    },
+    {
+      "bold": true,
+      "width": 640,
+      "maxLines": 1,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 430,
+      "y": 1390,
+      "fontFamily": "Jost",
+      "fontSize": 50,
+      "fill": "#E4572E"
+    }
+  ]
+}

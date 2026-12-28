@@ -1,0 +1,254 @@
+{
+  "id": "new-year-005",
+  "name": "Teddy’s Noon Countdown",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "little-ones",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A teddy with balloons counts down to noon, for guests who nap at midnight.",
+  "tags": [
+    "new year",
+    "nye",
+    "toddler",
+    "little kids",
+    "teddy",
+    "balloons",
+    "noon",
+    "pastel",
+    "daytime"
+  ],
+  "featured": true,
+  "rank": 12,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy Noon Year!"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "We count down at noon, then it is nap time"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "11:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Rosie and Sam’s house"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "12 Maple Close, Burnaby"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Rosie, 604 555 0151"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FFF6E5"
+        },
+        {
+          "offset": 1,
+          "color": "#FFE3DA"
+        }
+      ]
+    },
+    "pattern": {
+      "id": "confetti-dots",
+      "color": "#F2A7A0",
+      "scale": 1.2,
+      "opacity": 0.28
+    }
+  },
+  "elements": [
+    {
+      "id": "bunting-1",
+      "type": "decoration",
+      "asset": "bunting",
+      "x": -20,
+      "y": -19,
+      "width": 1540,
+      "height": 339,
+      "colors": {
+        "main": "#F28482",
+        "dark": "#84C5D9",
+        "accent": "#F6BD60",
+        "leaf": "#8CC9A1"
+      }
+    },
+    {
+      "bold": true,
+      "lineHeight": 0.95,
+      "maxLines": 2,
+      "width": 1300,
+      "id": "text-2",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 100,
+      "y": 350,
+      "fontFamily": "Baloo 2",
+      "fontSize": 190,
+      "fill": "#D65A6A"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1280,
+      "id": "text-3",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 110,
+      "y": 768,
+      "fontFamily": "Baloo 2",
+      "fontSize": 60,
+      "fill": "#5A4A63"
+    },
+    {
+      "id": "shape-4",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 230,
+      "y": 870,
+      "width": 1040,
+      "height": 420,
+      "fill": "#FFFFFF",
+      "radius": 60,
+      "opacity": 0.94
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventDate}}\n{{eventTime}}",
+      "x": 150,
+      "y": 905,
+      "width": 1200,
+      "fontFamily": "Baloo 2",
+      "fontSize": 62,
+      "fill": "#D65A6A"
+    },
+    {
+      "width": 980,
+      "lineHeight": 1.12,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}",
+      "x": 260,
+      "y": 1065,
+      "fontFamily": "Baloo 2",
+      "fontSize": 50,
+      "fill": "#5A4A63"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 980,
+      "id": "text-7",
+      "type": "text",
+      "text": "RSVP {{rsvp}}",
+      "x": 260,
+      "y": 1196,
+      "fontFamily": "Baloo 2",
+      "fontSize": 46,
+      "fill": "#3F7F95"
+    },
+    {
+      "id": "shape-8",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": -200,
+      "y": 1880,
+      "width": 1900,
+      "height": 520,
+      "fill": "#BFE3CF"
+    },
+    {
+      "id": "balloons-9",
+      "type": "decoration",
+      "asset": "balloons",
+      "x": 870,
+      "y": 1249,
+      "width": 520,
+      "height": 702,
+      "colors": {
+        "main": "#F28482",
+        "dark": "#84C5D9",
+        "accent": "#F6BD60",
+        "light": "#F8C9C4",
+        "leaf": "#8CC9A1"
+      }
+    },
+    {
+      "id": "teddy-10",
+      "type": "decoration",
+      "asset": "teddy",
+      "x": 330,
+      "y": 1346,
+      "width": 560,
+      "height": 689,
+      "colors": {
+        "ribbon": "#F28482"
+      }
+    },
+    {
+      "id": "party-hat-11",
+      "type": "decoration",
+      "asset": "party-hat",
+      "x": 505,
+      "y": 1259,
+      "width": 190,
+      "height": 253,
+      "angle": -8,
+      "colors": {
+        "main": "#84C5D9",
+        "dark": "#4F9DB5",
+        "accent": "#F6BD60"
+      }
+    },
+    {
+      "id": "gift-12",
+      "type": "decoration",
+      "asset": "gift",
+      "x": 125,
+      "y": 1764,
+      "width": 230,
+      "height": 252,
+      "angle": -6,
+      "colors": {
+        "main": "#F6BD60",
+        "dark": "#DF9A33",
+        "accent": "#F28482"
+      }
+    }
+  ]
+}

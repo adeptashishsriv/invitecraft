@@ -1,0 +1,253 @@
+{
+  "id": "new-year-008",
+  "name": "Three, Two, One, Lift-Off",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "kids",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A rocket on the launch pad and a big 3, 2, 1 for young astronauts.",
+  "tags": [
+    "new year",
+    "nye",
+    "kids",
+    "children",
+    "rocket",
+    "space",
+    "countdown",
+    "orange",
+    "blue"
+  ],
+  "featured": true,
+  "rank": 9,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Blast off into the New Year"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "18:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Mission Control"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "45 Comet Street, Surrey"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0128"
+    },
+    {
+      "key": "note",
+      "label": "Note",
+      "type": "text",
+      "value": "Lift-off at 8 PM sharp"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#12235C"
+        },
+        {
+          "offset": 0.5,
+          "color": "#2A4FA3"
+        },
+        {
+          "offset": 1,
+          "color": "#F28B50"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "stars-1",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": 30,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.8
+    },
+    {
+      "id": "planet-2",
+      "type": "decoration",
+      "asset": "planet",
+      "x": 1020,
+      "y": 142,
+      "width": 380,
+      "height": 257,
+      "colors": {
+        "main": "#7BDFF2",
+        "dark": "#3FA7C4"
+      }
+    },
+    {
+      "x": 110,
+      "width": 320,
+      "lineHeight": 1,
+      "maxLines": 1,
+      "id": "text-3",
+      "type": "text",
+      "text": "3",
+      "y": 120,
+      "fontFamily": "Righteous",
+      "fontSize": 420,
+      "fill": "#FFD166"
+    },
+    {
+      "x": 390,
+      "width": 320,
+      "lineHeight": 1,
+      "maxLines": 1,
+      "id": "text-4",
+      "type": "text",
+      "text": "2",
+      "y": 330,
+      "fontFamily": "Righteous",
+      "fontSize": 420,
+      "fill": "#FF9F6B"
+    },
+    {
+      "x": 640,
+      "width": 260,
+      "lineHeight": 1,
+      "maxLines": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "1",
+      "y": 540,
+      "fontFamily": "Righteous",
+      "fontSize": 420,
+      "fill": "#FF6B8B"
+    },
+    {
+      "id": "shape-6",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": -200,
+      "y": 1830,
+      "width": 1900,
+      "height": 700,
+      "fill": "#1B2A66"
+    },
+    {
+      "id": "cloud-7",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 720,
+      "y": 1686,
+      "width": 420,
+      "height": 228,
+      "colors": {
+        "main": "#FFE3C9"
+      }
+    },
+    {
+      "id": "cloud-8",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 1070,
+      "y": 1675,
+      "width": 460,
+      "height": 250,
+      "flipX": true,
+      "colors": {
+        "main": "#FFF1E0"
+      }
+    },
+    {
+      "id": "rocket-9",
+      "type": "decoration",
+      "asset": "rocket",
+      "x": 870,
+      "y": 820,
+      "width": 520,
+      "height": 941
+    },
+    {
+      "x": 110,
+      "width": 780,
+      "align": "left",
+      "lineHeight": 1.02,
+      "maxLines": 3,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 1010,
+      "fontFamily": "Righteous",
+      "fontSize": 120,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 110,
+      "width": 760,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.25,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{eventDate}}\n{{eventTime}}",
+      "y": 1430,
+      "fontFamily": "Jost",
+      "fontSize": 56,
+      "fill": "#FFD166"
+    },
+    {
+      "x": 110,
+      "width": 720,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.25,
+      "id": "text-12",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}",
+      "y": 1590,
+      "fontFamily": "Jost",
+      "fontSize": 50,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1280,
+      "id": "text-13",
+      "type": "text",
+      "text": "{{note}}. RSVP {{rsvp}}",
+      "x": 110,
+      "y": 1950,
+      "fontFamily": "Jost",
+      "fontSize": 52,
+      "fill": "#FFFFFF"
+    }
+  ]
+}

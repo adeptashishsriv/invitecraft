@@ -1,0 +1,153 @@
+{
+  "id": "new-year-019",
+  "name": "First Pancakes of the Year",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "families",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A tall stack of pancakes for a slow family brunch on 1 January.",
+  "tags": [
+    "new year",
+    "new year’s day",
+    "family",
+    "brunch",
+    "pancakes",
+    "all ages",
+    "cream",
+    "cosy"
+  ],
+  "featured": true,
+  "rank": -2,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "New Year’s Day Brunch"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Come as you are. Slippers welcome."
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2028-01-01"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "10:30"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "The Moreau family"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "22 Hearth Street, New Westminster"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0181"
+    }
+  ],
+  "background": {
+    "fill": "#FFF4DF",
+    "pattern": {
+      "id": "gingham",
+      "color": "#E9A15B",
+      "scale": 1.4,
+      "opacity": 0.16
+    }
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 100,
+      "y": 110,
+      "width": 1300,
+      "height": 1060,
+      "fill": "#FFFDF7",
+      "radius": 70,
+      "stroke": "#D98A3A",
+      "strokeWidth": 6
+    },
+    {
+      "lineHeight": 1.02,
+      "maxLines": 2,
+      "width": 1180,
+      "id": "text-2",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 160,
+      "y": 180,
+      "fontFamily": "Rozha One",
+      "fontSize": 190,
+      "fill": "#A84F12"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1180,
+      "id": "text-3",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 160,
+      "y": 642,
+      "fontFamily": "Caveat",
+      "fontSize": 66,
+      "fill": "#5D4430"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1180,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}",
+      "x": 160,
+      "y": 758,
+      "fontFamily": "Jost",
+      "fontSize": 58,
+      "fill": "#A84F12"
+    },
+    {
+      "width": 1180,
+      "lineHeight": 1.35,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{hostName}}\n{{address}}\nRSVP {{rsvp}}",
+      "x": 160,
+      "y": 840,
+      "fontFamily": "Jost",
+      "fontSize": 54,
+      "fill": "#5D4430"
+    },
+    {
+      "id": "pancakes-6",
+      "type": "decoration",
+      "asset": "pancakes",
+      "x": 140,
+      "y": 1190,
+      "width": 1220,
+      "height": 901
+    }
+  ]
+}

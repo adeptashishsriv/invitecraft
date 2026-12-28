@@ -1,0 +1,231 @@
+{
+  "id": "new-year-012",
+  "name": "Glow Till Twelve",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "teens",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Neon rings and glitter for a glow party that lights up at midnight.",
+  "tags": [
+    "new year",
+    "nye",
+    "teens",
+    "teenagers",
+    "neon",
+    "glow party",
+    "dance",
+    "pink",
+    "dark",
+    "music"
+  ],
+  "featured": false,
+  "rank": 5,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Glow Party"
+    },
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "New Year’s Eve"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Wear white. We bring the glow sticks."
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "20:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Eastside Youth Centre"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "510 Fraser Street, Vancouver"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "glow@example.com"
+    }
+  ],
+  "background": {
+    "fill": "#0C0618"
+  },
+  "elements": [
+    {
+      "id": "soft-light-1",
+      "type": "decoration",
+      "asset": "soft-light",
+      "x": -200,
+      "y": -100,
+      "width": 1240,
+      "height": 1240,
+      "colors": {
+        "main": "#FF2FA0"
+      },
+      "opacity": 0.4
+    },
+    {
+      "id": "soft-light-2",
+      "type": "decoration",
+      "asset": "soft-light",
+      "x": 480,
+      "y": 280,
+      "width": 1240,
+      "height": 1240,
+      "colors": {
+        "main": "#25C9FF"
+      },
+      "opacity": 0.35
+    },
+    {
+      "id": "glitter-dust-3",
+      "type": "decoration",
+      "asset": "glitter-dust",
+      "x": 0,
+      "y": 50,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.5
+    },
+    {
+      "id": "glitter-dust-4",
+      "type": "decoration",
+      "asset": "glitter-dust",
+      "x": 0,
+      "y": 1150,
+      "width": 1500,
+      "height": 900,
+      "flipX": true,
+      "opacity": 0.3
+    },
+    {
+      "id": "shape-5",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 170,
+      "y": 260,
+      "width": 1160,
+      "height": 1160,
+      "fill": "rgba(255,255,255,0)",
+      "stroke": "#FF2FA0",
+      "strokeWidth": 12
+    },
+    {
+      "id": "shape-6",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 215,
+      "y": 305,
+      "width": 1070,
+      "height": 1070,
+      "fill": "rgba(255,255,255,0)",
+      "stroke": "#25C9FF",
+      "strokeWidth": 12
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 260,
+      "y": 350,
+      "width": 980,
+      "height": 980,
+      "fill": "rgba(255,255,255,0)",
+      "stroke": "#B6FF3C",
+      "strokeWidth": 12
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 160,
+      "bold": true,
+      "maxLines": 1,
+      "width": 900,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{tagline}}",
+      "x": 300,
+      "y": 560,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 62,
+      "fill": "#B6FF3C"
+    },
+    {
+      "lineHeight": 0.98,
+      "maxLines": 2,
+      "width": 940,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 280,
+      "y": 665,
+      "fontFamily": "Righteous",
+      "fontSize": 225,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1320,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 90,
+      "y": 1500,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 60,
+      "fill": "#FF8FCB"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1320,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}",
+      "x": 90,
+      "y": 1620,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 62,
+      "fill": "#FFFFFF"
+    },
+    {
+      "lineHeight": 1.38,
+      "id": "text-12",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}\n{{rsvp}}",
+      "x": 150,
+      "y": 1725,
+      "width": 1200,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 52,
+      "fill": "#C9F1FF"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "id": "new-year-013",
+  "name": "Midnight Movie Marathon",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "teens",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "An overflowing bucket of popcorn for films until the clock strikes.",
+  "tags": [
+    "new year",
+    "nye",
+    "teens",
+    "teenagers",
+    "movie night",
+    "popcorn",
+    "film",
+    "cinema",
+    "red"
+  ],
+  "featured": false,
+  "rank": 4,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Movie Marathon"
+    },
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "The last films of the year"
+    },
+    {
+      "key": "program",
+      "label": "Programme",
+      "type": "textarea",
+      "value": "6 PM  Something funny\n8 PM  Something scary\n10 PM  You decide"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "18:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Ines and Theo’s place"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "73 Reel Street, Burnaby"
+    },
+    {
+      "key": "note",
+      "label": "Note",
+      "type": "text",
+      "value": "Snacks sorted. Bring a pillow."
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#7A1022"
+        },
+        {
+          "offset": 1,
+          "color": "#B3202E"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "sunburst-1",
+      "type": "decoration",
+      "asset": "sunburst",
+      "x": -600,
+      "y": 150,
+      "width": 2700,
+      "height": 2700,
+      "opacity": 0.13,
+      "colors": {
+        "main": "#FFE8A3"
+      }
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 90,
+      "bold": true,
+      "maxLines": 1,
+      "width": 1300,
+      "id": "text-2",
+      "type": "text",
+      "text": "{{tagline}}",
+      "x": 100,
+      "y": 170,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 54,
+      "fill": "#FFE8A3"
+    },
+    {
+      "lineHeight": 0.94,
+      "maxLines": 2,
+      "width": 1300,
+      "id": "text-3",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 100,
+      "y": 260,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 270,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-4",
+      "type": "shape",
+      "shape": "rect",
+      "x": 180,
+      "y": 830,
+      "width": 1140,
+      "height": 6,
+      "fill": "#FFE8A3"
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.4,
+      "maxLines": 3,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{program}}",
+      "x": 150,
+      "y": 870,
+      "width": 1200,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 66,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-6",
+      "type": "shape",
+      "shape": "rect",
+      "x": 180,
+      "y": 1180,
+      "width": 1140,
+      "height": 6,
+      "fill": "#FFE8A3"
+    },
+    {
+      "id": "popcorn-7",
+      "type": "decoration",
+      "asset": "popcorn",
+      "x": 720,
+      "y": 1214,
+      "width": 700,
+      "height": 853,
+      "angle": 4
+    },
+    {
+      "x": 110,
+      "width": 640,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.3,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{eventDate:weekday}}\n{{eventDate:long}}\nDoors at {{eventTime}}",
+      "y": 1260,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 62,
+      "fill": "#FFE8A3"
+    },
+    {
+      "x": 110,
+      "width": 590,
+      "align": "left",
+      "lineHeight": 1.35,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}",
+      "y": 1540,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 50,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 110,
+      "width": 570,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.3,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{note}}",
+      "y": 1810,
+      "fontFamily": "Josefin Sans",
+      "fontSize": 54,
+      "fill": "#FFE8A3"
+    }
+  ]
+}

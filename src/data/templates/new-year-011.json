@@ -1,0 +1,255 @@
+{
+  "id": "new-year-011",
+  "name": "Next Level",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "teens",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A glowing controller for a gaming night that ends one level up.",
+  "tags": [
+    "new year",
+    "nye",
+    "teens",
+    "teenagers",
+    "gaming",
+    "video games",
+    "neon",
+    "controller",
+    "dark"
+  ],
+  "featured": true,
+  "rank": 6,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Next level"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2028"
+    },
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "Loading"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Tournament, pizza, then the final countdown"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "19:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Kai’s basement"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "204 Pixel Road, Delta"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Text Kai, 604 555 0199"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#0B0B24"
+        },
+        {
+          "offset": 1,
+          "color": "#1B1246"
+        }
+      ]
+    },
+    "pattern": {
+      "id": "grid",
+      "color": "#31E3D8",
+      "scale": 1.4,
+      "opacity": 0.1
+    }
+  },
+  "elements": [
+    {
+      "id": "soft-light-1",
+      "type": "decoration",
+      "asset": "soft-light",
+      "x": 130,
+      "y": 20,
+      "width": 1240,
+      "height": 1240,
+      "colors": {
+        "main": "#FF4FA3"
+      },
+      "opacity": 0.4
+    },
+    {
+      "id": "soft-light-2",
+      "type": "decoration",
+      "asset": "soft-light",
+      "x": -200,
+      "y": 1000,
+      "width": 1000,
+      "height": 1000,
+      "colors": {
+        "main": "#31E3D8"
+      },
+      "opacity": 0.25
+    },
+    {
+      "letterSpacing": 160,
+      "maxLines": 1,
+      "id": "text-3",
+      "type": "text",
+      "text": "{{tagline}} {{year}}",
+      "x": 150,
+      "y": 200,
+      "width": 1200,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 74,
+      "fill": "#31E3D8"
+    },
+    {
+      "id": "shape-4",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 250,
+      "y": 320,
+      "width": 1000,
+      "height": 70,
+      "fill": "#1A1D52",
+      "radius": 35,
+      "stroke": "#31E3D8",
+      "strokeWidth": 6
+    },
+    {
+      "id": "shape-5",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 268,
+      "y": 338,
+      "width": 850,
+      "height": 34,
+      "fill": "#FF4FA3",
+      "radius": 17
+    },
+    {
+      "id": "game-pad-6",
+      "type": "decoration",
+      "asset": "game-pad",
+      "x": 270,
+      "y": 433,
+      "width": 960,
+      "height": 654
+    },
+    {
+      "lineHeight": 1,
+      "maxLines": 1,
+      "width": 1360,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 70,
+      "y": 1120,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 300,
+      "fill": {
+        "type": "linear",
+        "angle": 0,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#31E3D8"
+          },
+          {
+            "offset": 1,
+            "color": "#FF4FA3"
+          }
+        ]
+      }
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1320,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 90,
+      "y": 1430,
+      "fontFamily": "Jost",
+      "fontSize": 58,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1320,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}",
+      "x": 90,
+      "y": 1560,
+      "fontFamily": "Jost",
+      "fontSize": 64,
+      "fill": "#FFD84D"
+    },
+    {
+      "lineHeight": 1.3,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}",
+      "x": 150,
+      "y": 1665,
+      "width": 1200,
+      "fontFamily": "Jost",
+      "fontSize": 52,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{rsvp}}",
+      "x": 150,
+      "y": 1860,
+      "width": 1200,
+      "fontFamily": "Jost",
+      "fontSize": 54,
+      "fill": "#7CFF6B"
+    }
+  ]
+}

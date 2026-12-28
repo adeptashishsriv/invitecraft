@@ -1,0 +1,219 @@
+{
+  "id": "new-year-014",
+  "name": "Rooftop Fizz",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "young-adults",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Bright drinks over a sunset skyline for friends on a rooftop.",
+  "tags": [
+    "new year",
+    "nye",
+    "young adults",
+    "twenties",
+    "cocktails",
+    "mocktails",
+    "rooftop",
+    "sunset",
+    "coral",
+    "modern"
+  ],
+  "featured": true,
+  "rank": 3,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Cheers to what’s next"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "21:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "The Rooftop at Nine"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "9 Water Street, Vancouver"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Bubbles, playlists and the best view of the fireworks"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Lena and Omar, 604 555 0117"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FF9A76"
+        },
+        {
+          "offset": 0.5,
+          "color": "#F2607D"
+        },
+        {
+          "offset": 1,
+          "color": "#5B2A86"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 1120,
+      "y": 90,
+      "width": 310,
+      "height": 310,
+      "fill": "#FFE3A1",
+      "opacity": 0.9
+    },
+    {
+      "id": "skyline-2",
+      "type": "decoration",
+      "asset": "skyline",
+      "x": -30,
+      "y": 1508,
+      "width": 1560,
+      "height": 645,
+      "colors": {
+        "main": "#4A2070",
+        "dark": "#2A1048",
+        "accent": "#FFD166"
+      }
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 2060,
+      "width": 1500,
+      "height": 40,
+      "fill": "#2A1048"
+    },
+    {
+      "id": "mocktail-4",
+      "type": "decoration",
+      "asset": "mocktail",
+      "x": 830,
+      "y": 457,
+      "width": 560,
+      "height": 926,
+      "angle": 6
+    },
+    {
+      "id": "mocktail-5",
+      "type": "decoration",
+      "asset": "mocktail",
+      "x": 505,
+      "y": 592,
+      "width": 470,
+      "height": 777,
+      "angle": -8,
+      "colors": {
+        "main": "#FFD166",
+        "dark": "#FF9A3C",
+        "accent": "#FF7A59",
+        "leaf": "#2F8F6B"
+      }
+    },
+    {
+      "x": 110,
+      "width": 960,
+      "align": "left",
+      "lineHeight": 1,
+      "maxLines": 3,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 150,
+      "fontFamily": "DM Serif Display",
+      "fontSize": 190,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 110,
+      "width": 460,
+      "align": "left",
+      "bold": true,
+      "lineHeight": 1.25,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{eventDate:weekday}}\n{{eventDate:long}}\n{{eventTime}}",
+      "y": 830,
+      "fontFamily": "Poppins",
+      "fontSize": 60,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-8",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 90,
+      "y": 1420,
+      "width": 1320,
+      "height": 285,
+      "fill": "#2A1048",
+      "radius": 50,
+      "opacity": 0.88
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1240,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 130,
+      "y": 1455,
+      "fontFamily": "Poppins",
+      "fontSize": 46,
+      "fill": "#FFE3A1"
+    },
+    {
+      "width": 1240,
+      "lineHeight": 1.45,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{venue}}, {{address}}\nRSVP {{rsvp}}",
+      "x": 130,
+      "y": 1540,
+      "fontFamily": "Poppins",
+      "fontSize": 44,
+      "fill": "#FFFFFF"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "new-year-015",
+  "name": "Side B, Track One",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "young-adults",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A spinning record and seventies stripes for a house party with good music.",
+  "tags": [
+    "new year",
+    "nye",
+    "young adults",
+    "thirties",
+    "vinyl",
+    "record",
+    "retro",
+    "seventies",
+    "music",
+    "house party"
+  ],
+  "featured": false,
+  "rank": 2,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "New Year, New Record"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Bring one song that got you through the year"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "20:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Priya and Tom’s flat"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "18 Groove Lane, Unit 5, Victoria"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "250 555 0136"
+    }
+  ],
+  "background": {
+    "fill": "#FFF1D6"
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 520,
+      "width": 1500,
+      "height": 92,
+      "fill": "#2F6F73"
+    },
+    {
+      "id": "shape-2",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 612,
+      "width": 1500,
+      "height": 92,
+      "fill": "#F2B544"
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 704,
+      "width": 1500,
+      "height": 92,
+      "fill": "#F28B3C"
+    },
+    {
+      "id": "shape-4",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 796,
+      "width": 1500,
+      "height": 92,
+      "fill": "#D4502F"
+    },
+    {
+      "id": "vinyl-5",
+      "type": "decoration",
+      "asset": "vinyl",
+      "x": 260,
+      "y": 210,
+      "width": 980,
+      "height": 980
+    },
+    {
+      "lineHeight": 1,
+      "maxLines": 2,
+      "width": 1340,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 80,
+      "y": 1215,
+      "fontFamily": "Righteous",
+      "fontSize": 185,
+      "fill": "#D4502F"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1320,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 90,
+      "y": 1655,
+      "fontFamily": "Jost",
+      "fontSize": 54,
+      "fill": "#2F6F73"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1320,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}",
+      "x": 90,
+      "y": 1750,
+      "fontFamily": "Jost",
+      "fontSize": 60,
+      "fill": "#1E1B22"
+    },
+    {
+      "lineHeight": 1.35,
+      "width": 1340,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{venue}}, {{address}}\nRSVP {{rsvp}}",
+      "x": 80,
+      "y": 1840,
+      "fontFamily": "Jost",
+      "fontSize": 48,
+      "fill": "#1E1B22"
+    }
+  ]
+}

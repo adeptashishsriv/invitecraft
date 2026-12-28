@@ -1,4 +1,4 @@
-import { Check, Copy, ExternalLink, EyeOff, LoaderCircle, RefreshCw, Send, ShieldCheck, TriangleAlert, Users } from 'lucide-react';
+import { Check, Copy, EyeOff, LoaderCircle, RefreshCw, ShieldCheck, TriangleAlert, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ import { getDesign, getPreferences, setPreferences } from '@/services/storageSer
 import { useAccountStore } from '@/store/accountStore';
 import type { CardDocument } from '@/types';
 import { EffectPicker } from './EffectPicker';
+import { SendCard } from './SendCard';
 
 interface Props {
   open: boolean;
@@ -112,7 +113,6 @@ function Share({ designId, templateId, document, name, save }: Omit<Props, 'open
       toast.error('Copying is blocked in this browser. Select the link and copy it.');
     }
   };
-  const send = () => void navigator.share({ title: name, url: address }).catch(() => undefined);
   const warning = problem && <p role="alert" className="mt-4 flex gap-2.5 rounded-2xl bg-marigold-soft px-4 py-3 text-sm"><TriangleAlert className="size-5 shrink-0 text-[#8a5200]" aria-hidden />{problem}</p>;
 
   const picker = <EffectPicker value={effect} onChange={choose} document={document} sent={Boolean(link)} />;
@@ -142,17 +142,14 @@ function Share({ designId, templateId, document, name, save }: Omit<Props, 'open
             <Button onClick={() => void copy()}>{copied ? <Check /> : <Copy />}{copied ? 'Copied' : 'Copy'}</Button>
           </div>
         </div>
-        <div className="mt-3 flex flex-wrap gap-2.5">
-          {'share' in navigator && <Button variant="secondary" onClick={send}><Send /> Send</Button>}
-          <Button asChild variant="secondary"><a href={address} target="_blank" rel="noreferrer"><ExternalLink /> See what guests see</a></Button>
-        </div>
-        {picker}
         {changed && (
           <div className="mt-5 rounded-2xl bg-marigold-soft p-4 text-sm">
             <p>You changed this card after sharing it. The link still shows the earlier version.</p>
             <Button size="sm" className="mt-3" disabled={busy !== null} onClick={() => void make('The link now shows your latest card')}>{busy === 'make' ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}{busy === 'make' ? 'Updating' : 'Update link'}</Button>
           </div>
         )}
+        {picker}
+        <SendCard link={link} effect={effect} name={name} />
         {warning}
         <div className="mt-5 border-t pt-4"><Button variant="danger" size="sm" className="-ml-3" disabled={busy !== null} onClick={() => { setProblem(null); setStopping(true); }}>Stop sharing</Button></div>
       </>

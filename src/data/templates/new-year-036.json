@@ -1,0 +1,182 @@
+{
+  "id": "new-year-036",
+  "name": "Nav Varsh Mangalmay",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "families",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Diyas, marigolds and a gold mandala with a family wish in Hindi and English.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "family",
+    "hindi",
+    "nav varsh",
+    "indian",
+    "diya",
+    "marigold",
+    "mandala",
+    "maroon",
+    "all ages"
+  ],
+  "featured": false,
+  "rank": -19,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "May every room of your home be filled with light, laughter and good health."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "The Agarwal family"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#A3222F"
+        },
+        {
+          "offset": 1,
+          "color": "#5B0F22"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "mandala-line-1",
+      "type": "decoration",
+      "asset": "mandala-line",
+      "x": 100,
+      "y": 150,
+      "width": 1300,
+      "height": 1300,
+      "opacity": 0.35,
+      "colors": {
+        "main": "#F2C14E"
+      }
+    },
+    {
+      "id": "marigold-string-2",
+      "type": "decoration",
+      "asset": "marigold-string",
+      "x": -10,
+      "y": -13,
+      "width": 220,
+      "height": 786
+    },
+    {
+      "id": "marigold-string-3",
+      "type": "decoration",
+      "asset": "marigold-string",
+      "x": 1290,
+      "y": -13,
+      "width": 220,
+      "height": 786
+    },
+    {
+      "width": 1060,
+      "maxLines": 2,
+      "lineHeight": 1.12,
+      "id": "text-4",
+      "type": "text",
+      "text": "नव वर्ष\nमंगलमय हो",
+      "x": 220,
+      "y": 430,
+      "fontFamily": "Rozha One",
+      "fontSize": 215,
+      "fill": "#FFD98A"
+    },
+    {
+      "maxLines": 1,
+      "width": 1160,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}} {{year}}",
+      "x": 170,
+      "y": 1010,
+      "fontFamily": "Rozha One",
+      "fontSize": 92,
+      "fill": "#FFFFFF"
+    },
+    {
+      "width": 1100,
+      "maxLines": 2,
+      "lineHeight": 1.3,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 200,
+      "y": 1160,
+      "fontFamily": "Poppins",
+      "fontSize": 58,
+      "fill": "#FFE9CC"
+    },
+    {
+      "id": "diya-7",
+      "type": "decoration",
+      "asset": "diya",
+      "x": 530,
+      "y": 1360,
+      "width": 440,
+      "height": 440
+    },
+    {
+      "id": "diya-8",
+      "type": "decoration",
+      "asset": "diya",
+      "x": 225,
+      "y": 1515,
+      "width": 290,
+      "height": 290
+    },
+    {
+      "id": "diya-9",
+      "type": "decoration",
+      "asset": "diya",
+      "x": 985,
+      "y": 1515,
+      "width": 290,
+      "height": 290
+    },
+    {
+      "maxLines": 1,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 150,
+      "y": 1870,
+      "width": 1200,
+      "fontFamily": "Rozha One",
+      "fontSize": 72,
+      "fill": "#FFD98A"
+    }
+  ]
+}

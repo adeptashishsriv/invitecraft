@@ -1,0 +1,179 @@
+{
+  "id": "new-year-006",
+  "name": "Baby’s First New Year",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "little-ones",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A greeting card with your baby’s photo under a soft rainbow.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "baby",
+    "little kids",
+    "photo",
+    "first new year",
+    "rainbow",
+    "cream",
+    "soft"
+  ],
+  "featured": false,
+  "rank": 11,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "My first New Year"
+    },
+    {
+      "key": "babyName",
+      "label": "Baby's name",
+      "type": "text",
+      "value": "Aarav"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Ten little fingers, twelve new months"
+    },
+    {
+      "key": "parents",
+      "label": "Parents' names",
+      "type": "text",
+      "value": "Love, Neha, Rahul and Aarav"
+    }
+  ],
+  "background": {
+    "fill": "#FBF4EA"
+  },
+  "elements": [
+    {
+      "id": "blobs-1",
+      "type": "decoration",
+      "asset": "blobs",
+      "x": 0,
+      "y": 0,
+      "width": 1500,
+      "height": 2100,
+      "opacity": 0.55,
+      "colors": {
+        "main": "#F8DDD2",
+        "dark": "#F3CFA9",
+        "accent": "#CFE0D6"
+      }
+    },
+    {
+      "id": "rainbow-2",
+      "type": "decoration",
+      "asset": "rainbow",
+      "x": 320,
+      "y": 85,
+      "width": 860,
+      "height": 491
+    },
+    {
+      "id": "cloud-3",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 150,
+      "y": 442,
+      "width": 360,
+      "height": 196
+    },
+    {
+      "id": "cloud-4",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 990,
+      "y": 442,
+      "width": 360,
+      "height": 196,
+      "flipX": true
+    },
+    {
+      "id": "photo-5",
+      "type": "image",
+      "src": "",
+      "x": 400,
+      "y": 640,
+      "width": 700,
+      "height": 700,
+      "mask": "circle",
+      "borderColor": "#FFFFFF",
+      "borderWidth": 18
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1300,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 100,
+      "y": 1395,
+      "fontFamily": "Dancing Script",
+      "fontSize": 130,
+      "fill": "#B5655A"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1260,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{babyName}}, {{year}}",
+      "x": 120,
+      "y": 1560,
+      "fontFamily": "Playfair Display",
+      "fontSize": 100,
+      "fill": "#4F6F63"
+    },
+    {
+      "italic": true,
+      "maxLines": 1,
+      "width": 1260,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 120,
+      "y": 1720,
+      "fontFamily": "Playfair Display",
+      "fontSize": 52,
+      "fill": "#6B5A50"
+    },
+    {
+      "id": "shape-9",
+      "type": "shape",
+      "shape": "heart",
+      "x": 715,
+      "y": 1828,
+      "width": 70,
+      "height": 62,
+      "fill": "#E9A08F"
+    },
+    {
+      "maxLines": 1,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{parents}}",
+      "x": 150,
+      "y": 1935,
+      "width": 1200,
+      "fontFamily": "Playfair Display",
+      "fontSize": 48,
+      "fill": "#6B5A50"
+    }
+  ]
+}

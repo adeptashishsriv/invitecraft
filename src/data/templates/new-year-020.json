@@ -1,0 +1,170 @@
+{
+  "id": "new-year-020",
+  "name": "Our Year in Pictures",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "families",
+  "type": "premium",
+  "width": 2100,
+  "height": 1500,
+  "orientation": "landscape",
+  "description": "A wide greeting card with three family photos and a line of gold stars.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "family",
+    "photo",
+    "photos",
+    "collage",
+    "navy",
+    "gold",
+    "all ages",
+    "landscape"
+  ],
+  "featured": false,
+  "rank": -3,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Thank you for being part of our year. Here is to the next one!"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Anita, Mark, Leela and Finn"
+    }
+  ],
+  "background": {
+    "fill": "#16244A"
+  },
+  "elements": [
+    {
+      "id": "stars-1",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": -10,
+      "width": 2100,
+      "height": 1260,
+      "opacity": 0.35
+    },
+    {
+      "id": "photo-2",
+      "type": "image",
+      "src": "",
+      "x": 110,
+      "y": 130,
+      "width": 900,
+      "height": 760,
+      "mask": "rounded",
+      "borderColor": "#FFFFFF",
+      "borderWidth": 16
+    },
+    {
+      "id": "photo-3",
+      "type": "image",
+      "src": "",
+      "x": 1060,
+      "y": 130,
+      "width": 450,
+      "height": 760,
+      "mask": "rounded",
+      "borderColor": "#FFFFFF",
+      "borderWidth": 16
+    },
+    {
+      "id": "photo-4",
+      "type": "image",
+      "src": "",
+      "x": 1560,
+      "y": 130,
+      "width": 430,
+      "height": 760,
+      "mask": "rounded",
+      "borderColor": "#FFFFFF",
+      "borderWidth": 16
+    },
+    {
+      "lineHeight": 1.1,
+      "maxLines": 1,
+      "width": 1800,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}} {{year}}",
+      "x": 150,
+      "y": 935,
+      "fontFamily": "Great Vibes",
+      "fontSize": 180,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "italic": true,
+      "maxLines": 1,
+      "width": 1800,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 150,
+      "y": 1192,
+      "fontFamily": "Playfair Display",
+      "fontSize": 56,
+      "fill": "#FFFFFF"
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 80,
+      "bold": true,
+      "maxLines": 1,
+      "width": 1800,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 150,
+      "y": 1310,
+      "fontFamily": "Playfair Display",
+      "fontSize": 50,
+      "fill": "#F3DC9B"
+    }
+  ]
+}

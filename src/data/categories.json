@@ -18,7 +18,16 @@
       { "id": "business", "name": "General business" }
     ] },
   { "id": "christmas", "name": "Christmas", "group": "occasions", "description": "Trimmed trees, snowmen and greeting cards for the season.", "icon": "tree-pine", "color": "#1F5C45" },
-  { "id": "new-year", "name": "New Year", "group": "occasions", "description": "Countdowns, fireworks and wishes for the year ahead.", "icon": "clock", "color": "#23366E" },
+  { "id": "new-year", "name": "New Year", "group": "occasions", "description": "Countdowns, brunches and wishes for every age, from toddlers to grandparents.", "icon": "clock", "color": "#23366E",
+    "subcategories": [
+      { "id": "little-ones", "name": "Little ones" },
+      { "id": "kids", "name": "Kids" },
+      { "id": "teens", "name": "Teens" },
+      { "id": "young-adults", "name": "Young adults" },
+      { "id": "adults", "name": "Adults" },
+      { "id": "families", "name": "Families" },
+      { "id": "seniors", "name": "Grandparents" }
+    ] },
   { "id": "festival", "name": "Festivals", "group": "occasions", "description": "Diwali, Eid, Christmas and more.", "icon": "sparkles", "color": "#6B1E5E" },
   { "id": "religious", "name": "Religious Ceremonies", "group": "occasions", "description": "Pujas, baptisms and quiet blessings.", "icon": "flame", "color": "#C2562A" },
   { "id": "party", "name": "General Parties", "group": "occasions", "description": "Pool days, suppers and any excuse to gather.", "icon": "party-popper", "color": "#1F7A5C" },

@@ -1,0 +1,216 @@
+{
+  "id": "new-year-025",
+  "name": "Little Elephant’s Wish",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "little-ones",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A wishing card with a little elephant holding a balloon, for the smallest ones.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "baby",
+    "toddler",
+    "little kids",
+    "elephant",
+    "balloon",
+    "mint",
+    "pastel"
+  ],
+  "featured": true,
+  "rank": -8,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year"
+    },
+    {
+      "key": "personName",
+      "label": "Person's name",
+      "type": "text",
+      "value": "Ira"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "May it be full of cuddles, puddles and giggles."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Love, Auntie Meera"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#DDF3EC"
+        },
+        {
+          "offset": 1,
+          "color": "#FFF5E4"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "cloud-1",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 90,
+      "y": 167,
+      "width": 380,
+      "height": 207
+    },
+    {
+      "id": "cloud-2",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 1080,
+      "y": 113,
+      "width": 320,
+      "height": 174,
+      "flipX": true
+    },
+    {
+      "id": "stars-3",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": 0,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.55,
+      "colors": {
+        "main": "#F2B84B",
+        "accent": "#F2B84B"
+      }
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "lineHeight": 1,
+      "width": 1340,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 80,
+      "y": 400,
+      "fontFamily": "Baloo 2",
+      "fontSize": 180,
+      "fill": "#2F8F83"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "lineHeight": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "little {{personName}}",
+      "x": 150,
+      "y": 600,
+      "width": 1200,
+      "fontFamily": "Caveat",
+      "fontSize": 150,
+      "fill": "#E07A5F"
+    },
+    {
+      "bold": true,
+      "width": 860,
+      "lineHeight": 1.15,
+      "maxLines": 2,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 320,
+      "y": 800,
+      "fontFamily": "Baloo 2",
+      "fontSize": 64,
+      "fill": "#4A5A63"
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": -250,
+      "y": 1720,
+      "width": 2000,
+      "height": 700,
+      "fill": "#A9D8BE"
+    },
+    {
+      "id": "balloon-8",
+      "type": "decoration",
+      "asset": "balloon",
+      "x": 125,
+      "y": 1082,
+      "width": 250,
+      "height": 636,
+      "colors": {
+        "main": "#F28482"
+      }
+    },
+    {
+      "id": "balloon-9",
+      "type": "decoration",
+      "asset": "balloon",
+      "x": 295,
+      "y": 1043,
+      "width": 210,
+      "height": 535,
+      "angle": 6,
+      "colors": {
+        "main": "#F6BD60"
+      }
+    },
+    {
+      "id": "elephant-10",
+      "type": "decoration",
+      "asset": "elephant",
+      "x": 400,
+      "y": 1191,
+      "width": 860,
+      "height": 679,
+      "colors": {
+        "main": "#9DB4C8",
+        "dark": "#6F8AA3",
+        "accent": "#F28482",
+        "gold": "#F6BD60"
+      }
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{hostName}}, {{year}}",
+      "x": 150,
+      "y": 1935,
+      "width": 1200,
+      "fontFamily": "Baloo 2",
+      "fontSize": 60,
+      "fill": "#1F5F57"
+    }
+  ]
+}

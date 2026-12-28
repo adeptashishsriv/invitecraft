@@ -1,0 +1,192 @@
+{
+  "id": "new-year-028",
+  "name": "Out of This World",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "kids",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Planets and a rocket circling a big bright year, for curious children.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "kids",
+    "children",
+    "space",
+    "planet",
+    "rocket",
+    "moon",
+    "purple"
+  ],
+  "featured": false,
+  "rank": -11,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "You are out of this world. Keep exploring!"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Love, Mum and Dad"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#5B3A9E"
+        },
+        {
+          "offset": 1,
+          "color": "#1B1147"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "stars-1",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": 50,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.9
+    },
+    {
+      "id": "stars-2",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": 1100,
+      "width": 1500,
+      "height": 900,
+      "flipX": true,
+      "opacity": 0.6
+    },
+    {
+      "id": "planet-3",
+      "type": "decoration",
+      "asset": "planet",
+      "x": 90,
+      "y": 201,
+      "width": 560,
+      "height": 379
+    },
+    {
+      "id": "planet-4",
+      "type": "decoration",
+      "asset": "planet",
+      "x": 1080,
+      "y": 612,
+      "width": 260,
+      "height": 176,
+      "angle": 20,
+      "colors": {
+        "main": "#7BDFF2",
+        "dark": "#3FA7C4",
+        "accent": "#FF9EC4"
+      }
+    },
+    {
+      "id": "rocket-5",
+      "type": "decoration",
+      "asset": "rocket",
+      "x": 995,
+      "y": 114,
+      "width": 250,
+      "height": 452,
+      "angle": 32
+    },
+    {
+      "maxLines": 1,
+      "width": 1340,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 80,
+      "y": 850,
+      "fontFamily": "Righteous",
+      "fontSize": 150,
+      "fill": "#7BDFF2"
+    },
+    {
+      "maxLines": 1,
+      "lineHeight": 1,
+      "width": 1400,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{year}}",
+      "x": 50,
+      "y": 980,
+      "fontFamily": "Righteous",
+      "fontSize": 530,
+      "fill": {
+        "type": "linear",
+        "angle": 90,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FFD166"
+          },
+          {
+            "offset": 1,
+            "color": "#FF7A59"
+          }
+        ]
+      }
+    },
+    {
+      "bold": true,
+      "width": 860,
+      "maxLines": 2,
+      "lineHeight": 1.25,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 320,
+      "y": 1560,
+      "fontFamily": "Fredoka",
+      "fontSize": 68,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 150,
+      "y": 1880,
+      "width": 1200,
+      "fontFamily": "Fredoka",
+      "fontSize": 62,
+      "fill": "#FFD166"
+    }
+  ]
+}

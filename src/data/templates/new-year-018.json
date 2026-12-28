@@ -1,0 +1,260 @@
+{
+  "id": "new-year-018",
+  "name": "Emerald Toast",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "adults",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Emerald and gold with two raised glasses, for a long dinner before midnight.",
+  "tags": [
+    "new year",
+    "nye",
+    "adults",
+    "dinner party",
+    "champagne",
+    "emerald",
+    "gold",
+    "elegant",
+    "couples"
+  ],
+  "featured": true,
+  "rank": -1,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Dinner at Eight"
+    },
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "New Year’s Eve"
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Clara and Vikram"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Five courses, one toast at midnight"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "20:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Our home"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "66 Cedar Crescent, North Vancouver"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Reply by 20 December, 604 555 0158"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#17594A"
+        },
+        {
+          "offset": 1,
+          "color": "#0A2E27"
+        }
+      ]
+    },
+    "pattern": {
+      "id": "scales",
+      "color": "#D4AF6A",
+      "scale": 1.2,
+      "opacity": 0.08
+    }
+  },
+  "elements": [
+    {
+      "id": "border-1",
+      "type": "border",
+      "style": "double",
+      "x": 65,
+      "y": 65,
+      "width": 1370,
+      "height": 1970,
+      "color": "#D4AF6A",
+      "thickness": 5
+    },
+    {
+      "id": "flourish-2",
+      "type": "decoration",
+      "asset": "flourish",
+      "x": 110,
+      "y": 110,
+      "width": 300,
+      "height": 300,
+      "flipX": false,
+      "flipY": false,
+      "colors": {
+        "main": "#D4AF6A"
+      }
+    },
+    {
+      "id": "flourish-3",
+      "type": "decoration",
+      "asset": "flourish",
+      "x": 1090,
+      "y": 110,
+      "width": 300,
+      "height": 300,
+      "flipX": true,
+      "flipY": false,
+      "colors": {
+        "main": "#D4AF6A"
+      }
+    },
+    {
+      "id": "champagne-4",
+      "type": "decoration",
+      "asset": "champagne",
+      "x": 470,
+      "y": 188,
+      "width": 560,
+      "height": 665
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 260,
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{tagline}}",
+      "x": 150,
+      "y": 890,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 50,
+      "fill": "#F3DC9B"
+    },
+    {
+      "italic": true,
+      "lineHeight": 1.1,
+      "maxLines": 1,
+      "width": 1240,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 130,
+      "y": 970,
+      "fontFamily": "Playfair Display",
+      "fontSize": 210,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "italic": true,
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 150,
+      "y": 1240,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 62,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "divider-8",
+      "type": "decoration",
+      "asset": "divider",
+      "x": 470,
+      "y": 1338,
+      "width": 560,
+      "height": 75,
+      "colors": {
+        "main": "#D4AF6A"
+      }
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.25,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{hostName}}\n{{eventDate}}\n{{eventTime}}",
+      "x": 150,
+      "y": 1435,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 60,
+      "fill": "#F3DC9B"
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.3,
+      "width": 1240,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{venue}}, {{address}}\n{{rsvp}}",
+      "x": 130,
+      "y": 1720,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 54,
+      "fill": "#FFFFFF"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { categoryHeading } from '@/data/seo';
+import { useHydrated } from '@/hooks/useHydrated';
 import { NotFoundPage } from '@/pages/NotFound/NotFoundPage';
 import { categories, getCategory, queryTemplates, type SortOrder, type TemplateQuery } from '@/services/templateService';
 import { cn } from '@/utils';
@@ -15,9 +16,12 @@ const TIERS = [{ value: 'all', label: 'All' }, { value: 'free', label: 'Free' },
 const SHAPES = [{ value: 'all', label: 'Any shape' }, { value: 'portrait', label: 'Portrait' }, { value: 'landscape', label: 'Landscape' }, { value: 'square', label: 'Square' }];
 const SORTS = [{ value: 'recommended', label: 'Recommended' }, { value: 'newest', label: 'Newest' }, { value: 'name', label: 'Name, A to Z' }];
 
+const NO_FILTERS = new URLSearchParams();
+
 export function TemplatesPage() {
   const { category: categoryId } = useParams();
-  const [params, setParams] = useSearchParams();
+  const [address, setParams] = useSearchParams();
+  const params = useHydrated() ? address : NO_FILTERS;
   const navigate = useNavigate();
   const category = getCategory(categoryId);
   if (categoryId && !category) return <NotFoundPage />;
@@ -29,17 +33,21 @@ export function TemplatesPage() {
     else next.delete(key);
     setParams(next, { replace: true });
   };
+  // Corporate designs are grouped by industry, New Year ones by age.
+  const group = categoryId === 'corporate' ? { param: 'industry', label: 'Industry', all: 'All industries' } : { param: 'age', label: 'Age group', all: 'All ages' };
   const query: TemplateQuery = {
     search: get('q', ''),
     category: categoryId ?? 'all',
-    subcategory: category?.subcategories?.find((s) => s.id === params.get('industry'))?.id ?? 'all',
+    subcategory: category?.subcategories?.find((s) => s.id === params.get(group.param))?.id ?? 'all',
     tier: get('type', 'all') as TemplateQuery['tier'],
     orientation: get('shape', 'all') as TemplateQuery['orientation'],
     photo: params.has('photo'),
+    greeting: params.has('greeting'),
     sort: get('sort', 'recommended') as SortOrder,
   };
   const results = queryTemplates(query);
-  const filtered = Boolean(query.search) || query.subcategory !== 'all' || query.tier !== 'all' || query.orientation !== 'all' || query.photo;
+  const filtered = Boolean(query.search) || query.subcategory !== 'all' || query.tier !== 'all' || query.orientation !== 'all' || query.photo || query.greeting;
+  const hasGreetings = queryTemplates({ category: query.category, greeting: true }).length > 0;
 
   return (
     <>
@@ -57,14 +65,15 @@ export function TemplatesPage() {
           <Select aria-label="Sort by" value={query.sort ?? 'recommended'} onValueChange={(v) => set('sort', v, 'recommended')} options={SORTS} />
         </div>
         {category?.subcategories && (
-          <div role="group" aria-label="Industry" className="mt-4 flex flex-wrap gap-2">
-            {[{ id: 'all', name: 'All industries' }, ...category.subcategories].map((s) => <Chip key={s.id} active={query.subcategory === s.id} onClick={() => set('industry', s.id, 'all')}>{s.name}</Chip>)}
+          <div role="group" aria-label={group.label} className="mt-4 flex flex-wrap gap-2">
+            {[{ id: 'all', name: group.all }, ...category.subcategories].map((s) => <Chip key={s.id} active={query.subcategory === s.id} onClick={() => set(group.param, s.id, 'all')}>{s.name}</Chip>)}
           </div>
         )}
         <div className="mt-4 mb-9 flex flex-wrap items-center gap-2">
           {TIERS.map((t) => <Chip key={t.value} active={query.tier === t.value} onClick={() => set('type', t.value, 'all')}>{t.label}</Chip>)}
           <span className="mx-1 h-6 w-px bg-line" aria-hidden />
           <Chip active={query.photo ?? false} onClick={() => set('photo', query.photo ? '' : '1', '')}>With a photo</Chip>
+          {(hasGreetings || query.greeting) && <Chip active={query.greeting ?? false} onClick={() => set('greeting', query.greeting ? '' : '1', '')}>Greeting cards</Chip>}
           {filtered && <Button variant="ghost" size="sm" onClick={() => setParams({}, { replace: true })}><X /> Clear filters</Button>}
           <p className="ml-auto text-sm text-ink-soft" role="status">{results.length} {results.length === 1 ? 'design' : 'designs'}</p>
         </div>

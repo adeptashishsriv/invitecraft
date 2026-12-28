@@ -1,0 +1,251 @@
+{
+  "id": "new-year-009",
+  "name": "Party Hat Parade",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "kids",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A row of bright hats, party blowers and a shower of confetti.",
+  "tags": [
+    "new year",
+    "nye",
+    "kids",
+    "children",
+    "party hat",
+    "blower",
+    "confetti",
+    "rainbow",
+    "fun",
+    "bright"
+  ],
+  "featured": true,
+  "rank": 8,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "New Year Kids’ Party"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Games, balloons and a pretend midnight"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "15:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Lakeside Community Hall"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "60 Shore Road, Port Moody"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Dev, 604 555 0144"
+    }
+  ],
+  "background": {
+    "fill": "#FFF9E8"
+  },
+  "elements": [
+    {
+      "id": "confetti-1",
+      "type": "decoration",
+      "asset": "confetti",
+      "x": 0,
+      "y": 0,
+      "width": 1500,
+      "height": 900
+    },
+    {
+      "id": "confetti-2",
+      "type": "decoration",
+      "asset": "confetti",
+      "x": 0,
+      "y": 1200,
+      "width": 1500,
+      "height": 900,
+      "flipX": true,
+      "opacity": 0.35
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 130,
+      "y": 170,
+      "width": 1240,
+      "height": 1190,
+      "fill": "#FFFFFF",
+      "radius": 90,
+      "opacity": 0.95
+    },
+    {
+      "id": "party-horn-4",
+      "type": "decoration",
+      "asset": "party-horn",
+      "x": 100,
+      "y": 134,
+      "width": 420,
+      "height": 232,
+      "angle": -10
+    },
+    {
+      "id": "party-horn-5",
+      "type": "decoration",
+      "asset": "party-horn",
+      "x": 980,
+      "y": 134,
+      "width": 420,
+      "height": 232,
+      "flipX": true,
+      "angle": 10,
+      "colors": {
+        "main": "#EF476F",
+        "dark": "#B92A52",
+        "light": "#118AB2"
+      }
+    },
+    {
+      "bold": true,
+      "lineHeight": 1,
+      "maxLines": 2,
+      "width": 1120,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 190,
+      "y": 400,
+      "fontFamily": "Fredoka",
+      "fontSize": 180,
+      "fill": "#118AB2"
+    },
+    {
+      "width": 1140,
+      "maxLines": 1,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 180,
+      "y": 822,
+      "fontFamily": "Fredoka",
+      "fontSize": 54,
+      "fill": "#5B3A5E"
+    },
+    {
+      "id": "shape-8",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 250,
+      "y": 905,
+      "width": 1000,
+      "height": 124,
+      "fill": "#EF476F",
+      "radius": 62
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 940,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}",
+      "x": 280,
+      "y": 936,
+      "fontFamily": "Fredoka",
+      "fontSize": 50,
+      "fill": "#FFFFFF"
+    },
+    {
+      "width": 1100,
+      "lineHeight": 1.28,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}\nRSVP {{rsvp}}",
+      "x": 200,
+      "y": 1080,
+      "fontFamily": "Fredoka",
+      "fontSize": 52,
+      "fill": "#5B3A5E"
+    },
+    {
+      "id": "party-hat-11",
+      "type": "decoration",
+      "asset": "party-hat",
+      "x": 45,
+      "y": 1554,
+      "width": 370,
+      "height": 493,
+      "angle": -8
+    },
+    {
+      "id": "party-hat-12",
+      "type": "decoration",
+      "asset": "party-hat",
+      "x": 375,
+      "y": 1487,
+      "width": 410,
+      "height": 547,
+      "angle": 3,
+      "colors": {
+        "main": "#118AB2",
+        "dark": "#0B6485",
+        "accent": "#06D6A0"
+      }
+    },
+    {
+      "id": "party-hat-13",
+      "type": "decoration",
+      "asset": "party-hat",
+      "x": 745,
+      "y": 1537,
+      "width": 380,
+      "height": 507,
+      "angle": -3,
+      "colors": {
+        "main": "#FFD166",
+        "dark": "#E0A52C",
+        "accent": "#EF476F"
+      }
+    },
+    {
+      "id": "party-hat-14",
+      "type": "decoration",
+      "asset": "party-hat",
+      "x": 1085,
+      "y": 1520,
+      "width": 390,
+      "height": 520,
+      "angle": 8,
+      "colors": {
+        "main": "#7B5EA7",
+        "dark": "#553B80",
+        "accent": "#FFD166"
+      }
+    }
+  ]
+}

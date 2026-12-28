@@ -255,6 +255,49 @@ test('the opening can be tried without an account, and stays still for people wh
   expect(errors).toEqual([]);
 });
 
+test('a link is sent together with a picture', async ({ browser }) => {
+  const host = await device(browser);
+  await host.addInitScript(() => {
+    const sent: unknown[] = [];
+    Object.assign(window, { sent });
+    Object.assign(Navigator.prototype, {
+      canShare: () => true,
+      share: async (data: ShareData) => { sent.push({ text: data.text, url: data.url, files: await Promise.all((data.files ?? []).map(async (f) => { const i = await createImageBitmap(f); return { name: f.name, type: f.type, width: i.width, height: i.height }; })) }); },
+    });
+  });
+  const sent = () => host.evaluate(() => (window as unknown as { sent: { text: string; url?: string; files: { name: string; type: string; width: number; height: number }[] }[] }).sent);
+  await host.goto('editor/?template=birthday-001');
+  await signIn(host, person());
+  await host.getByRole('button', { name: 'Share link' }).click();
+  const share = host.getByRole('dialog');
+  await share.getByRole('button', { name: 'Create link' }).click();
+  const address = await share.getByLabel('Link', { exact: true }).inputValue({ timeout: 20_000 });
+  const send = share.getByRole('button', { name: 'Send' });
+  await send.click();
+  await expect.poll(async () => (await sent()).length).toBe(1);
+  await share.getByText('Sealed envelope').click();
+  await send.click();
+  await expect.poll(async () => (await sent()).length).toBe(2);
+  const [card, envelope] = await sent();
+  for (const message of [card, envelope]) {
+    expect(message!.text).toBe(`You have a card. Tap to open it:\n${address}`);
+    expect(message!.files).toHaveLength(1);
+    expect(message!.files[0]!.type).toBe('image/jpeg');
+  }
+  expect(card!.files[0]!.height).toBe(1500);
+  expect(envelope!.files[0]).toMatchObject({ name: 'a-card-for-you.jpg', width: 1200, height: 1000 });
+
+  const saving = host.waitForEvent('download');
+  await share.getByRole('button', { name: 'Save picture' }).click();
+  expect((await saving).suggestedFilename()).toBe('a-card-for-you.jpg');
+  // Without an envelope there is only the card to send.
+  await share.getByText('None', { exact: true }).click();
+  await expect(share.getByText('Sealed envelope')).toBeHidden();
+  await send.click();
+  await expect.poll(async () => (await sent()).length).toBe(3);
+  expect((await sent())[2]!.files[0]!.height).toBe(1500);
+});
+
 test('My Designs shows what is shared, on every device', async ({ browser }) => {
   const email = person();
   const host = await device(browser);

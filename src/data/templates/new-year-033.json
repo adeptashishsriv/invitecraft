@@ -1,0 +1,243 @@
+{
+  "id": "new-year-033",
+  "name": "Midnight Gold",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "adults",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Gold fireworks on black, a formal wish for colleagues, clients and friends.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "adults",
+    "colleagues",
+    "fireworks",
+    "black",
+    "gold",
+    "elegant",
+    "formal"
+  ],
+  "featured": true,
+  "rank": -16,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Wishing you health, success and time for the people you love."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "With warm regards, Elena and David"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "radial",
+      "angle": 0,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#26221A"
+        },
+        {
+          "offset": 1,
+          "color": "#0C0B09"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "fireworks-1",
+      "type": "decoration",
+      "asset": "fireworks",
+      "x": 10,
+      "y": 105,
+      "width": 940,
+      "height": 731,
+      "colors": {
+        "main": "#F3DC9B",
+        "dark": "#C99A45",
+        "accent": "#FFF6DC"
+      }
+    },
+    {
+      "id": "fireworks-2",
+      "type": "decoration",
+      "asset": "fireworks",
+      "x": 770,
+      "y": 340,
+      "width": 720,
+      "height": 560,
+      "flipX": true,
+      "opacity": 0.8,
+      "colors": {
+        "main": "#C99A45",
+        "dark": "#F6E3AC",
+        "accent": "#B8893B"
+      }
+    },
+    {
+      "id": "glitter-dust-3",
+      "type": "decoration",
+      "asset": "glitter-dust",
+      "x": 0,
+      "y": 1200,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.22,
+      "colors": {
+        "main": "#F3DC9B",
+        "accent": "#C99A45"
+      }
+    },
+    {
+      "id": "border-4",
+      "type": "border",
+      "style": "line",
+      "x": 60,
+      "y": 60,
+      "width": 1380,
+      "height": 1980,
+      "color": "#C99A45",
+      "thickness": 4
+    },
+    {
+      "maxLines": 1,
+      "lineHeight": 1.15,
+      "width": 1300,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 100,
+      "y": 1010,
+      "fontFamily": "Pinyon Script",
+      "fontSize": 230,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "maxLines": 1,
+      "lineHeight": 1.1,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{year}}",
+      "x": 150,
+      "y": 1280,
+      "width": 1200,
+      "fontFamily": "Cinzel",
+      "fontSize": 190,
+      "fill": {
+        "type": "linear",
+        "angle": 18,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B8893B"
+          },
+          {
+            "offset": 0.25,
+            "color": "#F3DC9B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.75,
+            "color": "#F6E3AC"
+          },
+          {
+            "offset": 1,
+            "color": "#B8893B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "divider-7",
+      "type": "decoration",
+      "asset": "divider",
+      "x": 470,
+      "y": 1503,
+      "width": 560,
+      "height": 75,
+      "colors": {
+        "main": "#C99A45"
+      }
+    },
+    {
+      "bold": true,
+      "italic": true,
+      "width": 900,
+      "maxLines": 2,
+      "lineHeight": 1.25,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 300,
+      "y": 1610,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 62,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 150,
+      "y": 1840,
+      "width": 1200,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 54,
+      "fill": "#F3DC9B"
+    }
+  ]
+}

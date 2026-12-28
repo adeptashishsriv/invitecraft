@@ -1,0 +1,239 @@
+{
+  "id": "new-year-007",
+  "name": "Pyjamas and Moonlight",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "little-ones",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A sleepy moon and soft clouds for an early countdown in pyjamas.",
+  "tags": [
+    "new year",
+    "nye",
+    "toddler",
+    "little kids",
+    "moon",
+    "pyjama party",
+    "stars",
+    "early",
+    "blue"
+  ],
+  "featured": false,
+  "rank": 10,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Pyjama Countdown"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Midnight comes early: we cheer at seven!"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2027-12-31"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "17:30"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "The Olsen family"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "8 Willow Lane, Richmond"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "604 555 0163"
+    },
+    {
+      "key": "note",
+      "label": "Note",
+      "type": "text",
+      "value": "Bring a blanket and your favourite soft toy"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#2B3A7A"
+        },
+        {
+          "offset": 0.5,
+          "color": "#5C6BB5"
+        },
+        {
+          "offset": 1,
+          "color": "#B9B4E4"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "stars-1",
+      "type": "decoration",
+      "asset": "stars",
+      "x": 0,
+      "y": 30,
+      "width": 1500,
+      "height": 900,
+      "opacity": 0.85
+    },
+    {
+      "id": "moon-2",
+      "type": "decoration",
+      "asset": "moon",
+      "x": 470,
+      "y": 140,
+      "width": 560,
+      "height": 560
+    },
+    {
+      "id": "cloud-3",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 70,
+      "y": 499,
+      "width": 520,
+      "height": 283
+    },
+    {
+      "id": "cloud-4",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 980,
+      "y": 481,
+      "width": 440,
+      "height": 239,
+      "flipX": true
+    },
+    {
+      "id": "cloud-5",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 550,
+      "y": 605,
+      "width": 460,
+      "height": 250,
+      "opacity": 0.9
+    },
+    {
+      "bold": true,
+      "lineHeight": 0.98,
+      "maxLines": 2,
+      "width": 1300,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 100,
+      "y": 890,
+      "fontFamily": "Fredoka",
+      "fontSize": 180,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "width": 1300,
+      "maxLines": 1,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 100,
+      "y": 1270,
+      "fontFamily": "Fredoka",
+      "fontSize": 60,
+      "fill": "#FFE9A8"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1300,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{eventDate}}, {{eventTime}}",
+      "x": 100,
+      "y": 1400,
+      "fontFamily": "Fredoka",
+      "fontSize": 58,
+      "fill": "#FFFFFF"
+    },
+    {
+      "lineHeight": 1.25,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}\nRSVP {{rsvp}}",
+      "x": 150,
+      "y": 1490,
+      "width": 1200,
+      "fontFamily": "Fredoka",
+      "fontSize": 52,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "cloud-10",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": -160,
+      "y": 1784,
+      "width": 760,
+      "height": 413
+    },
+    {
+      "id": "cloud-11",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 300,
+      "y": 1796,
+      "width": 900,
+      "height": 489
+    },
+    {
+      "id": "cloud-12",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 910,
+      "y": 1784,
+      "width": 760,
+      "height": 413,
+      "flipX": true
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1260,
+      "id": "text-13",
+      "type": "text",
+      "text": "{{note}}",
+      "x": 120,
+      "y": 1998,
+      "fontFamily": "Fredoka",
+      "fontSize": 50,
+      "fill": "#3A4A8C"
+    }
+  ]
+}

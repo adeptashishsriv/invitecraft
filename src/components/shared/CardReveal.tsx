@@ -1,17 +1,11 @@
 import { RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Effect, MovingEffect } from '@/features/effects/effects';
+import { ENVELOPE, FOLDS } from '@/features/effects/envelope';
 import { playEffect } from '@/features/effects/particles';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { cn } from '@/utils';
 
-/** Envelope: back, sides, bottom fold, flap and seal. */
-const PAPER: Record<MovingEffect, [string, string, string, string, string]> = {
-  petals: ['#8f1246', '#c42a69', '#b81d5c', '#d23f7b', '#f5a623'],
-  confetti: ['#0f5058', '#238590', '#1b7580', '#34979f', '#f5a623'],
-  snow: ['#7d1420', '#b92a38', '#a9202e', '#c93c49', '#f3e3c0'],
-  fireworks: ['#141d47', '#2c3b7d', '#25336f', '#3a4b93', '#e9b949'],
-};
 /** The sky behind the card. White snow and sparks need a dark one. */
 const SKY: Record<Effect, string> = {
   none: 'bg-mist',
@@ -57,7 +51,7 @@ function Envelope({ pages, effect }: { pages: string[]; effect: MovingEffect }) 
     return () => { clearTimeout(timer); stop(); };
   }, [started, effect]);
 
-  const [back, side, bottom, flap, seal] = PAPER[effect];
+  const [back, side, bottom, flap, seal] = ENVELOPE[effect];
   return (
     <>
       <canvas ref={canvas} aria-hidden className="pointer-events-none fixed inset-0 z-20 size-full" />
@@ -76,10 +70,10 @@ function Envelope({ pages, effect }: { pages: string[]; effect: MovingEffect }) 
             <span className="envelope-back" style={{ background: back }} />
             <span className="envelope-card"><img src={pages[0]} alt="" /></span>
             <svg className="envelope-front" viewBox="0 0 300 200" aria-hidden>
-              <path d="M0 0 150 112 0 200ZM300 0 150 112 300 200Z" fill={side} />
-              <path d="M6 200 141 100q9-7 18 0L294 200Z" fill={bottom} stroke="#0002" />
+              <path d={FOLDS.sides} fill={side} />
+              <path d={FOLDS.bottom} fill={bottom} stroke="#0002" />
             </svg>
-            <svg className="envelope-flap" viewBox="0 0 300 200" aria-hidden><path d="M6 0H294q6 0 3 6L160 114q-10 8-20 0L3 6Q0 0 6 0Z" fill={flap} stroke="#0002" /></svg>
+            <svg className="envelope-flap" viewBox="0 0 300 200" aria-hidden><path d={FOLDS.flap} fill={flap} stroke="#0002" /></svg>
             <svg className="envelope-seal" viewBox="0 0 60 60" aria-hidden>
               <circle cx="30" cy="30" r="27" fill={seal} /><circle cx="30" cy="30" r="21" fill="none" stroke="#0003" strokeWidth="1.5" />
               {Array.from({ length: 8 }, (_, i) => <ellipse key={i} cx="30" cy="20" rx="4" ry="7.5" fill="#0003" transform={`rotate(${i * 45} 30 30)`} />)}

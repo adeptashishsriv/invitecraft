@@ -1,4 +1,4 @@
-import { categories, getCategory, getTemplate, queryTemplates, templates } from '@/services/templateService';
+import { categories, getCategory, getTemplate, isGreeting, queryTemplates, templates } from '@/services/templateService';
 import type { Category, TemplateSummary } from '@/types';
 import { categoryGuides } from './category-guides';
 import { accountsEnabled, site } from './site';
@@ -15,7 +15,7 @@ export const categoryHeading = (c: Category) => categoryGuides[c.id].heading ?? 
 /** "Haldi invitation template", "Christmas card template" for a greeting card, or "Medical flyer template". */
 export const templateLabel = (t: TemplateSummary) => {
   if (t.tags.includes('flyer')) return `${getCategory(t.category)?.subcategories?.find((s) => s.id === t.subcategory)?.name ?? categoryGuides[t.category].noun} flyer template`;
-  return `${categoryGuides[t.category].noun} ${t.tags.includes('greeting card') ? 'card' : 'invitation'} template`;
+  return `${categoryGuides[t.category].noun} ${isGreeting(t) ? 'card' : 'invitation'} template`;
 };
 
 /** Previews are drawn with a long side of 1050 pixels. */

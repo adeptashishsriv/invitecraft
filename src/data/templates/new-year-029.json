@@ -1,0 +1,287 @@
+{
+  "id": "new-year-029",
+  "name": "Now Playing",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "teens",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "The new year as the next song in a music player, for a teenager’s chat.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "teens",
+    "teenagers",
+    "music",
+    "playlist",
+    "gradient",
+    "purple",
+    "modern"
+  ],
+  "featured": true,
+  "rank": -12,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "tagline",
+      "label": "Tagline",
+      "type": "text",
+      "value": "Now playing"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "No skips this year."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "From your favourite cousin"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 60,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FF4F9A"
+        },
+        {
+          "offset": 0.5,
+          "color": "#7A3FF2"
+        },
+        {
+          "offset": 1,
+          "color": "#1C1B4B"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 170,
+      "y": 170,
+      "width": 1160,
+      "height": 1760,
+      "fill": "#14122E",
+      "radius": 90,
+      "opacity": 0.86
+    },
+    {
+      "uppercase": true,
+      "letterSpacing": 160,
+      "bold": true,
+      "maxLines": 1,
+      "width": 960,
+      "id": "text-2",
+      "type": "text",
+      "text": "{{tagline}}",
+      "x": 270,
+      "y": 260,
+      "fontFamily": "Poppins",
+      "fontSize": 46,
+      "fill": "#FF9ECF"
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 290,
+      "y": 380,
+      "width": 920,
+      "height": 760,
+      "fill": {
+        "type": "linear",
+        "angle": 45,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FFC24B"
+          },
+          {
+            "offset": 0.5,
+            "color": "#FF4F9A"
+          },
+          {
+            "offset": 1,
+            "color": "#7A3FF2"
+          }
+        ]
+      },
+      "radius": 60
+    },
+    {
+      "maxLines": 1,
+      "lineHeight": 1,
+      "width": 880,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{year}}",
+      "x": 310,
+      "y": 560,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 400,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 290,
+      "width": 920,
+      "align": "left",
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}}",
+      "y": 1200,
+      "fontFamily": "Poppins",
+      "fontSize": 100,
+      "fill": "#FFFFFF"
+    },
+    {
+      "x": 290,
+      "width": 920,
+      "align": "left",
+      "maxLines": 1,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "y": 1345,
+      "fontFamily": "Poppins",
+      "fontSize": 56,
+      "fill": "#C9C3F5"
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 290,
+      "y": 1485,
+      "width": 920,
+      "height": 18,
+      "fill": "#4B4780",
+      "radius": 9
+    },
+    {
+      "id": "shape-8",
+      "type": "shape",
+      "shape": "rounded",
+      "x": 290,
+      "y": 1485,
+      "width": 70,
+      "height": 18,
+      "fill": "#FF4F9A",
+      "radius": 9
+    },
+    {
+      "id": "shape-9",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 340,
+      "y": 1472,
+      "width": 44,
+      "height": 44,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-10",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 670,
+      "y": 1560,
+      "width": 160,
+      "height": 160,
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "shape-11",
+      "type": "shape",
+      "shape": "triangle",
+      "x": 722,
+      "y": 1602,
+      "width": 74,
+      "height": 76,
+      "fill": "#14122E",
+      "angle": 90
+    },
+    {
+      "id": "shape-12",
+      "type": "shape",
+      "shape": "triangle",
+      "x": 422,
+      "y": 1612,
+      "width": 56,
+      "height": 56,
+      "fill": "#FFFFFF",
+      "angle": -90
+    },
+    {
+      "id": "shape-13",
+      "type": "shape",
+      "shape": "triangle",
+      "x": 462,
+      "y": 1612,
+      "width": 56,
+      "height": 56,
+      "fill": "#FFFFFF",
+      "angle": -90
+    },
+    {
+      "id": "shape-14",
+      "type": "shape",
+      "shape": "triangle",
+      "x": 942,
+      "y": 1612,
+      "width": 56,
+      "height": 56,
+      "fill": "#FFFFFF",
+      "angle": 90
+    },
+    {
+      "id": "shape-15",
+      "type": "shape",
+      "shape": "triangle",
+      "x": 982,
+      "y": 1612,
+      "width": 56,
+      "height": 56,
+      "fill": "#FFFFFF",
+      "angle": 90
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 960,
+      "id": "text-16",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 270,
+      "y": 1790,
+      "fontFamily": "Poppins",
+      "fontSize": 48,
+      "fill": "#FF9ECF"
+    }
+  ]
+}

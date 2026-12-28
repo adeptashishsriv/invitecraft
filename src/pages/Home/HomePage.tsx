@@ -2,11 +2,13 @@ import { Download, FileImage, Languages, LockKeyhole, Printer, Type } from 'luci
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CategoryCard } from '@/components/templates/CategoryCard';
+import { SeasonBanner } from '@/components/templates/SeasonBanner';
 import { TemplateGrid } from '@/components/templates/TemplateCard';
 import { Accordion } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { faqs } from '@/data/faq';
 import { accountsEnabled } from '@/data/site';
+import { useSeason } from '@/hooks/useSeason';
 import { categories, queryTemplates, templates } from '@/services/templateService';
 import { HangingCards } from './HangingCards';
 import { TryIt } from './TryIt';
@@ -45,6 +47,9 @@ const Section = ({ title, intro, action, children }: { title: string; intro?: st
 export function HomePage() {
   const featured = FEATURED.map((id) => templates.find((t) => t.id === id)).filter((t) => t !== undefined);
   const more = queryTemplates({}).filter((t) => !FEATURED.includes(t.id) && t.orientation === 'portrait').slice(0, 4);
+  const season = useSeason();
+  // The occasion of the moment comes first. The row keeps its length.
+  const popular = season ? [season.category, ...POPULAR.filter((id) => id !== season.category)].slice(0, POPULAR.length) : POPULAR;
   return (
     <>
       <section className="overflow-hidden bg-linear-to-b from-blush via-white to-white pt-8 sm:pt-10">
@@ -56,12 +61,14 @@ export function HomePage() {
             <Button asChild size="lg" variant="secondary"><Link to="/editor">Create Invitation</Link></Button>
           </div>
         </div>
-        <HangingCards />
+        <HangingCards season={season} />
       </section>
+
+      {season && <div className="wrap pt-10"><SeasonBanner season={season} /></div>}
 
       <Section title="Popular categories" action={<Button asChild variant="secondary"><Link to="/categories">All {categories.length} categories</Link></Button>}>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {POPULAR.map((id) => categories.find((c) => c.id === id)).filter((c) => c !== undefined).map((c) => <CategoryCard key={c.id} category={c} />)}
+          {popular.map((id) => categories.find((c) => c.id === id)).filter((c) => c !== undefined).map((c) => <CategoryCard key={c.id} category={c} />)}
         </div>
       </Section>
 

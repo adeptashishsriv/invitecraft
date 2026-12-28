@@ -1,0 +1,149 @@
+{
+  "id": "new-year-034",
+  "name": "Winter Blooms",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "adults",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "White anemones and soft blue leaves around a quiet, classic wish.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "adults",
+    "couples",
+    "colleagues",
+    "floral",
+    "anemone",
+    "blue",
+    "white",
+    "classic"
+  ],
+  "featured": false,
+  "rank": -17,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Wishing you a beautiful New Year"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Thank you for your kindness in the year gone by."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Sofia and James"
+    }
+  ],
+  "background": {
+    "fill": "#F4F7FA"
+  },
+  "elements": [
+    {
+      "id": "border-1",
+      "type": "border",
+      "style": "double",
+      "x": 70,
+      "y": 70,
+      "width": 1360,
+      "height": 1960,
+      "color": "#8CA0BC",
+      "thickness": 5
+    },
+    {
+      "id": "anemone-corner-2",
+      "type": "decoration",
+      "asset": "anemone-corner",
+      "x": 750,
+      "y": -30,
+      "width": 780,
+      "height": 780,
+      "flipX": true,
+      "flipY": false
+    },
+    {
+      "id": "anemone-corner-3",
+      "type": "decoration",
+      "asset": "anemone-corner",
+      "x": -30,
+      "y": 1350,
+      "width": 780,
+      "height": 780,
+      "flipX": false,
+      "flipY": true
+    },
+    {
+      "bold": true,
+      "width": 860,
+      "maxLines": 3,
+      "lineHeight": 1.05,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 320,
+      "y": 680,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 160,
+      "fill": "#24385C"
+    },
+    {
+      "bold": true,
+      "letterSpacing": 160,
+      "maxLines": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{year}}",
+      "x": 150,
+      "y": 1262,
+      "width": 1200,
+      "fontFamily": "Cinzel",
+      "fontSize": 100,
+      "fill": "#6C82A8"
+    },
+    {
+      "bold": true,
+      "italic": true,
+      "x": 600,
+      "width": 740,
+      "maxLines": 2,
+      "lineHeight": 1.25,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "y": 1430,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 60,
+      "fill": "#33435E"
+    },
+    {
+      "bold": true,
+      "x": 640,
+      "width": 700,
+      "maxLines": 1,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{hostName}}",
+      "y": 1625,
+      "fontFamily": "Cormorant Garamond",
+      "fontSize": 66,
+      "fill": "#24385C"
+    }
+  ]
+}

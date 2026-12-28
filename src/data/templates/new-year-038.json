@@ -1,0 +1,180 @@
+{
+  "id": "new-year-038",
+  "name": "With Love and Respect",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "seniors",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "Lotus and peacock feathers with large words in Hindi and English, for the elders of the family.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "seniors",
+    "grandparents",
+    "elders",
+    "hindi",
+    "nav varsh",
+    "indian",
+    "lotus",
+    "peacock",
+    "large print",
+    "teal"
+  ],
+  "featured": false,
+  "rank": -21,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year"
+    },
+    {
+      "key": "personName",
+      "label": "Person's name",
+      "type": "text",
+      "value": "Dada ji and Dadi ji"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Your blessings are the best start to our year."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "With love, Kavya and Rohan"
+    }
+  ],
+  "background": {
+    "fill": "#FFF8E8",
+    "pattern": {
+      "id": "buti",
+      "color": "#0E7C7B",
+      "scale": 1.2,
+      "opacity": 0.1
+    }
+  },
+  "elements": [
+    {
+      "id": "border-1",
+      "type": "border",
+      "style": "palace",
+      "x": 60,
+      "y": 60,
+      "width": 1380,
+      "height": 1980,
+      "color": "#C99A45",
+      "thickness": 6
+    },
+    {
+      "id": "peacock-feather-2",
+      "type": "decoration",
+      "asset": "peacock-feather",
+      "x": 248,
+      "y": 275,
+      "width": 165,
+      "height": 451,
+      "angle": -14
+    },
+    {
+      "id": "peacock-feather-3",
+      "type": "decoration",
+      "asset": "peacock-feather",
+      "x": 1088,
+      "y": 275,
+      "width": 165,
+      "height": 451,
+      "angle": 14,
+      "flipX": true
+    },
+    {
+      "id": "lotus-4",
+      "type": "decoration",
+      "asset": "lotus",
+      "x": 470,
+      "y": 305,
+      "width": 560,
+      "height": 350
+    },
+    {
+      "width": 1120,
+      "maxLines": 2,
+      "lineHeight": 1.2,
+      "id": "text-5",
+      "type": "text",
+      "text": "नव वर्ष की\nहार्दिक शुभकामनाएँ",
+      "x": 190,
+      "y": 720,
+      "fontFamily": "Rozha One",
+      "fontSize": 150,
+      "fill": "#A3222F"
+    },
+    {
+      "maxLines": 1,
+      "width": 1160,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{eventName}} {{year}}",
+      "x": 170,
+      "y": 1110,
+      "fontFamily": "Rozha One",
+      "fontSize": 104,
+      "fill": "#0B5563"
+    },
+    {
+      "maxLines": 1,
+      "width": 1160,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{personName}}",
+      "x": 170,
+      "y": 1285,
+      "fontFamily": "Rozha One",
+      "fontSize": 100,
+      "fill": "#A3222F"
+    },
+    {
+      "bold": true,
+      "width": 1080,
+      "maxLines": 2,
+      "lineHeight": 1.3,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 210,
+      "y": 1440,
+      "fontFamily": "Playfair Display",
+      "fontSize": 76,
+      "fill": "#2B3A42"
+    },
+    {
+      "bold": true,
+      "italic": true,
+      "maxLines": 1,
+      "width": 1160,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 170,
+      "y": 1720,
+      "fontFamily": "Playfair Display",
+      "fontSize": 72,
+      "fill": "#0B5563"
+    }
+  ]
+}

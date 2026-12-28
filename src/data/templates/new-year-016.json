@@ -1,0 +1,191 @@
+{
+  "id": "new-year-016",
+  "name": "Bold Hello",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "young-adults",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A greeting card in big plain letters and four blocks of colour.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "young adults",
+    "modern",
+    "typography",
+    "minimal",
+    "yellow",
+    "colour block"
+  ],
+  "featured": false,
+  "rank": 1,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Hello"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "New plans, old friends, same terrible dancing."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "From Sana"
+    }
+  ],
+  "background": {
+    "fill": "#FFC93C"
+  },
+  "elements": [
+    {
+      "id": "sunburst-1",
+      "type": "decoration",
+      "asset": "sunburst",
+      "x": 65,
+      "y": 40,
+      "width": 620,
+      "height": 620,
+      "colors": {
+        "main": "#FF6F59"
+      }
+    },
+    {
+      "id": "shape-2",
+      "type": "shape",
+      "shape": "rect",
+      "x": 750,
+      "y": 0,
+      "width": 750,
+      "height": 700,
+      "fill": "#FF6F59"
+    },
+    {
+      "id": "shape-3",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 700,
+      "width": 750,
+      "height": 700,
+      "fill": "#155E63"
+    },
+    {
+      "id": "shape-4",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 860,
+      "y": 80,
+      "width": 540,
+      "height": 540,
+      "fill": "#FFC93C"
+    },
+    {
+      "id": "shape-5",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 100,
+      "y": 800,
+      "width": 550,
+      "height": 550,
+      "fill": "#FF6F59"
+    },
+    {
+      "id": "shape-6",
+      "type": "shape",
+      "shape": "rect",
+      "x": 750,
+      "y": 700,
+      "width": 750,
+      "height": 700,
+      "fill": "#F7F3E8"
+    },
+    {
+      "id": "shape-7",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 245,
+      "y": 220,
+      "width": 260,
+      "height": 260,
+      "fill": "#155E63"
+    },
+    {
+      "id": "fireworks-8",
+      "type": "decoration",
+      "asset": "fireworks",
+      "x": 805,
+      "y": 801,
+      "width": 640,
+      "height": 498,
+      "colors": {
+        "main": "#FF6F59",
+        "dark": "#155E63",
+        "accent": "#FFC93C"
+      }
+    },
+    {
+      "id": "shape-9",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 1400,
+      "width": 1500,
+      "height": 700,
+      "fill": "#14213D"
+    },
+    {
+      "lineHeight": 1,
+      "maxLines": 1,
+      "width": 1360,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{eventName}} {{year}}",
+      "x": 70,
+      "y": 1450,
+      "fontFamily": "Bebas Neue",
+      "fontSize": 270,
+      "fill": "#FFFFFF"
+    },
+    {
+      "bold": true,
+      "maxLines": 2,
+      "width": 960,
+      "lineHeight": 1.25,
+      "id": "text-11",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 270,
+      "y": 1745,
+      "fontFamily": "Poppins",
+      "fontSize": 58,
+      "fill": "#FFC93C"
+    },
+    {
+      "maxLines": 1,
+      "id": "text-12",
+      "type": "text",
+      "text": "{{hostName}}",
+      "x": 150,
+      "y": 1945,
+      "width": 1200,
+      "fontFamily": "Poppins",
+      "fontSize": 50,
+      "fill": "#FFFFFF"
+    }
+  ]
+}

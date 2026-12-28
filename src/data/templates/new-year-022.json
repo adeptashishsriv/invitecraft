@@ -1,0 +1,171 @@
+{
+  "id": "new-year-022",
+  "name": "Tea at Two",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "seniors",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A steaming cup among roses, with large clear words for an afternoon tea.",
+  "tags": [
+    "new year",
+    "new year’s day",
+    "seniors",
+    "grandparents",
+    "tea",
+    "afternoon",
+    "large print",
+    "floral",
+    "rose"
+  ],
+  "featured": true,
+  "rank": -5,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "New Year Tea"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Good company, warm scones and no rush at all"
+    },
+    {
+      "key": "eventDate",
+      "label": "Date",
+      "type": "date",
+      "value": "2028-01-01"
+    },
+    {
+      "key": "eventTime",
+      "label": "Time",
+      "type": "time",
+      "value": "14:00"
+    },
+    {
+      "key": "venue",
+      "label": "Venue",
+      "type": "text",
+      "value": "Rosewood Hall"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "textarea",
+      "value": "15 Garden Road, White Rock"
+    },
+    {
+      "key": "rsvp",
+      "label": "RSVP details",
+      "type": "text",
+      "value": "Margaret, 604 555 0109"
+    }
+  ],
+  "background": {
+    "fill": "#FCF3EE"
+  },
+  "elements": [
+    {
+      "id": "border-1",
+      "type": "border",
+      "style": "double",
+      "x": 60,
+      "y": 60,
+      "width": 1380,
+      "height": 1980,
+      "color": "#C76B7A",
+      "thickness": 5
+    },
+    {
+      "id": "rose-corner-2",
+      "type": "decoration",
+      "asset": "rose-corner",
+      "x": -20,
+      "y": -20,
+      "width": 520,
+      "height": 520,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "rose-corner-3",
+      "type": "decoration",
+      "asset": "rose-corner",
+      "x": 1000,
+      "y": -20,
+      "width": 520,
+      "height": 520,
+      "flipX": true,
+      "flipY": false
+    },
+    {
+      "id": "teacup-4",
+      "type": "decoration",
+      "asset": "teacup",
+      "x": 390,
+      "y": 366,
+      "width": 720,
+      "height": 549
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.1,
+      "maxLines": 1,
+      "width": 1240,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 130,
+      "y": 940,
+      "fontFamily": "Playfair Display",
+      "fontSize": 200,
+      "fill": "#8E2F4A"
+    },
+    {
+      "italic": true,
+      "lineHeight": 1.25,
+      "maxLines": 2,
+      "width": 900,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 300,
+      "y": 1195,
+      "fontFamily": "Playfair Display",
+      "fontSize": 64,
+      "fill": "#3E3A39"
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.25,
+      "width": 1260,
+      "id": "text-7",
+      "type": "text",
+      "text": "{{eventDate}}\nat {{eventTime}}",
+      "x": 120,
+      "y": 1400,
+      "fontFamily": "Playfair Display",
+      "fontSize": 78,
+      "fill": "#8E2F4A"
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.35,
+      "width": 1260,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{venue}}\n{{address}}\nRSVP {{rsvp}}",
+      "x": 120,
+      "y": 1635,
+      "fontFamily": "Playfair Display",
+      "fontSize": 64,
+      "fill": "#3E3A39"
+    }
+  ]
+}

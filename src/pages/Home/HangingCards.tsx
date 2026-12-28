@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { getTemplate, templatePreview } from '@/services/templateService';
+import type { Season } from '@/data/seasons';
+import { getTemplate, queryTemplates, templatePreview } from '@/services/templateService';
 
 /* Real templates, pegged to a line like the cards on a festive string. */
 const CARDS = [
@@ -11,13 +12,20 @@ const CARDS = [
   { id: 'birthday-004', drop: 6, tilt: 3 },
 ];
 
-export const HangingCards = () => (
+/** The two cards in the middle, which even a phone shows, belong to the season. */
+const cardsFor = (season: Season | null) => {
+  if (!season) return CARDS;
+  const [left, right] = queryTemplates({ category: season.category }).filter((t) => t.orientation === 'portrait' && !CARDS.some((c) => c.id === t.id));
+  return CARDS.map((c, i) => ({ ...c, id: (i === 2 ? left?.id : i === 3 ? right?.id : undefined) ?? c.id }));
+};
+
+export const HangingCards = ({ season }: { season: Season | null }) => (
   <div className="relative mx-auto mt-5 h-[21rem] w-full max-w-[100rem] sm:h-[25rem] lg:h-[28rem]">
     <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="absolute top-0 left-1/2 h-28 w-full min-w-[75rem] -translate-x-1/2" aria-hidden>
       <path d="M-10 12C300 112 900 112 1210 12" fill="none" stroke="#12343B" strokeWidth="2" vectorEffect="non-scaling-stroke" opacity="0.55" />
     </svg>
     <ul className="absolute top-3 left-1/2 flex w-max -translate-x-1/2 gap-4 sm:gap-7 lg:gap-9">
-      {CARDS.map((c, i) => {
+      {cardsFor(season).map((c, i) => {
         const t = getTemplate(c.id);
         if (!t) return null;
         return (

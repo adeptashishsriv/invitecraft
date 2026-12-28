@@ -1,0 +1,199 @@
+{
+  "id": "new-year-017",
+  "name": "New Year, New Adventures",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "young-adults",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A greeting card with balloons drifting over the hills on the first morning.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "young adults",
+    "travel",
+    "adventure",
+    "hot air balloon",
+    "hills",
+    "sunrise"
+  ],
+  "featured": false,
+  "rank": 0,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "New Year, New Adventures"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "May the year take you somewhere wonderful, with a window seat."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "With love, Jas and Eli"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#8FD3E8"
+        },
+        {
+          "offset": 0.5,
+          "color": "#FDE8C8"
+        },
+        {
+          "offset": 1,
+          "color": "#FBC4A0"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "shape-1",
+      "type": "shape",
+      "shape": "ellipse",
+      "x": 540,
+      "y": 1230,
+      "width": 420,
+      "height": 420,
+      "fill": "#FFE08A"
+    },
+    {
+      "id": "cloud-2",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 40,
+      "y": 1006,
+      "width": 420,
+      "height": 228
+    },
+    {
+      "id": "cloud-3",
+      "type": "decoration",
+      "asset": "cloud",
+      "x": 1100,
+      "y": 857,
+      "width": 380,
+      "height": 207,
+      "flipX": true
+    },
+    {
+      "id": "hills-4",
+      "type": "decoration",
+      "asset": "hills",
+      "x": -30,
+      "y": 1468,
+      "width": 1560,
+      "height": 645,
+      "colors": {
+        "light": "#A9CFA5",
+        "main": "#6FA98A",
+        "dark": "#3F7F73",
+        "accent": "#245C5E"
+      }
+    },
+    {
+      "id": "hot-air-balloon-5",
+      "type": "decoration",
+      "asset": "hot-air-balloon",
+      "x": 165,
+      "y": 1089,
+      "width": 330,
+      "height": 482,
+      "colors": {
+        "main": "#E4572E",
+        "dark": "#A83A1D",
+        "accent": "#FFF4E4"
+      }
+    },
+    {
+      "id": "hot-air-balloon-6",
+      "type": "decoration",
+      "asset": "hot-air-balloon",
+      "x": 940,
+      "y": 989,
+      "width": 440,
+      "height": 643,
+      "colors": {
+        "main": "#2A6F8E",
+        "dark": "#184A63",
+        "accent": "#FFD166"
+      }
+    },
+    {
+      "id": "hot-air-balloon-7",
+      "type": "decoration",
+      "asset": "hot-air-balloon",
+      "x": 690,
+      "y": 944,
+      "width": 200,
+      "height": 292,
+      "colors": {
+        "main": "#F2A93B",
+        "dark": "#C77E1C",
+        "accent": "#FFF4E4"
+      }
+    },
+    {
+      "lineHeight": 1.05,
+      "maxLines": 3,
+      "width": 1240,
+      "id": "text-8",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 130,
+      "y": 150,
+      "fontFamily": "Abril Fatface",
+      "fontSize": 180,
+      "fill": "#184A63"
+    },
+    {
+      "bold": true,
+      "width": 1080,
+      "lineHeight": 1.25,
+      "maxLines": 2,
+      "id": "text-9",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 210,
+      "y": 735,
+      "fontFamily": "Jost",
+      "fontSize": 56,
+      "fill": "#184A63"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "id": "text-10",
+      "type": "text",
+      "text": "{{hostName}}, {{year}}",
+      "x": 150,
+      "y": 1960,
+      "width": 1200,
+      "fontFamily": "Jost",
+      "fontSize": 56,
+      "fill": "#FFFFFF"
+    }
+  ]
+}

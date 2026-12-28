@@ -1,0 +1,180 @@
+{
+  "id": "new-year-023",
+  "name": "With All Our Love",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "seniors",
+  "type": "premium",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A greeting card from grandparents, with blossom and large, easy words.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "seniors",
+    "grandparents",
+    "grandchildren",
+    "large print",
+    "floral",
+    "blossom",
+    "gold"
+  ],
+  "featured": false,
+  "rank": -6,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Another year of watching you grow is the best gift of all."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "Grandma and Grandpa"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FFFBF2"
+        },
+        {
+          "offset": 1,
+          "color": "#F6E9D2"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "border-1",
+      "type": "border",
+      "style": "line",
+      "x": 60,
+      "y": 60,
+      "width": 1380,
+      "height": 1980,
+      "color": "#C99A45",
+      "thickness": 6
+    },
+    {
+      "id": "blossom-branch-2",
+      "type": "decoration",
+      "asset": "blossom-branch",
+      "x": 30,
+      "y": 71,
+      "width": 900,
+      "height": 558
+    },
+    {
+      "id": "blossom-branch-3",
+      "type": "decoration",
+      "asset": "blossom-branch",
+      "x": 710,
+      "y": 1645,
+      "width": 760,
+      "height": 471,
+      "angle": 180
+    },
+    {
+      "lineHeight": 1.05,
+      "maxLines": 1,
+      "width": 1300,
+      "id": "text-4",
+      "type": "text",
+      "text": "{{eventName}}",
+      "x": 100,
+      "y": 690,
+      "fontFamily": "Great Vibes",
+      "fontSize": 230,
+      "fill": "#9A3B4F"
+    },
+    {
+      "bold": true,
+      "lineHeight": 1.1,
+      "maxLines": 1,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{year}}",
+      "x": 150,
+      "y": 940,
+      "width": 1200,
+      "fontFamily": "Playfair Display",
+      "fontSize": 200,
+      "fill": {
+        "type": "linear",
+        "angle": 12,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#8F6420"
+          },
+          {
+            "offset": 0.25,
+            "color": "#C99A45"
+          },
+          {
+            "offset": 0.5,
+            "color": "#A87A2C"
+          },
+          {
+            "offset": 0.75,
+            "color": "#D4AC5A"
+          },
+          {
+            "offset": 1,
+            "color": "#8F6420"
+          }
+        ]
+      }
+    },
+    {
+      "lineHeight": 1.3,
+      "width": 1140,
+      "maxLines": 3,
+      "id": "text-6",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 180,
+      "y": 1200,
+      "fontFamily": "Playfair Display",
+      "fontSize": 76,
+      "fill": "#3E3A39"
+    },
+    {
+      "italic": true,
+      "bold": true,
+      "lineHeight": 1.25,
+      "maxLines": 2,
+      "id": "text-7",
+      "type": "text",
+      "text": "With all our love,\n{{hostName}}",
+      "x": 150,
+      "y": 1455,
+      "width": 1200,
+      "fontFamily": "Playfair Display",
+      "fontSize": 72,
+      "fill": "#9A3B4F"
+    }
+  ]
+}

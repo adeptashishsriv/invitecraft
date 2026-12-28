@@ -1,0 +1,138 @@
+{
+  "id": "new-year-037",
+  "name": "Calm Seas, Sunny Days",
+  "category": "new-year",
+  "alsoIn": [],
+  "subcategory": "seniors",
+  "type": "free",
+  "width": 1500,
+  "height": 2100,
+  "orientation": "portrait",
+  "description": "A sailboat at sunrise with large clear words, for someone who has earned calm seas.",
+  "tags": [
+    "new year",
+    "greeting card",
+    "wishes",
+    "happy new year",
+    "seniors",
+    "grandparents",
+    "sailboat",
+    "sea",
+    "sunrise",
+    "large print",
+    "blue"
+  ],
+  "featured": true,
+  "rank": -20,
+  "added": "2026-12-27",
+  "fields": [
+    {
+      "key": "eventName",
+      "label": "Event name",
+      "type": "text",
+      "value": "Happy New Year"
+    },
+    {
+      "key": "personName",
+      "label": "Person's name",
+      "type": "text",
+      "value": "Grandpa"
+    },
+    {
+      "key": "year",
+      "label": "Year",
+      "type": "text",
+      "value": "2027"
+    },
+    {
+      "key": "message",
+      "label": "Personal message",
+      "type": "textarea",
+      "value": "Wishing you calm seas, sunny days and plenty of good stories."
+    },
+    {
+      "key": "hostName",
+      "label": "Host name",
+      "type": "text",
+      "value": "With love from all of us"
+    }
+  ],
+  "background": {
+    "fill": {
+      "type": "linear",
+      "angle": 90,
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FFF3DC"
+        },
+        {
+          "offset": 1,
+          "color": "#FBD6B0"
+        }
+      ]
+    }
+  },
+  "elements": [
+    {
+      "bold": true,
+      "width": 1360,
+      "maxLines": 2,
+      "lineHeight": 1.15,
+      "id": "text-1",
+      "type": "text",
+      "text": "{{eventName}},\n{{personName}}",
+      "x": 70,
+      "y": 170,
+      "fontFamily": "Playfair Display",
+      "fontSize": 200,
+      "fill": "#184A63"
+    },
+    {
+      "bold": true,
+      "width": 1200,
+      "maxLines": 3,
+      "lineHeight": 1.3,
+      "id": "text-2",
+      "type": "text",
+      "text": "{{message}}",
+      "x": 150,
+      "y": 700,
+      "fontFamily": "Playfair Display",
+      "fontSize": 78,
+      "fill": "#2B3A42"
+    },
+    {
+      "id": "sailboat-3",
+      "type": "decoration",
+      "asset": "sailboat",
+      "x": 0,
+      "y": 1050,
+      "width": 1500,
+      "height": 900
+    },
+    {
+      "id": "shape-4",
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 1930,
+      "width": 1500,
+      "height": 170,
+      "fill": "#184A63"
+    },
+    {
+      "bold": true,
+      "maxLines": 1,
+      "width": 1360,
+      "id": "text-5",
+      "type": "text",
+      "text": "{{hostName}}, {{year}}",
+      "x": 70,
+      "y": 1965,
+      "fontFamily": "Playfair Display",
+      "fontSize": 74,
+      "fill": "#FFFFFF"
+    }
+  ]
+}

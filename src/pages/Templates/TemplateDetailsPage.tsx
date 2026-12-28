@@ -39,7 +39,7 @@ export function TemplateDetailsPage() {
           </div>
           {t.type === 'premium' && <p className="mt-5 rounded-2xl bg-marigold-soft px-5 py-4 text-sm leading-relaxed">Premium designs are open to everyone while Toran Cards is in preview. You can edit and download this one for free.</p>}
           <dl className="mt-8 divide-y border-y text-[0.95rem]">
-            {[['Size', describeSize(t)], ['Pages', t.pages ? '2, front and inside' : ''], ['Style', t.subcategory], ['Also good for', t.alsoIn.map((id) => getCategory(id)?.name).join(', ')]].filter(([, v]) => v).map(([k, v]) => (
+            {[['Size', describeSize(t)], ['Pages', t.pages ? '2, front and inside' : ''], ['Style', getCategory(t.category)?.subcategories?.find((s) => s.id === t.subcategory)?.name ?? t.subcategory], ['Also good for', t.alsoIn.map((id) => getCategory(id)?.name).join(', ')]].filter(([, v]) => v).map(([k, v]) => (
               <div key={k} className="flex justify-between gap-6 py-3.5"><dt className="text-ink-soft">{k}</dt><dd className="text-right font-semibold first-letter:uppercase">{v}</dd></div>
             ))}
             <div className="flex items-center justify-between gap-6 py-3.5"><dt className="text-ink-soft">Colours</dt><dd className="flex gap-1.5">{t.palette.map((c) => <span key={c} title={c} className="size-6.5 rounded-full ring-1 ring-ink/15" style={{ backgroundColor: c }} />)}</dd></div>
