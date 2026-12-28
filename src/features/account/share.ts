@@ -51,6 +51,8 @@ async function backendFor(userId: string): Promise<AccountBackend> {
   return backend;
 }
 
+export const listLinks = async (userId: string) => (await backendFor(userId)).listLinks();
+export const confirmLink = async (userId: string, designId: string, updatedAt: number) => (await backendFor(userId)).confirmLink(designId, updatedAt);
 export const findLink = async (userId: string, designId: string) => (await backendFor(userId)).findLink(designId);
 export const removeLink = async (userId: string, designId: string) => (await backendFor(userId)).removeLink(designId);
 

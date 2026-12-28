@@ -255,6 +255,67 @@ test('the opening can be tried without an account, and stays still for people wh
   expect(errors).toEqual([]);
 });
 
+test('My Designs shows what is shared, on every device', async ({ browser }) => {
+  const email = person();
+  const host = await device(browser);
+  await host.goto('editor/?template=birthday-001');
+  await signIn(host, email);
+  await host.getByLabel("Person's name").fill('Zubin');
+  await inAccount(host);
+  await host.goto('editor/?template=haldi-001');
+  await host.getByRole('button', { name: 'Save', exact: true }).click();
+  await inAccount(host);
+
+  await host.goto('my-designs/');
+  const cards = (page: Page) => page.getByRole('link', { name: /^Edit / });
+  await expect(cards(host)).toHaveCount(2);
+  await expect(host.getByText('Shared', { exact: true })).toBeHidden();
+  await host.getByRole('button', { name: 'Actions for Confetti Cake' }).click();
+  await host.getByRole('menuitem', { name: 'Share link' }).click();
+  const share = host.getByRole('dialog');
+  await share.getByRole('button', { name: 'Create link' }).click();
+  await expect(share.getByLabel('Link', { exact: true })).toHaveValue(/-confetti$/, { timeout: 20_000 });
+  await share.getByRole('button', { name: 'Close' }).click();
+  await expect(host.getByText('Shared', { exact: true })).toHaveCount(1);
+  await host.getByRole('button', { name: 'Shared (1)' }).click();
+  await expect(cards(host)).toHaveCount(1);
+
+  // A new name does not show on the card. A change to the card does.
+  const outdated = host.getByRole('button', { name: 'Earlier version online. Update' });
+  await host.getByRole('button', { name: 'Actions for Confetti Cake' }).click();
+  await host.getByRole('menuitem', { name: 'Rename' }).click();
+  await host.getByLabel('Name', { exact: true }).fill('Party');
+  await host.getByRole('button', { name: 'Rename' }).click();
+  await expect(host.getByText('Design renamed')).toBeVisible();
+  await expect(host.getByRole('link', { name: 'Edit Party' })).toBeVisible();
+  await expect(outdated).toBeHidden();
+  await host.getByRole('link', { name: 'Edit Party' }).click();
+  await host.getByLabel("Person's name").fill('Farah');
+  await inAccount(host);
+
+  const phone = await device(browser);
+  await phone.goto('my-designs/');
+  await signIn(phone, email);
+  await expect(phone.getByText('Shared', { exact: true })).toHaveCount(1);
+  await phone.getByRole('button', { name: 'Earlier version online. Update' }).click();
+  const there = phone.getByRole('dialog');
+  await there.getByRole('button', { name: 'Update link' }).click();
+  await expect(phone.getByText('The link now shows your latest card')).toBeVisible({ timeout: 20_000 });
+  await there.getByRole('button', { name: 'Close' }).click();
+  await expect(phone.getByRole('button', { name: 'Earlier version online. Update' })).toBeHidden();
+  await phone.getByRole('button', { name: 'Actions for Party' }).click();
+  await phone.getByRole('menuitem', { name: 'Share link' }).click();
+  await there.getByRole('button', { name: 'Stop sharing' }).click();
+  await there.getByRole('button', { name: 'Stop sharing' }).click();
+  await there.getByRole('button', { name: 'Close' }).click();
+  await expect(phone.getByText('Shared', { exact: true })).toBeHidden();
+  await expect(cards(phone)).toHaveCount(2);
+
+  await host.goto('my-designs/');
+  await expect(cards(host)).toHaveCount(2);
+  await expect(host.getByText('Shared', { exact: true })).toBeHidden();
+});
+
 test('both pages are shared, and deleting the design or the account ends the links', async ({ browser }) => {
   const email = person();
   const host = await device(browser);

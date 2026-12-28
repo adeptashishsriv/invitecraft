@@ -41,6 +41,9 @@ describe('shared cards', () => {
       await assertFails(getDocs(query(collection(db, 'shared'), where('owner', '==', 'ana'))));
     }
     for (const db of [ben(), nobody()]) await assertFails(getDoc(doc(db, 'users/ana/links/d')));
+    // My Designs lists a person's own links.
+    await assertSucceeds(getDocs(collection(ana(), 'users/ana/links')));
+    for (const db of [ben(), nobody()]) await assertFails(getDocs(collection(db, 'users/ana/links')));
   });
   it('can be changed and removed only by the person who made them', async () => {
     await share(ana(), 'ana');

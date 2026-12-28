@@ -47,6 +47,11 @@ class FakeAccount implements AccountBackend {
     this.links.delete(id);
   };
   links = new Map<string, SharedLink>();
+  listLinks = async () => new Map(this.links);
+  confirmLink = async (designId: string, updatedAt: number) => {
+    const link = this.links.get(designId);
+    if (link) this.links.set(designId, { ...link, updatedAt });
+  };
   findLink = async (designId: string) => this.links.get(designId) ?? null;
   putLink = async (designId: string, _pages: Uint8Array[], updatedAt: number) => {
     this.check();

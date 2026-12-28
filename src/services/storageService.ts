@@ -54,9 +54,9 @@ export async function saveDesign({ id, name, templateId, thumbnail, document }: 
   }
 }
 
-export async function renameDesign(id: string, name: string): Promise<void> {
+export async function renameDesign(id: string, name: string): Promise<SavedDesign | undefined> {
   const design = await getDesign(id);
-  if (design) await saveDesign({ ...design, name: name.trim().slice(0, 100) || design.name });
+  return design && saveDesign({ ...design, name: name.trim().slice(0, 100) || design.name });
 }
 
 export async function duplicateDesign(id: string): Promise<SavedDesign | undefined> {

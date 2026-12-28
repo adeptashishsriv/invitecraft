@@ -127,6 +127,18 @@ const dropLink = (tx: Transaction, uid: string, designId: string, link: SharedLi
   tx.delete(linkRef(uid, designId));
 };
 
+async function listLinks(): Promise<Map<string, SharedLink>> {
+  return new Map((await getDocs(collection(db, 'users', me(), 'links'))).docs.map((d) => [d.id, d.data() as SharedLink]));
+}
+
+async function confirmLink(designId: string, updatedAt: number): Promise<void> {
+  const uid = me();
+  await runTransaction(db, async (tx) => {
+    const link = await readLink(tx, uid, designId);
+    if (link) tx.set(linkRef(uid, designId), { ...link, updatedAt });
+  });
+}
+
 async function findLink(designId: string): Promise<SharedLink | null> {
   return ((await getDoc(linkRef(me(), designId))).data() as SharedLink | undefined) ?? null;
 }
@@ -186,7 +198,9 @@ export const firebaseBackend: AccountBackend = {
   pull: guard(pull),
   push: guard(push),
   remove: guard(remove),
+  listLinks: guard(listLinks),
   findLink: guard(findLink),
+  confirmLink: guard(confirmLink),
   putLink: guard(putLink),
   removeLink: guard(removeLink),
 };
