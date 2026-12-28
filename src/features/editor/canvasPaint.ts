@@ -93,7 +93,7 @@ export function paintPhoto(ctx: CanvasRenderingContext2D, el: ImageElement, show
 }
 
 /** A small landscape that marks an empty photo frame. */
-function paintPlaceholder(ctx: CanvasRenderingContext2D, w: number, h: number) {
+export function paintPlaceholder(ctx: CanvasRenderingContext2D, w: number, h: number, words = 'Your photo here') {
   const sky = ctx.createLinearGradient(0, 0, 0, h);
   sky.addColorStop(0, '#CFE3EA');
   sky.addColorStop(1, '#F7E6D4');
@@ -120,7 +120,7 @@ function paintPlaceholder(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#FFFFFF';
-  ctx.fillText('Your photo here', w / 2, h * 0.88);
+  ctx.fillText(words, w / 2, h * 0.88);
 }
 
 export function paintBackground(ctx: CanvasRenderingContext2D, bg: Background, w: number, h: number) {

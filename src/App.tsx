@@ -22,7 +22,6 @@ import { PricingPage } from './pages/Pricing/PricingPage';
 import { TemplateDetailsPage } from './pages/Templates/TemplateDetailsPage';
 import { SharedCardPage } from './pages/Shared/SharedCardPage';
 import { TemplatesPage } from './pages/Templates/TemplatesPage';
-import { EFFECTS } from './features/effects/effects';
 import { startAccount } from './store/accountStore';
 import { lazyLoad } from './utils/lazyLoad';
 
@@ -39,7 +38,7 @@ export function App() {
         <Routes>
           <Route path="/editor" element={<Suspense fallback={<PageLoader label="Opening the editor" />}><EditorRoute /></Suspense>} />
           {accountsEnabled && <Route path="/card" element={<SharedCardPage />} />}
-          {accountsEnabled && EFFECTS.map(({ id }) => id !== 'none' && <Route key={id} path={`/card/${id}`} element={<SharedCardPage opening={id} />} />)}
+          {accountsEnabled && <Route path="/card/:look" element={<SharedCardPage />} />}
           <Route element={<SiteLayout />}>
             <Route index element={<HomePage />} />
             <Route path="/templates" element={<TemplatesPage />} />

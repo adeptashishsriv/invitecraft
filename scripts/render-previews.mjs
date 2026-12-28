@@ -17,19 +17,22 @@ await page.waitForFunction('window.ready === true', null, { timeout: 60_000 });
 const save = (path, dataUrl) => writeFileSync(path, Buffer.from(dataUrl.split(',')[1], 'base64'));
 mkdirSync('public/templates', { recursive: true });
 mkdirSync('public/images/decorations', { recursive: true });
+mkdirSync('public/images/chat', { recursive: true });
 
 const twoPage = new Set(await page.evaluate('window.twoPageIds'));
 const ids = await page.evaluate('window.templateIds');
 for (const id of ids.filter((i) => !only.length || only.includes(i))) {
   save(`public/templates/${id}.webp`, await page.evaluate(([i]) => window.renderTemplate(i, 1050), [id]));
   save(`public/templates/${id}-small.webp`, await page.evaluate(([i]) => window.renderTemplate(i, 560), [id]));
+  // Shown by chat apps with a link to a card made from this template.
+  save(`public/images/chat/${id}.jpg`, await page.evaluate(([i]) => window.renderChat(i), [id]));
   if (twoPage.has(id)) save(`public/templates/${id}-2.webp`, await page.evaluate(([i]) => window.renderTemplate(i, 1050, 2), [id]));
 }
 if (!only.length) {
   for (const id of await page.evaluate('window.decorationIds')) {
     save(`public/images/decorations/${id}.webp`, await page.evaluate(([i]) => window.renderDecoration(i, 160), [id]));
   }
-  // Shown by chat apps with a link to a card that opens from an envelope.
+  // Shown by chat apps with a link to a card that was not made from a template.
   for (const id of await page.evaluate('window.envelopeIds')) save(`public/images/envelope-${id}.jpg`, await page.evaluate(([i]) => window.renderEnvelope(i), [id]));
   // The picture that chat apps show next to a link to the site.
   await page.setViewportSize({ width: 1200, height: 630 });

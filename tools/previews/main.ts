@@ -7,6 +7,7 @@ import { clearFontCache, renderToCanvas } from '@/features/editor/fabricObjects'
 import { createDecoration } from '@/features/editor/document';
 import { ENVELOPE } from '@/features/effects/envelope';
 import '@/styles/index.css';
+import { chatPicture } from './chat';
 import { envelopePicture } from './envelope';
 import templateIndex from '@/data/template-index.json';
 
@@ -24,6 +25,7 @@ Object.assign(window, {
     const canvas = renderToCanvas(doc, longSide / Math.max(doc.width, doc.height), { placeholders: true });
     return canvas.toDataURL('image/webp', 0.86);
   },
+  renderChat: async (id: string) => chatPicture(id, parseDocument((await templates[`/src/data/templates/${id}.json`]()).default)),
   async renderDecoration(id: string, box: number) {
     await loadDecoration(id);
     const el = createDecoration({ asset: id });

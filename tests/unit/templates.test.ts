@@ -41,6 +41,8 @@ describe('template library', () => {
     }
     if (doc.background.pattern) expect(patterns.some((p) => p.id === doc.background.pattern?.id)).toBe(true);
     for (const size of ['', '-small', ...(doc.otherPage ? ['-2'] : [])]) expect(existsSync(`public/templates/${id}${size}.webp`)).toBe(true);
+    // What chat apps show with a link to a card made from it.
+    expect(existsSync(`public/images/chat/${id}.jpg`)).toBe(true);
   });
 
   it('has two-page Indian wedding cards that open with Ganesha and a mantra', async () => {

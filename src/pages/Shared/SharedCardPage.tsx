@@ -1,19 +1,20 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { LogoMark } from '@/components/common/Logo';
 import { CardReveal, isDark, skyOf } from '@/components/shared/CardReveal';
 import { Button } from '@/components/ui/button';
 import { openShared } from '@/features/account/share';
-import { readShareCode, type Effect } from '@/features/effects/effects';
+import { isEffect, readShareCode } from '@/features/effects/effects';
 import { cn } from '@/utils';
 
 type Card = { state: 'loading' | 'gone' | 'failed' } | { state: 'ready'; pages: string[] };
 
-/** The page behind a share link: /card/#id, or /card/petals/#id for a card that opens with an effect. */
-export function SharedCardPage({ opening }: { opening?: Effect }) {
+/** The page behind a share link. The addresses are described at shareAddress. */
+export function SharedCardPage() {
+  const { look } = useParams();
   const code = readShareCode(useLocation().hash.slice(1));
   const id = code.id;
-  const effect = opening ?? code.effect;
+  const effect = isEffect(look) ? look : code.effect;
   const [card, setCard] = useState<Card>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {

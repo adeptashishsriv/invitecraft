@@ -103,7 +103,7 @@ function Share({ designId, templateId, document, name, save }: Omit<Props, 'open
     setStopping(false);
     toast.success('Sharing stopped. The link no longer works');
   });
-  const address = link ? shareAddress(link.id, effect) : '';
+  const address = link ? shareAddress(link.id, effect, templateId) : '';
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(address);
@@ -149,7 +149,7 @@ function Share({ designId, templateId, document, name, save }: Omit<Props, 'open
           </div>
         )}
         {picker}
-        <SendCard link={link} effect={effect} name={name} />
+        <SendCard link={link} address={address} effect={effect} templateId={templateId} name={name} />
         {warning}
         <div className="mt-5 border-t pt-4"><Button variant="danger" size="sm" className="-ml-3" disabled={busy !== null} onClick={() => { setProblem(null); setStopping(true); }}>Stop sharing</Button></div>
       </>

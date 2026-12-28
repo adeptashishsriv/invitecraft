@@ -1,5 +1,5 @@
 import { EFFECTS } from '@/features/effects/effects';
-import { envelopeImage } from '@/features/effects/envelope';
+import { designImage, envelopeImage } from '@/features/effects/envelope';
 import { categories, getCategory, getTemplate, isGreeting, queryTemplates, templates } from '@/services/templateService';
 import type { Category, TemplateSummary } from '@/types';
 import { categoryGuides } from './category-guides';
@@ -30,6 +30,8 @@ const page = (title: string, description: string, image = COVER, index = true): 
   title: title.includes(site.name) ? title : `${title} | ${site.name}`, description, image, index,
 });
 
+const sharedPage = (path: string, alt: string) => page('You have a card', 'Tap to open it.', { path, width: 1200, height: 630, alt }, false);
+
 const STATIC: Record<string, PageSeo> = {
   '/': page('Free Invitation Maker & Printable Cards | Toran Cards', 'Make beautiful invitations online for free. Pick a birthday, wedding, haldi or Christmas design, edit it in your browser, then print or share it.'),
   '/templates': page('Free Invitation Templates to Edit & Print', `Browse ${templates.length} original invitation templates for birthdays, weddings, Indian ceremonies and festivals. Edit online, then download a PDF or picture.`),
@@ -42,14 +44,12 @@ const STATIC: Record<string, PageSeo> = {
   '/terms': page('Terms and conditions', 'The terms for using Toran Cards, its templates and your finished invitations.'),
   '/my-designs': page('My designs', 'Your saved invitations.', undefined, false),
   '/editor': page('Invitation editor', 'Customise an invitation: text, colours, photos, artwork and more.', undefined, false),
-  // Chat apps show this text for every shared card.
-  ...(accountsEnabled ? {
-    '/card': page('A card for you', 'Someone made this card for you. Open the link to see it.', undefined, false),
-    ...Object.fromEntries(EFFECTS.flatMap(({ id }) => {
-      const image = envelopeImage(id);
-      return image ? [[`/card/${id}`, page('You have a card', 'Tap to open it.', { path: image, width: 1200, height: 630, alt: 'A sealed envelope' }, false)]] : [];
-    })),
-  } : {}),
+  // Chat apps show this text and picture with every link to a shared card.
+  ...(accountsEnabled ? Object.fromEntries([
+    ['/card', sharedPage(envelopeImage('none'), 'A sealed envelope')],
+    ...EFFECTS.filter(({ id }) => id !== 'none').map(({ id }) => [`/card/${id}`, sharedPage(envelopeImage(id), 'A sealed envelope')]),
+    ...templates.map((t) => [`/card/${t.id}`, sharedPage(designImage(t.id), 'A card with the words You have a card')]),
+  ]) : {}),
 };
 
 export const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';

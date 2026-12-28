@@ -228,6 +228,10 @@ describe('share links', () => {
     expect(readShareCode(id)).toEqual({ id, effect: 'none' });
     expect(shareAddress(id, 'snow')).toBe(`${window.location.origin}/card/snow/#${id}`);
     expect(shareAddress(id)).toBe(`${window.location.origin}/card/#${id}`);
+    expect(shareAddress(id, 'snow', 'wedding-001')).toBe(`${window.location.origin}/card/wedding-001/#${id}-snow`);
+    expect(shareAddress(id, 'none', 'wedding-001')).toBe(`${window.location.origin}/card/wedding-001/#${id}`);
+    // A template that was removed since.
+    expect(shareAddress(id, 'snow', 'gone-001')).toBe(`${window.location.origin}/card/snow/#${id}`);
     expect(readShareCode(`${id}-unknown`)).toEqual({ id, effect: 'none' });
     expect(readShareCode('')).toEqual({ id: '', effect: 'none' });
   });

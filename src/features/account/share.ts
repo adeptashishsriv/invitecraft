@@ -5,6 +5,7 @@
    Firebase but the card. */
 import { accountsEnabled, site } from '@/data/site';
 import type { Effect } from '@/features/effects/effects';
+import { getTemplate } from '@/services/templateService';
 import { getDesign, claimDesigns } from '@/services/storageService';
 import { useAccountStore } from '@/store/accountStore';
 import type { CardDocument } from '@/types';
@@ -21,10 +22,15 @@ const ATTEMPTS = [[1, 0.86], [1, 0.74], [0.85, 0.7], [0.7, 0.65], [0.5, 0.6]] as
 export const newShareId = () => crypto.randomUUID().replaceAll('-', '');
 export const isShareId = (id: string) => /^[0-9a-f]{32}$/.test(id);
 /**
- * Every effect has a page of its own, so that chat apps show an envelope in its colours.
+ * Every template has a page of its own, so that chat apps show its design: /card/wedding-001/#id-petals.
+ * They show an envelope for a card without a template, in the colours of the effect: /card/petals/#id.
  * The id follows a #, which browsers do not send to servers or to other sites.
  */
-export const shareAddress = (id: string, effect: Effect = 'none') => `${window.location.origin}${import.meta.env.BASE_URL}card/${effect === 'none' ? '' : `${effect}/`}#${id}`;
+export function shareAddress(id: string, effect: Effect = 'none', templateId: string | null = null) {
+  const pages = `${window.location.origin}${import.meta.env.BASE_URL}card/`;
+  if (getTemplate(templateId)) return `${pages}${templateId}/#${id}${effect === 'none' ? '' : `-${effect}`}`;
+  return `${pages}${effect === 'none' ? '' : `${effect}/`}#${id}`;
+}
 
 /** A JPEG of every page. */
 export async function sharePictures(doc: CardDocument): Promise<Uint8Array[]> {

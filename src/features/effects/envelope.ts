@@ -16,5 +16,7 @@ export const FOLDS = {
   flap: 'M6 0H294q6 0 3 6L160 114q-10 8-20 0L3 6Q0 0 6 0Z',
 };
 
-/** The picture that chat apps show with a link. */
-export const envelopeImage = (effect: Effect) => (effect === 'none' ? null : `images/envelope-${effect}.jpg`);
+/** The picture that chat apps show with a link to a card without a template. */
+export const envelopeImage = (effect: Effect) => `images/envelope-${effect === 'none' ? 'confetti' : effect}.jpg`;
+/** The same for a card made from a template: its design, without names and dates. */
+export const designImage = (templateId: string) => `images/chat/${templateId}.jpg`;

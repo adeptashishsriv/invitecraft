@@ -179,7 +179,7 @@ test('a card is shared with a link, updated, and withdrawn', async ({ browser })
   await share.getByRole('button', { name: 'Create link' }).click();
   await expect(share.getByText('Your card has a link')).toBeVisible({ timeout: 20_000 });
   const address = await share.getByLabel('Link', { exact: true }).inputValue();
-  expect(address).toMatch(/\/torancards\/card\/confetti\/#[0-9a-f]{32}$/);
+  expect(address).toMatch(/\/torancards\/card\/birthday-001\/#[0-9a-f]{32}-confetti$/);
 
   const guest = await device(browser);
   const asked: string[] = [];
@@ -214,11 +214,11 @@ test('a card is shared with a link, updated, and withdrawn', async ({ browser })
 
   // Another opening is another ending of the same link, and is remembered.
   await share.getByText('None', { exact: true }).click();
-  await expect(share.getByLabel('Link', { exact: true })).toHaveValue(address.replace('confetti/', ''));
+  await expect(share.getByLabel('Link', { exact: true })).toHaveValue(address.replace('-confetti', ''));
   await share.getByRole('button', { name: 'Close' }).click();
   await host.getByRole('button', { name: 'Share link' }).click();
   await expect(share.getByRole('radio', { name: 'None' })).toBeChecked();
-  await guest.goto(address.replace('confetti/', ''));
+  await guest.goto(address.replace('-confetti', ''));
   await expect(card).toBeVisible();
   await expect(envelope).toBeHidden();
 
@@ -255,7 +255,7 @@ test('the opening can be tried without an account, and stays still for people wh
   expect(errors).toEqual([]);
 });
 
-test('chats show an envelope with the link, and the picture is sent on its own', async ({ browser, request }) => {
+test('chats show the design with the link, and the picture is sent on its own', async ({ browser, request }) => {
   const host = await device(browser);
   await host.addInitScript(() => {
     const sent: unknown[] = [];
@@ -272,14 +272,14 @@ test('chats show an envelope with the link, and the picture is sent on its own',
   const share = host.getByRole('dialog');
   await share.getByRole('button', { name: 'Create link' }).click();
   const box = share.getByLabel('Link', { exact: true });
-  await expect(box).toHaveValue(/\/card\/confetti\/#[0-9a-f]{32}$/, { timeout: 20_000 });
+  await expect(box).toHaveValue(/\/card\/birthday-001\/#[0-9a-f]{32}-confetti$/, { timeout: 20_000 });
   const address = await box.inputValue();
   await share.getByRole('button', { name: 'Send picture' }).click();
   await share.getByRole('button', { name: 'Other apps' }).click();
   await expect.poll(sent).toEqual([
     // No words with the picture, or WhatsApp may put them on top.
     { text: '', files: [['image/jpeg', 1500]] },
-    // The link alone, or WhatsApp shows no envelope.
+    // The link alone, or WhatsApp shows no picture.
     { text: address, files: [] },
   ]);
   const whatsapp = new URL((await share.getByRole('link', { name: 'WhatsApp' }).getAttribute('href'))!);
@@ -290,24 +290,44 @@ test('chats show an envelope with the link, and the picture is sent on its own',
   expect((await saving).suggestedFilename()).toMatch(/\.jpg$/);
 
   // What WhatsApp does: read the page, then fetch the picture it names.
-  const id = address.split('#')[1]!;
+  const id = address.split('#')[1]!.replace('-confetti', '');
   const guest = await device(browser);
-  for (const effect of ['petals', 'confetti', 'snow', 'fireworks']) {
-    const html = await (await request.get(`card/${effect}/`)).text();
+  const pages = [
+    ['birthday-001', 'images/chat/birthday-001.jpg'], ['petals', 'images/envelope-petals.jpg'], ['confetti', 'images/envelope-confetti.jpg'],
+    ['snow', 'images/envelope-snow.jpg'], ['fireworks', 'images/envelope-fireworks.jpg'], ['', 'images/envelope-confetti.jpg'],
+  ];
+  for (const [page, image] of pages) {
+    const html = await (await request.get(`card/${page && `${page}/`}`)).text();
     expect(html).toContain('<meta property="og:title" content="You have a card | Toran Cards" />');
     expect(html).toContain('<meta name="robots" content="noindex" />');
     const picture = html.match(/property="og:image" content="([^"]+)"/)![1]!;
-    expect(picture).toContain(`images/envelope-${effect}.jpg`);
+    expect(picture).toContain(image);
     expect((await request.get(picture)).headers()['content-type']).toBe('image/jpeg');
-    // Links that were sent before still open the same way.
-    for (const link of [`card/${effect}/#${id}`, `card/#${id}-${effect}`]) {
-      await guest.goto('about:blank');
-      await guest.goto(link);
-      await expect(guest.getByRole('button', { name: 'Open your card' })).toBeVisible();
-    }
+  }
+  // The second and third are links from before the designs were shown.
+  for (const link of [`card/birthday-001/#${id}-confetti`, `card/petals/#${id}`, `card/#${id}-snow`]) {
+    await guest.goto('about:blank');
+    await guest.goto(link);
+    await expect(guest.getByRole('button', { name: 'Open your card' })).toBeVisible();
   }
   await share.getByText('None', { exact: true }).click();
-  await expect(box).toHaveValue(address.replace('confetti/', ''));
+  await expect(box).toHaveValue(address.replace('-confetti', ''));
+});
+
+test('chats show an envelope with the link of a card that was started blank', async ({ browser }) => {
+  const host = await device(browser);
+  await host.goto('editor/');
+  await signIn(host, person());
+  await host.getByRole('button', { name: 'Share link' }).click();
+  const share = host.getByRole('dialog');
+  await share.getByRole('button', { name: 'Create link' }).click();
+  const box = share.getByLabel('Link', { exact: true });
+  await expect(box).toHaveValue(/\/card\/#[0-9a-f]{32}$/, { timeout: 20_000 });
+  const envelope = share.getByRole('img', { name: 'A sealed envelope with the words You have a card' });
+  await expect(envelope).toHaveAttribute('src', /envelope-confetti\.jpg$/);
+  await share.getByText('Snow', { exact: true }).click();
+  await expect(box).toHaveValue(/\/card\/snow\/#[0-9a-f]{32}$/);
+  await expect(envelope).toHaveAttribute('src', /envelope-snow\.jpg$/);
 });
 
 test('My Designs shows what is shared, on every device', async ({ browser }) => {
@@ -329,7 +349,7 @@ test('My Designs shows what is shared, on every device', async ({ browser }) => 
   await host.getByRole('menuitem', { name: 'Share link' }).click();
   const share = host.getByRole('dialog');
   await share.getByRole('button', { name: 'Create link' }).click();
-  await expect(share.getByLabel('Link', { exact: true })).toHaveValue(/\/card\/confetti\/#[0-9a-f]{32}$/, { timeout: 20_000 });
+  await expect(share.getByLabel('Link', { exact: true })).toHaveValue(/\/card\/birthday-001\/#[0-9a-f]{32}-confetti$/, { timeout: 20_000 });
   await share.getByRole('button', { name: 'Close' }).click();
   await expect(host.getByText('Shared', { exact: true })).toHaveCount(1);
   await host.getByRole('button', { name: 'Shared (1)' }).click();

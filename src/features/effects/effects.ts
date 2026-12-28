@@ -29,7 +29,7 @@ export function effectFor(templateId: string | null): Effect {
   return (template.category === 'festival' ? BY_FESTIVAL[template.subcategory] : BY_CATEGORY[template.category]) ?? 'petals';
 }
 
-/** Splits what follows the # of a link. Links made before 2027 name the effect there: "id-petals". */
+/** Splits what follows the # of a link: "id", or "id-petals" for a card that opens with an effect. */
 export function readShareCode(code: string): { id: string; effect: Effect } {
   const [id = '', effect] = code.split('-');
   return { id, effect: isEffect(effect) ? effect : 'none' };
