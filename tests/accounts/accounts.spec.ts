@@ -314,6 +314,27 @@ test('chats show the design with the link, and the picture is sent on its own', 
   await expect(box).toHaveValue(address.replace('-confetti', ''));
 });
 
+test('a card with two pages is sent and saved as two pictures', async ({ browser }) => {
+  const host = await device(browser);
+  await host.addInitScript(() => {
+    const sent: string[][] = [];
+    Object.assign(window, { sent });
+    Object.assign(Navigator.prototype, { canShare: () => true, share: (data: ShareData) => { sent.push((data.files ?? []).map((f) => f.name)); return Promise.resolve(); } });
+  });
+  await host.goto('editor/?template=wedding-007');
+  await signIn(host, person());
+  await host.getByRole('button', { name: 'Share link' }).click();
+  const share = host.getByRole('dialog');
+  await share.getByRole('button', { name: 'Create link' }).click();
+  await share.getByRole('button', { name: 'Send pictures' }).click({ timeout: 20_000 });
+  const sent = await host.evaluate(() => (window as unknown as { sent: string[][] }).sent);
+  expect(sent).toEqual([[expect.stringMatching(/-page-1\.jpg$/), expect.stringMatching(/-page-2\.jpg$/)]]);
+  const saved: string[] = [];
+  host.on('download', (file) => saved.push(file.suggestedFilename()));
+  await share.getByRole('button', { name: 'Save pictures' }).click();
+  await expect.poll(() => saved.toSorted()).toEqual(sent[0]);
+});
+
 test('chats show an envelope with the link of a card that was started blank', async ({ browser }) => {
   const host = await device(browser);
   await host.goto('editor/');

@@ -10,7 +10,7 @@ import { assetUrl, downloadBlob, slugify } from '@/utils';
 
 const toFile = (picture: string, name: string) =>
   new File([Uint8Array.from(atob(picture.slice(picture.indexOf(',') + 1)), (c) => c.charCodeAt(0))], name, { type: 'image/jpeg' });
-const canSend = (file: File) => 'canShare' in navigator && navigator.canShare({ files: [file] });
+const canSend = (files: File[]) => 'canShare' in navigator && navigator.canShare({ files });
 
 /**
  * Sends the link, which chat apps show with the design of the template, or with an envelope.
@@ -19,16 +19,17 @@ const canSend = (file: File) => 'canShare' in navigator && navigator.canShare({ 
  * WhatsApp may put the words above the picture when it gets both at once.
  */
 export function SendCard({ link, address, effect, templateId, name }: { link: SharedLink; address: string; effect: Effect; templateId: string | null; name: string }) {
-  /** The picture behind the link. Undefined until loaded, null if there is none. */
-  const [card, setCard] = useState<string | null | undefined>(undefined);
+  /** The pictures behind the link, one per page. Undefined until loaded, null if there are none. */
+  const [card, setCard] = useState<string[] | null | undefined>(undefined);
   useEffect(() => {
     let current = true;
     setCard(undefined);
-    openShared(link.id).then((pages) => { if (current) setCard(pages?.[0] ?? null); }, () => { if (current) setCard(null); });
+    openShared(link.id).then((pages) => { if (current) setCard(pages?.length ? pages : null); }, () => { if (current) setCard(null); });
     return () => { current = false; };
   }, [link]);
   // Made ahead of time: phones only open their share menu straight from a tap.
-  const file = useMemo(() => (card ? toFile(card, `${slugify(name) || 'card'}.jpg`) : null), [card, name]);
+  const files = useMemo(() => card?.map((page, i) => toFile(page, `${slugify(name) || 'card'}${card.length > 1 ? `-page-${i + 1}` : ''}.jpg`)), [card, name]);
+  const several = files !== undefined && files.length > 1;
   const template = getTemplate(templateId);
   const canShare = 'share' in navigator;
   const share = (data: ShareData) => { void navigator.share(data).catch(() => undefined); };
@@ -43,12 +44,12 @@ export function SendCard({ link, address, effect, templateId, name }: { link: Sh
       <div className="mt-4 flex flex-wrap gap-2.5">
         <Button asChild><a href={`https://wa.me/?text=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer"><MessageCircle />WhatsApp</a></Button>
         {canShare && <Button variant="secondary" onClick={() => share({ url: address })}><Send />Other apps</Button>}
-        {canShare && (!file || canSend(file)) && card !== null && <Button variant="secondary" disabled={!file} onClick={() => { if (file) share({ files: [file] }); }}>{file ? <Image /> : <LoaderCircle className="animate-spin" />}Send picture</Button>}
-        {card !== null && <Button variant="secondary" disabled={!file} onClick={() => { if (file) downloadBlob(file, file.name); }}><Download />Save picture</Button>}
+        {canShare && (!files || canSend(files)) && card !== null && <Button variant="secondary" disabled={!files} onClick={() => { if (files) share({ files }); }}>{files ? <Image /> : <LoaderCircle className="animate-spin" />}{several ? 'Send pictures' : 'Send picture'}</Button>}
+        {card !== null && <Button variant="secondary" disabled={!files} onClick={() => files?.forEach((file) => downloadBlob(file, file.name))}><Download />{several ? 'Save pictures' : 'Save picture'}</Button>}
         <Button asChild variant="secondary"><a href={address} target="_blank" rel="noreferrer"><ExternalLink />See what guests see</a></Button>
       </div>
       {card === null ? <p className="mt-2.5 text-sm text-ink-soft">The picture of the card could not be loaded. You can still send the link.</p>
-        : <p className="mt-2.5 text-sm text-ink-soft">In WhatsApp, wait until the picture appears above your message, then send. To show the card itself too, send its picture first.</p>}
+        : <p className="mt-2.5 text-sm text-ink-soft">In WhatsApp, wait until the picture appears above your message, then send. {several ? `To show the card itself too, send its ${files.length} pages as pictures first.` : 'To show the card itself too, send its picture first.'}</p>}
     </section>
   );
 }
