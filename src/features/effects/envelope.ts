@@ -24,11 +24,12 @@ const SCENE: Record<MovingEffect, [string, string, string]> = {
   fireworks: ['#0a0f2c', '#33235c', '#ffffff'],
 };
 
-/** The sealed envelope as a JPEG data address, for a chat. Keeps the card a surprise. */
-export async function envelopePicture(effect: MovingEffect): Promise<string> {
+/** The sealed envelope as a JPEG data address, for a chat. Keeps the card a surprise.
+    Wide: the shape chat apps use for links, drawn once into public/images by npm run previews. */
+export async function envelopePicture(effect: MovingEffect, wide = false): Promise<string> {
   const canvas = document.createElement('canvas');
   canvas.width = 1200;
-  canvas.height = 1000;
+  canvas.height = wide ? 630 : 1000;
   const c = canvas.getContext('2d');
   if (!c) throw new Error('This browser cannot draw pictures.');
   // Without the fonts the words are drawn in a similar one.
@@ -43,13 +44,16 @@ export async function envelopePicture(effect: MovingEffect): Promise<string> {
   c.fillStyle = ink;
   c.textAlign = 'center';
   c.font = '88px "Rozha One UI", Georgia, serif';
-  c.fillText('You have a card', 600, 165);
-  c.font = '40px Figtree, sans-serif';
-  c.fillText('Tap the link to open it', 600, 925);
+  c.fillText('You have a card', 600, wide ? 118 : 165);
+  if (!wide) {
+    c.font = '40px Figtree, sans-serif';
+    c.fillText('Tap the link to open it', 600, 925);
+  }
 
   c.save();
-  c.translate(210, 270);
-  c.scale(2.6, 2.6);
+  const size = wide ? 2.1 : 2.6;
+  c.translate(600 - 150 * size, wide ? 162 : 270);
+  c.scale(size, size);
   const sheet = new Path2D();
   sheet.roundRect(0, 0, 300, 200, 8);
   c.shadowColor = 'rgb(10 25 40 / 0.35)';

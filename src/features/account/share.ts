@@ -9,6 +9,7 @@ import { getDesign, claimDesigns } from '@/services/storageService';
 import { useAccountStore } from '@/store/accountStore';
 import type { CardDocument } from '@/types';
 import { loadBackend } from './backend';
+import { previewPicture } from './preview';
 import { AccountError, type AccountBackend, type SharedLink } from './types';
 
 /** Largest picture of one page. Mirrored in firestore.rules. Two fit in one document. */
@@ -20,8 +21,16 @@ const ATTEMPTS = [[1, 0.86], [1, 0.74], [0.85, 0.7], [0.7, 0.65], [0.5, 0.6]] as
 /** 122 random bits: nobody finds a card by guessing. */
 export const newShareId = () => crypto.randomUUID().replaceAll('-', '');
 export const isShareId = (id: string) => /^[0-9a-f]{32}$/.test(id);
-/** The id follows a #, which browsers do not send to servers or to other sites. */
-export const shareAddress = (id: string, effect: Effect = 'none') => `${window.location.origin}${import.meta.env.BASE_URL}card/#${shareCode(id, effect)}`;
+/** The page that shows a card. The id follows a #, which browsers do not send to servers or to other sites. */
+export const cardAddress = (id: string, effect: Effect = 'none') => `${window.location.origin}${import.meta.env.BASE_URL}card/#${shareCode(id, effect)}`;
+
+/**
+ * The link people send. Chat apps cannot read what follows a #, so with the share service
+ * the link goes there: it names a picture for them, and sends guests on to the card.
+ * Sealed: the picture shows an envelope, to keep the card a surprise.
+ */
+export const shareAddress = (id: string, effect: Effect = 'none', sealed = false) =>
+  site.shareUrl ? `${site.shareUrl}/${shareCode(id, effect)}${sealed && effect !== 'none' ? '-sealed' : ''}` : cardAddress(id, effect);
 
 /** A JPEG of every page. */
 export async function sharePictures(doc: CardDocument): Promise<Uint8Array[]> {
@@ -68,7 +77,10 @@ export async function putLink(userId: string, designId: string): Promise<SharedL
     await claimDesigns([designId], userId);
     void useAccountStore.getState().syncNow(false);
   }
-  return backend.putLink(designId, await sharePictures(design.document), design.updatedAt);
+  const pages = await sharePictures(design.document);
+  // Without it the link still works, and the first page is shown in its place.
+  const preview = site.shareUrl ? await previewPicture(pages[0]).catch(() => null) : null;
+  return backend.putLink(designId, pages, design.updatedAt, preview);
 }
 
 /** What a guest sees. Null: the link was stopped, or never existed. */

@@ -40,8 +40,8 @@ export interface AccountBackend {
   /** The links of all shared designs, by design id. */
   listLinks(): Promise<Map<string, SharedLink>>;
   findLink(designId: string): Promise<SharedLink | null>;
-  /** Put pictures of a design online, one for each page. Keeps the link it already has. */
-  putLink(designId: string, pages: Uint8Array[], updatedAt: number): Promise<SharedLink>;
+  /** Put pictures of a design online, one for each page, and one for chat apps. Keeps the link it already has. */
+  putLink(designId: string, pages: Uint8Array[], updatedAt: number, preview?: Uint8Array | null): Promise<SharedLink>;
   /** Record that the pictures still match the design, after a change that does not show on the card. */
   confirmLink(designId: string, updatedAt: number): Promise<void>;
   removeLink(designId: string): Promise<void>;

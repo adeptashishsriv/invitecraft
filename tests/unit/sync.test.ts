@@ -212,7 +212,7 @@ describe('storage format', () => {
     let random = '';
     for (let i = 0; i < 260; i++) random += btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(48_000))));
     await expect(packDesign({ ...big, thumbnail: random })).rejects.toMatchObject({ code: 'refused' });
-  });
+  }, 20_000); // Compresses more than 10 MB.
 });
 
 describe('share links', () => {

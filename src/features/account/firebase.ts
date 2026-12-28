@@ -143,11 +143,11 @@ async function findLink(designId: string): Promise<SharedLink | null> {
   return ((await getDoc(linkRef(me(), designId))).data() as SharedLink | undefined) ?? null;
 }
 
-async function putLink(designId: string, pages: Uint8Array[], updatedAt: number): Promise<SharedLink> {
+async function putLink(designId: string, pages: Uint8Array[], updatedAt: number, preview?: Uint8Array | null): Promise<SharedLink> {
   const uid = me();
   return runTransaction(db, async (tx) => {
     const link = { id: (await readLink(tx, uid, designId))?.id ?? newShareId(), updatedAt };
-    tx.set(sharedRef(link.id), { owner: uid, design: designId, pages: pages.map((p) => Bytes.fromUint8Array(p)) });
+    tx.set(sharedRef(link.id), { owner: uid, design: designId, pages: pages.map((p) => Bytes.fromUint8Array(p)), ...(preview ? { preview: Bytes.fromUint8Array(preview) } : {}) });
     tx.set(linkRef(uid, designId), link);
     return link;
   });

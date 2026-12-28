@@ -29,7 +29,9 @@ if (!only.length) {
   for (const id of await page.evaluate('window.decorationIds')) {
     save(`public/images/decorations/${id}.webp`, await page.evaluate(([i]) => window.renderDecoration(i, 160), [id]));
   }
-  // The picture that chat apps show next to a shared link.
+  // Shown by chat apps with a link to a card that should stay a surprise.
+  for (const id of await page.evaluate('window.envelopeIds')) save(`public/images/envelope-${id}.jpg`, await page.evaluate(([i]) => window.renderEnvelope(i), [id]));
+  // The picture that chat apps show next to a link to the site.
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.setContent(`<style>@font-face{font-family:R;src:url(http://localhost:5199/fonts/rozha-one-400.woff2)}
     body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:linear-gradient(120deg,#FDEEF4,#F2F7F6)}

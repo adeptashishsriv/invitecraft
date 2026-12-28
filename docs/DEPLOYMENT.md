@@ -62,6 +62,7 @@ On Windows PowerShell, set the variable first: `$env:VITE_BASE = "/invitecraft"`
 | `VITE_CONTACT_EMAIL` | Address on the contact page |
 | `VITE_GA_MEASUREMENT_ID` | Switch on Google Analytics and its consent banner. See below |
 | `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID` | Switch on accounts. See [Accounts](ACCOUNTS.md) |
+| `VITE_SHARE_URL` | Address of the share service, so that chat apps show each card. See [Pictures in share links](SHARE_LINKS.md) |
 
 ## Search engines
 
