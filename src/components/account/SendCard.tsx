@@ -7,6 +7,7 @@ import { openShared } from '@/features/account/share';
 import type { SharedLink } from '@/features/account/types';
 import type { Effect } from '@/features/effects/effects';
 import { designImage, envelopeImage } from '@/features/effects/envelope';
+import { signPicture } from '@/features/exports/signPicture';
 import { getTemplate } from '@/services/templateService';
 import { assetUrl, downloadBlob, slugify } from '@/utils';
 
@@ -23,14 +24,25 @@ const canSend = (files: File[]) => 'canShare' in navigator && navigator.canShare
 export function SendCard({ link, address, effect, templateId, name }: { link: SharedLink; address: string; effect: Effect; templateId: string | null; name: string }) {
   /** The pictures behind the link, one per page. Undefined until loaded, null if there are none. */
   const [card, setCard] = useState<string[] | null | undefined>(undefined);
+  /** The same pictures with our web address below the card. These are sent, the plain ones are saved. */
+  const [signed, setSigned] = useState<string[] | undefined>(undefined);
   useEffect(() => {
     let current = true;
     setCard(undefined);
-    openShared(link.id).then((pages) => { if (current) setCard(pages?.length ? pages : null); }, () => { if (current) setCard(null); });
+    setSigned(undefined);
+    void (async () => {
+      const pages = await openShared(link.id).catch(() => null);
+      if (!current) return;
+      setCard(pages);
+      if (!pages) return;
+      // A card without the address is better than no card.
+      const made = await Promise.all(pages.map(signPicture)).catch(() => pages);
+      if (current) setSigned(made);
+    })();
     return () => { current = false; };
   }, [link]);
   // Made ahead of time: phones only open their share menu straight from a tap.
-  const files = useMemo(() => card?.map((page, i) => toFile(page, `${slugify(name) || 'card'}${card.length > 1 ? `-page-${i + 1}` : ''}.jpg`)), [card, name]);
+  const [files, sending] = useMemo(() => [card, signed].map((pages) => pages?.map((page, i) => toFile(page, `${slugify(name) || 'card'}${pages.length > 1 ? `-page-${i + 1}` : ''}.jpg`))), [card, signed, name]);
   const several = files !== undefined && files.length > 1;
   const template = getTemplate(templateId);
   const [copied, setCopied] = useState('');
@@ -60,7 +72,7 @@ export function SendCard({ link, address, effect, templateId, name }: { link: Sh
       <div className="mt-4 grid grid-cols-2 gap-2.5 *:px-2 [&>:last-child:nth-child(odd)]:col-span-2">
         <Button asChild><a href={`https://wa.me/?text=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer"><MessageCircle />WhatsApp</a></Button>
         {canShare && <Button variant="secondary" onClick={() => share({ url: address })}><Send />Other apps</Button>}
-        {canShare && (!files || canSend(files)) && card !== null && <Button variant="secondary" disabled={!files} onClick={() => { if (files) share({ files }); }}>{files ? <Image /> : <LoaderCircle className="animate-spin" />}{several ? 'Send pictures' : 'Send picture'}</Button>}
+        {canShare && (!sending || canSend(sending)) && card !== null && <Button variant="secondary" disabled={!sending} onClick={() => { if (sending) share({ files: sending }); }}>{sending ? <Image /> : <LoaderCircle className="animate-spin" />}{several ? 'Send pictures' : 'Send picture'}</Button>}
         {card !== null && <Button variant="secondary" disabled={!files} onClick={() => files?.forEach((file) => downloadBlob(file, file.name))}><Download />{several ? 'Save pictures' : 'Save picture'}</Button>}
       </div>
       {card === null && <p className="mt-2.5 text-sm text-ink-soft">The picture of the card could not be loaded. You can still send the link.</p>}

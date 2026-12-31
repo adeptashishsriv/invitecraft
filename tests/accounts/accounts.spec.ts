@@ -1,5 +1,6 @@
 /* Sign-in and saving, with the real Firebase SDK against the Firebase emulators.
    Run with: npm run test:accounts */
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
 
 const person = () => `guest${Math.random().toString(36).slice(2, 9)}@example.com`;
@@ -285,8 +286,8 @@ test('chats show the design with the link, and the picture is sent on its own', 
   await share.getByRole('button', { name: 'Send picture' }).click();
   await share.getByRole('button', { name: 'Other apps' }).click();
   await expect.poll(sent).toEqual([
-    // No words with the picture, or WhatsApp may put them on top.
-    { text: '', files: [['image/jpeg', 1500]] },
+    // No words with the picture, or WhatsApp may put them on top. The web address is in a strip below the card.
+    { text: '', files: [['image/jpeg', 1500 + 70]] },
     // The link alone, or WhatsApp shows no picture.
     { text: address, files: [] },
   ]);
@@ -303,7 +304,11 @@ test('chats show the design with the link, and the picture is sent on its own', 
   await expect(share.getByRole('textbox', { name: 'Link' })).toHaveValue(address);
   const saving = host.waitForEvent('download');
   await share.getByRole('button', { name: 'Save picture' }).click();
-  expect((await saving).suggestedFilename()).toMatch(/\.jpg$/);
+  const saved = await saving;
+  expect(saved.suggestedFilename()).toMatch(/\.jpg$/);
+  // The saved picture is the card alone.
+  const bytes = await readFile(await saved.path(), 'base64');
+  expect(await host.evaluate(async (data) => (await createImageBitmap(await (await fetch(`data:image/jpeg;base64,${data}`)).blob())).height, bytes)).toBe(1500);
 
   // What WhatsApp does: read the page, then fetch the picture it names.
   const id = address.split('#')[1]!.replace('-confetti', '');
